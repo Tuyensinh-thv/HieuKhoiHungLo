@@ -41,7 +41,7 @@ if (!empty($combinations)) {
     };
 </script>
 
-<div class="h-full flex flex-col p-6 bg-slate-50 relative" x-data="virtualAdmission()">
+<div class="h-full flex flex-col p-3 sm:p-6 bg-slate-50 relative virtual-admission-container" x-data="virtualAdmission()">
     <!-- Header Row (Title & Filters) -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
         <div>
@@ -441,6 +441,10 @@ if (!empty($combinations)) {
         </div>
 
         <!-- Table Container -->
+        <div class="md:hidden mb-2 text-xs text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-200 flex items-center gap-2">
+            <i class="fas fa-info-circle flex-shrink-0 text-amber-600"></i>
+            <span>Bảng lọc ảo có hơn 20 cột điểm. Vuốt ngang để xem chi tiết hoặc dùng máy tính để thao tác tối ưu nhất.</span>
+        </div>
         <div class="flex-1 min-h-0 relative overflow-auto custom-scrollbar w-full">
             <table id="virtualGrid" class="w-full text-left border-collapse whitespace-nowrap text-sm" style="width:100%">
                 <thead class="sticky top-0 z-10 bg-slate-100">

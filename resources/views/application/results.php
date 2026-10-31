@@ -32,7 +32,7 @@ include __DIR__ . '/../layouts/header.php';
         <!-- Header: Profile & Quote -->
         <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex flex-col md:flex-row w-full">
             <!-- Profile Info -->
-            <div class="p-5 md:p-6 flex items-center gap-5 border-b md:border-b-0 md:border-r border-gray-100 relative overflow-hidden" style="width: 40%; flex-shrink: 0;">
+            <div class="p-5 md:p-6 flex items-center gap-5 border-b md:border-b-0 md:border-r border-gray-100 relative overflow-hidden w-full md:w-2/5 shrink-0">
                 <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-b from-indigo-500 to-blue-600"></div>
                 <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center shrink-0 border-4 border-white shadow-md z-10 relative overflow-hidden">
                     <!-- Avatar -->
@@ -80,7 +80,6 @@ include __DIR__ . '/../layouts/header.php';
             </div>
         </div>
 
-        <div class="container mx-auto px-4 py-6 max-w-7xl">
         <!-- Main Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <!-- Left Column: Kết quả xét tuyển -->

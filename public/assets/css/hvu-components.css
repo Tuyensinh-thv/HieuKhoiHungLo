@@ -1,78 +1,505 @@
-/* ======================================
-   HVU Components - Core Design System
-   Extracted from inline styles for browser caching
-   ====================================== */
+/* ==========================================================================
+   HVU Design System & Responsive Components (2026)
+   Matches DESIGN.md - Mobile-first, High-performance, Accessible
+   ========================================================================== */
+
+:root {
+    /* Brand Colors */
+    --hvu-navy: #1e3a8a;
+    --hvu-navy-dark: #001A4D;
+    --hvu-red: #BE1E2D;
+    --hvu-red-dark: #9d1926;
+    --hvu-gold: #FFD700;
+    --hvu-accent: #E11D48;
+    --hvu-surface: #f8fafc;
+
+    /* Neutrals */
+    --neutral-900: #0f172a;
+    --neutral-700: #334155;
+    --neutral-500: #64748b;
+    --neutral-300: #cbd5e1;
+    --neutral-200: #e2e8f0;
+    --neutral-100: #f1f5f9;
+
+    /* Status Colors */
+    --status-success: #16a34a;
+    --status-success-bg: #f0fdf4;
+    --status-warning: #d97706;
+    --status-warning-bg: #fffbeb;
+    --status-danger: #dc2626;
+    --status-danger-bg: #fef2f2;
+    --status-info: #0284c7;
+    --status-info-bg: #f0f9ff;
+
+    /* Layout metrics */
+    --touch-target-min: 44px;
+    --sidebar-width: 280px;
+    --sidebar-collapsed: 70px;
+    --row-height-default: 48px;
+    --row-height-compact: 36px;
+}
 
 html, body {
     background-color: transparent !important;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-/* Glassmorphism Card Style */
+/* ==========================================================================
+   1. Mobile Usability & Touch Safety (WCAG AA & iOS WebKit Fixes)
+   ========================================================================== */
+
+/* Prevent iOS Safari auto-zoom on input focus by enforcing >= 16px */
+@media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* Prevent horizontal page blowouts on mobile screens */
+    body {
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+    }
+}
+
+/* Enforce Touch Target >= 44px for buttons, interactive icons */
+.touch-target {
+    min-height: var(--touch-target-min);
+    min-width: var(--touch-target-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Safe Area Inset Support (iPhone Notch & Dynamic Island, Android Nav bar) */
+.safe-pb {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+}
+.safe-pt {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+}
+.min-h-screen-dvh {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+.h-screen-dvh {
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* Tabular Numbers for Data, Scores, CCCD */
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   2. Status Badges & Chips
+   ========================================================================== */
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background-color: var(--status-success-bg);
+    color: var(--status-success);
+    border: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+.badge-warning {
+    background-color: var(--status-warning-bg);
+    color: var(--status-warning);
+    border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.badge-danger {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.badge-info {
+    background-color: var(--status-info-bg);
+    color: var(--status-info);
+    border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.badge-neutral {
+    background-color: var(--neutral-100);
+    color: var(--neutral-700);
+    border: 1px solid var(--neutral-200);
+}
+
+/* ==========================================================================
+   3. Responsive Tables & Data Grids
+   ========================================================================== */
+
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--neutral-200);
+    border-radius: 0.5rem;
+    background: #ffffff;
+}
+
+/* Sticky Header */
+.table-sticky-head thead th {
+    position: sticky;
+    top: 0;
+    background: #f8fafc;
+    z-index: 20;
+    box-shadow: 0 1px 0 var(--neutral-200);
+}
+
+/* Compact Table Row Height */
+.table-compact th,
+.table-compact td {
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
+    font-size: 0.8125rem !important;
+}
+
+/* Sticky Left & Right Action Columns */
+.sticky-col-left {
+    position: sticky;
+    left: 0;
+    background: inherit;
+    z-index: 10;
+}
+.sticky-col-right {
+    position: sticky;
+    right: 0;
+    background: inherit;
+    z-index: 10;
+}
+
+/* Mobile Card Mode for Tables:
+   On mobile screens, tables with `.table-cards-mobile` wrap each row into an elevated card */
+@media (max-width: 767px) {
+    .table-cards-mobile thead {
+        display: none;
+    }
+    .table-cards-mobile tbody,
+    .table-cards-mobile tr {
+        display: block;
+        width: 100%;
+    }
+    .table-cards-mobile tr {
+        background: #ffffff;
+        margin-bottom: 0.75rem;
+        padding: 0.875rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--neutral-200);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .table-cards-mobile td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.375rem 0 !important;
+        border: none !important;
+        font-size: 0.875rem;
+    }
+    .table-cards-mobile td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--neutral-500);
+        margin-right: 0.75rem;
+        text-align: left;
+    }
+}
+
+/* ==========================================================================
+   4. Form Controls & Premium Inputs
+   ========================================================================== */
+
 .glass-card {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
-    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    border-radius: 1rem;
 }
 
-/* Premium Input Style <label> aria-label */
 .hvu-input {
-    background: rgba(249, 250, 251, 0.8) !important;
-    border: 1.5px solid #e5e7eb !important;
-    border-radius: 1rem !important;
-    padding: 0.875rem 1.25rem !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    background: #ffffff !important;
+    border: 1.5px solid var(--neutral-200) !important;
+    border-radius: 0.625rem !important;
+    padding: 0.625rem 1rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     width: 100% !important;
     outline: none !important;
-    color: #1f2937 !important;
+    color: var(--neutral-900) !important;
     font-weight: 500 !important;
 }
+
 .hvu-input:focus {
-    border-color: #BE1E2D !important;
+    border-color: var(--hvu-red) !important;
     background: #ffffff !important;
-    box-shadow: 0 0 0 4px rgba(190, 30, 45, 0.15), 0 4px 6px -1px rgba(0,0,0,0.05) !important;
+    box-shadow: 0 0 0 3px rgba(190, 30, 45, 0.12) !important;
 }
 
-/* Premium Small Input Style */
 .hvu-input-sm {
-    background: rgba(249, 250, 251, 0.8) !important;
-    border: 1px solid #e5e7eb !important;
-    border-radius: 0.75rem !important;
-    padding: 0.5rem 0.875rem !important;
-    transition: all 0.3s ease !important;
+    background: #ffffff !important;
+    border: 1px solid var(--neutral-200) !important;
+    border-radius: 0.5rem !important;
+    padding: 0.375rem 0.75rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     width: 100% !important;
     outline: none !important;
     font-size: 0.875rem !important;
     font-weight: 500 !important;
 }
+
 .hvu-input-sm:focus {
-    border-color: #BE1E2D !important;
+    border-color: var(--hvu-red) !important;
     background: #ffffff !important;
-    box-shadow: 0 0 0 3px rgba(190, 30, 45, 0.15) !important;
+    box-shadow: 0 0 0 2px rgba(190, 30, 45, 0.12) !important;
 }
 
-/* Premium Primary Button */
+/* Primary Button */
 .hvu-btn-primary {
-    background: linear-gradient(135deg, #BE1E2D 0%, #A01926 100%);
+    background: var(--hvu-red);
     color: #ffffff;
-    font-weight: 700;
-    padding: 0.875rem 1.75rem;
-    border-radius: 9999px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 14px 0 rgba(190, 30, 45, 0.39);
+    font-weight: 600;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: none;
+    box-shadow: 0 1px 3px rgba(190, 30, 45, 0.2);
+    min-height: var(--touch-target-min);
 }
+
 .hvu-btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(190, 30, 45, 0.5);
-    background: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%);
+    background: var(--hvu-red-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(190, 30, 45, 0.3);
 }
+
 .hvu-btn-primary:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 8px rgba(190, 30, 45, 0.4);
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(190, 30, 45, 0.2);
 }
+
+/* Secondary Button */
+.hvu-btn-secondary {
+    background: #ffffff;
+    color: var(--neutral-700);
+    border: 1px solid var(--neutral-300);
+    font-weight: 500;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-target-min);
+}
+
+.hvu-btn-secondary:hover {
+    background: var(--neutral-100);
+    color: var(--neutral-900);
+}
+
+/* ==========================================================================
+   5. Accessible Focus Ring
+   ========================================================================== */
+
+:focus-visible {
+    outline: 2px solid var(--hvu-red) !important;
+    outline-offset: 2px !important;
+}
+
+
+/* ==========================================================================
+   6. Admin Responsive Modules (Enrollment, Tables, Reports)
+   ========================================================================== */
+
+/* Enrollment Process (admin/enrollment/process.php) - Tablet & Mobile (< 1024px) */
+@media (max-width: 1023px) {
+    .ep-wrapper {
+        height: auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        overflow-x: hidden !important;
+    }
+    .ep-body {
+        flex-direction: column !important;
+        overflow: visible !important;
+    }
+    .ep-left {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-right: none !important;
+        border-bottom: 2px solid var(--neutral-200) !important;
+        overflow: visible !important;
+    }
+    .ep-right {
+        width: 100% !important;
+        min-height: 420px !important;
+        overflow: visible !important;
+    }
+    .ep-card-area {
+        overflow-y: visible !important;
+        max-height: none !important;
+    }
+    .ep-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+    }
+    .ep-search-zone {
+        padding: 0.625rem 0.75rem !important;
+    }
+    .ep-action-dock {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 40 !important;
+    }
+    .ep-profile-header {
+        flex-wrap: wrap !important;
+    }
+    .ep-tabs {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .ep-tab {
+        white-space: nowrap !important;
+        padding: 0.625rem 0.75rem !important;
+    }
+}
+
+/* Virtual Admission & Data Grids Sticky Header */
+.sticky-table-header th {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: #f8fafc;
+}
+
+/* Touch targets for admin pagination & action buttons */
+.admin-action-btn {
+    min-height: 38px;
+    min-width: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   7. Candidate Review Responsive (admin/review.php)
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+    #review-action-bar {
+        left: 0 !important;
+        padding: 10px 14px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+    #review-action-bar > div:first-child,
+    #review-action-bar > div:last-child {
+        display: none !important;
+    }
+    #review-action-bar > div.flex {
+        width: 100% !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+    #review-action-bar button,
+    #review-action-bar input,
+    #review-action-bar a {
+        padding: 8px 12px !important;
+        font-size: 12px !important;
+        min-height: 44px !important;
+        flex: 1 1 auto !important;
+        text-align: center !important;
+        justify-content: center !important;
+    }
+    #review-action-bar #quickSearchCccdInput {
+        max-width: 110px !important;
+        flex: 0 1 110px !important;
+    }
+    #review-action-bar .w-12 {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #reviewModal > div,
+    #noteModal > div,
+    #emailModal > div {
+        max-width: 95vw !important;
+        width: 95vw !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+        border-radius: 1rem !important;
+    }
+    #reviewTabs {
+        padding: 4px !important;
+    }
+    #reviewTabs .tab-btn {
+        font-size: 11px !important;
+        padding: 6px 10px !important;
+    }
+}
+
+/* ==========================================================================
+   8. Virtual Admission Responsive (admin/virtual_admission/index.php)
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+    .virtual-admission-container {
+        padding: 0.75rem !important;
+    }
+    .va-toolbar-group {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+    .va-toolbar-group button {
+        flex: 1 1 calc(50% - 0.5rem) !important;
+        justify-content: center !important;
+        min-height: 44px !important;
+    }
+}
+
+/* ==========================================================================
+   9. Public Calculator Enhancements (calculator.php)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+    .calculator-container {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    .calculator-score-table input {
+        font-size: 14px !important;
+        padding: 6px 2px !important;
+    }
+    .btn-hvu-calculate {
+        width: 100% !important;
+        min-height: 44px !important;
+    }
+}
+

@@ -21,12 +21,12 @@
             background: #94a3b8;
         }
     </style>
-    <header class="mb-8 flex justify-between items-center">
+    <header class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
             <a href="<?= url('/admin/master-data') ?>" class="text-[#0066FF] text-xs font-bold uppercase tracking-widest hover:underline transition block mb-2">&larr; Quay lại danh mục</a>
             <h2 class="text-3xl font-black text-gray-900 uppercase">Quản lý Ngành học</h2>
         </div>
-        <div class="flex space-x-2">
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
             <a href="<?= url('/admin/master-data/majors/export') ?>?csrf_token=<?= (string) $this->csrfToken() ?>" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-xl shadow transition flex items-center">
                 <i class="fas fa-file-export mr-2"></i> Xuất Excel
             </a>

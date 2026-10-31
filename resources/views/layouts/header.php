@@ -263,8 +263,8 @@
                     <?php endif; ?>
 
                     <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" class="md:hidden text-gray-600 hover:text-hvu-red focus:outline-none ml-2">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden touch-target p-2 rounded-lg text-gray-700 hover:text-hvu-red hover:bg-gray-100 transition focus:outline-none focus:ring-2 focus:ring-hvu-red/20 ml-1">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
                         </svg>
                     </button>
@@ -339,4 +339,5 @@
         });
     </script>
 
-    <main class="flex-grow container mx-auto px-4 py-6 md:py-8">
+    <?php $mainClass = $mainClass ?? 'flex-grow container mx-auto px-4 py-6 md:py-8'; ?>
+    <main class="<?= $mainClass ?>">

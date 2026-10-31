@@ -645,25 +645,102 @@ function sort_url($field, $currentSort, $currentDir, $baseUrl, $filters) {
     <!-- Mobile Card View -->
     <div class="block md:hidden space-y-3">
         <?php if (empty($candidates)): ?>
-             <div class="bg-white rounded-xl p-6 text-center text-slate-400 italic">Không tìm thấy dữ liệu.</div>
+             <div class="bg-white rounded-2xl p-8 text-center text-slate-400 italic border border-slate-200">
+                 <i class="fas fa-search text-3xl mb-2 text-slate-300"></i>
+                 <p class="text-sm font-medium">Không tìm thấy dữ liệu phù hợp.</p>
+             </div>
         <?php else: ?>
-            <?php foreach ($candidates as $c): ?>
-                <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-100 flex items-center justify-between">
-                    <div class="flex items-center gap-3 overflow-hidden">
-                        <div class="w-8 h-8 rounded-full bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center font-bold text-slate-300 text-lg">
-                             <?php if (!empty($c['anh_dai_dien'])): ?>
-                                <img src="<?= strpos($c['anh_dai_dien'], 'http') === 0 ? google_drive_thumbnail_url($c['anh_dai_dien'], 'w100') : asset($c['anh_dai_dien']) ?>" class="w-full h-full object-cover">
-                             <?php else: ?><i class="fas fa-user scale-75"></i><?php endif; ?>
+            <?php foreach ($candidates as $c):
+                $avatar = !empty($c['anh_dai_dien']) ? (strpos($c['anh_dai_dien'], 'http') === 0 ? google_drive_thumbnail_url($c['anh_dai_dien'], 'w100') : asset($c['anh_dai_dien'])) : null;
+                $reviewSessParam = !empty($filters['session_id']) ? '&session_id=' . $filters['session_id'] : '';
+                $mStatus = trim($c['master_status'] ?? '');
+                $stLower = mb_strtolower($mStatus, 'UTF-8');
+                $badgeBg = 'bg-amber-50 text-amber-700 border-amber-200';
+                $badgeIcon = 'fa-clock text-amber-500';
+                $statusText = $mStatus ?: 'Chờ duyệt';
+                if (strpos($stLower, 'đã duyệt') !== false || strpos($stLower, 'approved') !== false) {
+                    $badgeBg = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                    $badgeIcon = 'fa-check-circle text-emerald-500';
+                } elseif (strpos($stLower, 'từ chối') !== false || strpos($stLower, 'rejected') !== false) {
+                    $badgeBg = 'bg-rose-50 text-rose-700 border-rose-200';
+                    $badgeIcon = 'fa-times-circle text-rose-500';
+                } elseif (strpos($stLower, 'yêu cầu sửa') !== false) {
+                    $badgeBg = 'bg-blue-50 text-blue-700 border-blue-200';
+                    $badgeIcon = 'fa-edit text-blue-500';
+                }
+            ?>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <!-- Top: Checkbox, Name, Status Badge -->
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <input type="checkbox" name="ids[]" value="<?= $c['so_cccd'] ?>" class="item-checkbox rounded border-gray-300 text-[#0066FF] focus:ring-blue-600 w-5 h-5 flex-shrink-0">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center font-bold text-slate-400">
+                                <?php if ($avatar): ?>
+                                    <img src="<?= $avatar ?>" class="w-full h-full object-cover">
+                                <?php else: ?>
+                                    <i class="fas fa-user text-slate-400"></i>
+                                <?php endif; ?>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-bold text-sm text-slate-800 truncate"><?= htmlspecialchars($c['ho_va_ten']) ?></h4>
+                                <div class="flex items-center gap-2 mt-0.5 text-xs text-slate-500">
+                                    <span class="font-mono font-semibold text-blue-600"><?= htmlspecialchars($c['so_cccd']) ?></span>
+                                    <span>•</span>
+                                    <span><?= $c['ngay_sinh'] ? date('d/m/Y', strtotime($c['ngay_sinh'])) : '-' ?></span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="overflow-hidden">
-                             <p class="font-bold text-sm text-slate-800 truncate"><?= htmlspecialchars($c['ho_va_ten']) ?></p>
-                             <div class="flex items-center gap-2 mt-0.5">
-                                 <span class="text-[10px] py-0.5 px-1.5 rounded-md bg-blue-50 text-blue-600 font-bold"><?= htmlspecialchars($c['so_cccd']) ?></span>
-                                 <span class="text-[10px] text-slate-400"><?= $c['ngay_sinh'] ? date('d/m/Y', strtotime($c['ngay_sinh'])) : '' ?></span>
-                             </div>
-                        </div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border <?= $badgeBg ?> flex-shrink-0">
+                            <i class="fas <?= $badgeIcon ?>"></i> <?= htmlspecialchars($statusText) ?>
+                        </span>
                     </div>
-                    <?php /* Mobile action buttons đã bị xóa */ ?>
+
+                    <!-- Middle: Contact & Location Info -->
+                    <div class="bg-slate-50 rounded-xl p-2.5 text-xs text-slate-600 space-y-1.5 border border-slate-100">
+                        <?php if (!empty($c['dien_thoai'])): ?>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400 font-medium">Điện thoại:</span>
+                                <a href="tel:<?= htmlspecialchars($c['dien_thoai']) ?>" class="font-bold text-blue-600 hover:underline flex items-center gap-1">
+                                    <i class="fas fa-phone-alt text-[10px]"></i> <?= htmlspecialchars($c['dien_thoai']) ?>
+                                </a>
+                            </div>
+                        <?php endif; ?>
+                        <?php if (!empty($c['ten_tinh'])): ?>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400 font-medium">Hộ khẩu:</span>
+                                <span class="font-semibold text-slate-700 truncate max-w-[200px]"><?= htmlspecialchars($c['ten_tinh']) ?></span>
+                            </div>
+                        <?php endif; ?>
+                        <?php if (!empty($c['ghi_chu'])): ?>
+                            <div class="flex items-start justify-between gap-2 pt-1 border-t border-slate-200/60">
+                                <span class="text-slate-400 font-medium flex-shrink-0">Ghi chú:</span>
+                                <span class="text-slate-500 italic text-[11px] text-right truncate"><?= htmlspecialchars($c['ghi_chu']) ?></span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- Bottom Action Buttons: Full Touch Target (>= 44px) -->
+                    <div class="flex items-center gap-2 pt-1">
+                        <?php if ($mode === 'review'): ?>
+                            <a href="<?= url('/admin/review?cccd=' . $c['so_cccd'] . $reviewSessParam) ?>" 
+                               class="flex-1 touch-target px-4 py-2.5 bg-[#0066FF] hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 uppercase tracking-wide">
+                                <i class="fas fa-clipboard-check"></i> Duyệt hồ sơ
+                            </a>
+                        <?php else: ?>
+                            <a href="<?= url('/admin/review?cccd=' . $c['so_cccd'] . $reviewSessParam) ?>" 
+                               class="flex-1 touch-target px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-eye"></i> Xem chi tiết
+                            </a>
+                        <?php endif; ?>
+                        <button type="button" onclick="sendSingleEmail('<?= $c['so_cccd'] ?>')" 
+                                class="touch-target px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-100 transition flex items-center justify-center gap-1" title="Gửi Email">
+                            <i class="fas fa-envelope"></i>
+                        </button>
+                        <button type="button" onclick="openPasswordModal('<?= $c['so_cccd'] ?>', '<?= htmlspecialchars($c['ho_va_ten']) ?>')" 
+                                class="touch-target px-3 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs rounded-xl border border-amber-100 transition flex items-center justify-center gap-1" title="Đổi mật khẩu">
+                            <i class="fas fa-key"></i>
+                        </button>
+                    </div>
                 </div>
             <?php endforeach; ?>
         <?php endif; ?>

@@ -26,8 +26,8 @@
     <?php endif; ?>
     <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
 
-    <div class="flex items-center justify-between">
-        <div class="flex items-center gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
             <h2 class="text-lg font-bold text-slate-800 uppercase flex items-center gap-2">
                 <i class="fas fa-user-edit text-[#0066FF]"></i>
                 <?= htmlspecialchars($user['ho_va_ten'] ?? 'Chưa có tên') ?>
@@ -272,7 +272,7 @@
     </div>
 
     <!-- Submit -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 lg:gap-3 flex-wrap justify-center">
         <button type="button" onclick="openReviewModal()" class="px-8 py-3.5 bg-emerald-600 text-white font-medium rounded-xl shadow-xl hover:bg-emerald-700 hover:-translate-y-0.5 transition-all flex items-center text-sm whitespace-nowrap ring-4 ring-emerald-500/10">
             Duyệt hồ sơ
         </button>

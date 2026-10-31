@@ -27,6 +27,7 @@
     $tailwindVer = file_exists($tailwindFile) ? filemtime($tailwindFile) : time();
     ?>
     <link rel="stylesheet" href="<?= url('/assets/css/tailwind.min.css?v=' . $tailwindVer) ?>" fetchpriority="high">
+    <link rel="stylesheet" href="<?= url('/assets/css/hvu-components.css?v=' . $tailwindVer) ?>">
 
     <!-- Google Fonts — font-display=swap prevents FOIT -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -240,8 +241,8 @@
                 </div>
             </a>
             <!-- Mobile Close Button -->
-            <button @click="mobileMenuOpen = false" class="lg:hidden ml-auto text-white/50 hover:text-white">
-                <i class="fas fa-times text-lg"></i>
+            <button @click="mobileMenuOpen = false" aria-label="Đóng menu" class="lg:hidden ml-auto touch-target p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition">
+                <i class="fas fa-times text-xl"></i>
             </button>
         </div>
 
@@ -418,7 +419,7 @@
         <header class="h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 px-4 lg:px-8 flex justify-between items-center">
             <div class="flex items-center overflow-hidden">
                 <!-- Hamburger Menu Component -->
-                <button @click="mobileMenuOpen = true" class="block lg:hidden mr-4 text-slate-500 hover:text-blue-600 transition-colors">
+                <button @click="mobileMenuOpen = true" aria-label="Mở menu quản trị" class="touch-target p-2 lg:hidden mr-3 text-slate-600 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
                     <i class="fas fa-bars text-xl"></i>
                 </button>
                 <h2 class="text-sm lg:text-xl font-bold text-slate-800 dark:text-white font-heading tracking-tight uppercase truncate">TRANG QUẢN TRỊ HỆ THỐNG TUYỂN SINH</h2>

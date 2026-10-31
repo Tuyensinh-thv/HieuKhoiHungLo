@@ -1,5 +1,6 @@
 <?php
 $title = 'Tuyển sinh Đại học Hùng Vương 2026 - Khởi đầu vững chắc';
+$mainClass = 'flex-grow w-full';
 include __DIR__ . '/layouts/header.php';
 $homeSettings = $homeSettings ?? [];
 ?>
@@ -222,8 +223,6 @@ if (isset($stepStatus)) {
         </div>
     </div>
 <?php endif; ?>
-
-</div>
 
 <!-- Countdown Timer Block (Full Width) -->
 <?php if (!empty($homeSettings['countdown_enabled']) && $homeSettings['countdown_enabled'] == '1' && !empty($homeSettings['countdown_deadline'])): ?>

@@ -90,17 +90,17 @@ main { padding-top: 0 !important; }
                             <tr class="hover:bg-gray-50 transition-colors">
                                 <td class="border border-gray-100 px-3 py-1.5 font-medium bg-gray-50/20" x-text="label"></td>
                                 <td class="border border-gray-100 p-0 text-center">
-                                    <input type="number" step="0.01" min="0" max="10" x-model="scores[sub].gr10" 
+                                    <input type="number" inputmode="decimal" step="0.01" min="0" max="10" x-model="scores[sub].gr10" 
                                            @blur="formatScore(sub, 'gr10')"
                                            class="w-full text-center p-1.5 border-0 focus:ring-0 placeholder-gray-400 bg-transparent score-input font-mono font-bold text-gray-900" placeholder="0.00">
                                 </td>
                                 <td class="border border-gray-100 p-0 text-center">
-                                    <input type="number" step="0.01" min="0" max="10" x-model="scores[sub].gr11" 
+                                    <input type="number" inputmode="decimal" step="0.01" min="0" max="10" x-model="scores[sub].gr11" 
                                            @blur="formatScore(sub, 'gr11')"
                                            class="w-full text-center p-1.5 border-0 focus:ring-0 placeholder-gray-400 bg-transparent score-input font-mono font-bold text-gray-900" placeholder="0.00">
                                 </td>
                                 <td class="border border-gray-100 p-0 text-center">
-                                    <input type="number" step="0.01" min="0" max="10" x-model="scores[sub].gr12" 
+                                    <input type="number" inputmode="decimal" step="0.01" min="0" max="10" x-model="scores[sub].gr12" 
                                            @blur="formatScore(sub, 'gr12')"
                                            class="w-full text-center p-1.5 border-0 focus:ring-0 placeholder-gray-400 bg-transparent score-input font-mono font-bold text-gray-900" placeholder="0.00">
                                 </td>
@@ -163,7 +163,7 @@ main { padding-top: 0 !important; }
                             <tr>
                                 <td class="border border-gray-100 px-3 py-1.5 font-medium bg-gray-50/20" x-text="label"></td>
                                 <td class="border border-gray-100 p-0 text-center">
-                                    <input type="number" step="0.01" min="0" max="10" x-model="scores[sub].exam" 
+                                    <input type="number" inputmode="decimal" step="0.01" min="0" max="10" x-model="scores[sub].exam" 
                                            @blur="formatScore(sub, 'exam')"
                                            class="w-full text-center p-1.5 border-0 focus:ring-0 placeholder-gray-400 bg-transparent score-input font-mono font-bold text-gray-900" placeholder="0.00">
                                 </td>
@@ -230,7 +230,7 @@ main { padding-top: 0 !important; }
                     </div>
                 </div>
                 <div class="mt-2 flex justify-center mb-0">
-                    <button @click="calculateBestResult" class="btn-hvu-calculate py-3 px-8 font-black rounded-xl shadow-md transition-all uppercase tracking-[0.1em] text-[10px] w-auto text-white flex items-center justify-center group overflow-hidden relative">
+                    <button @click="calculateBestResult" class="btn-hvu-calculate py-3 px-8 font-black rounded-xl shadow-md transition-all uppercase tracking-[0.1em] text-[10px] w-full sm:w-auto min-h-[44px] text-white flex items-center justify-center group overflow-hidden relative">
                         <span class="relative z-10 flex items-center">
                             <i class="fas fa-calculator mr-2 group-hover:rotate-12 transition-transform"></i>
                             Tính điểm xét tuyển

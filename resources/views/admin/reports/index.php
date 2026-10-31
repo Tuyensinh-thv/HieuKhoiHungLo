@@ -66,6 +66,32 @@ $allSessionsJson = json_encode(array_values(array_map(fn($s) => [
     margin-bottom: 24px;
     box-shadow: 0 1px 4px rgba(0,102,255,0.04);
 }
+@media (max-width: 767px) {
+    .session-filter-bar {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .session-filter-bar > div {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .session-filter-bar select {
+        flex: 1;
+        max-width: none !important;
+    }
+    .download-btn {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 0.78rem;
+    }
+    .export-table th, .export-table td {
+        padding: 0.6rem 0.5rem;
+    }
+}
 </style>
 
 <div class="max-w-5xl mx-auto">
