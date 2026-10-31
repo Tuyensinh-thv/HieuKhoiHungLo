@@ -1,7 +1,7 @@
 <?php $title = 'Đăng nhập - Tuyển sinh HVU'; include __DIR__ . '/../layouts/header.php'; ?>
 
-<div class="flex items-center justify-center py-12">
-    <div class="glass-card p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
+<div class="flex items-center justify-center py-6 px-4 sm:py-12">
+    <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
         <div class="flex justify-center mb-6">
             <img loading="lazy" src="<?= url('/assets/img/Logo.png') ?>" alt="Logo HVU" class="h-16">
         </div>

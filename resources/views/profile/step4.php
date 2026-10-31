@@ -11,7 +11,7 @@ include __DIR__ . '/../layouts/header.php';
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="bg-gray-100 px-6 py-4 border-b flex justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
+        <div class="bg-gray-100 px-3 sm:px-6 py-3 sm:py-4 border-b flex justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
             <a href="<?= url('/profile/step1') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2">
                 <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><i class="fas fa-check"></i></span>
                 <span class="hidden sm:block">Hồ sơ</span>
@@ -38,7 +38,7 @@ include __DIR__ . '/../layouts/header.php';
             </a>
         </div>
 
-        <div class="p-8">
+        <div class="p-4 sm:p-8">
             <?php if (!empty($error)): ?>
                 <div class="bg-red-50 border-l-4 border-hvu-red text-red-700 p-4 mb-6 rounded shadow-sm">
                     <p class="font-bold">Lỗi:</p>
@@ -159,7 +159,7 @@ include __DIR__ . '/../layouts/header.php';
                                                 <tr class="hover:bg-gray-50 transition-colors">
                                                     <td class="px-3 py-2.5 font-bold text-gray-800 text-left border-r sticky left-0 bg-white z-10 whitespace-nowrap"><?= $name ?></td>
                                                     <td class="p-1.5 border text-center">
-                                                        <input type="number" step="0.01" min="0" max="10" name="<?= $key ?>"
+                                                        <input type="number" inputmode="decimal" step="0.01" min="0" max="10" name="<?= $key ?>"
                                                             value="<?= isset($scores[$key]) ? $scores[$key] : '' ?>"
                                                             class="hvu-input-sm w-32 mx-auto text-center font-bold text-lg score-input" placeholder="0.00">
                                                     </td>

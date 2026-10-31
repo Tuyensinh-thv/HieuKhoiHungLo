@@ -12,10 +12,10 @@ ob_start();
             <p class="text-gray-500 text-sm mt-1">Quản lý các bài viết, tin tức và thông báo trên trang chủ.</p>
         </div>
 
-        <div class="flex items-center gap-2 ml-auto">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
             <!-- Search Form -->
-            <form action="" method="GET" class="flex items-center gap-2">
-                <div class="relative w-48 sm:w-64">
+            <form action="" method="GET" class="flex items-center gap-2 flex-1 sm:flex-initial">
+                <div class="relative w-full sm:w-64">
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
                         <i class="fas fa-search"></i>
                     </span>

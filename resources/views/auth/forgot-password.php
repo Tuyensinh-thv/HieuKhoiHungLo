@@ -1,7 +1,7 @@
 <?php $title = 'Quên mật khẩu - Tuyển sinh HVU'; include __DIR__ . '/../layouts/header.php'; ?>
 
-<div class="flex items-center justify-center py-12">
-    <div class="glass-card p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
+<div class="flex items-center justify-center py-6 px-4 sm:py-12">
+    <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
         <h2 class="text-2xl font-bold text-center text-hvu-red mb-6">Khôi phục Mật khẩu</h2>
         
         <?php if (isset($error)): ?>

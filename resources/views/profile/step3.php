@@ -10,7 +10,7 @@
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="bg-gray-100 px-6 py-4 border-b flex justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
+        <div class="bg-gray-100 px-3 sm:px-6 py-3 sm:py-4 border-b flex justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
             <a href="<?= url('/profile/step1') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
                 <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -45,7 +45,7 @@
             </a>
         </div>
 
-        <div class="p-8">
+        <div class="p-4 sm:p-8">
             <?php if (isset($error)): ?>
                 <div class="bg-red-50 border-l-4 border-hvu-red text-red-700 p-4 rounded mb-6">
                     <p class="font-bold">Lỗi:</p>

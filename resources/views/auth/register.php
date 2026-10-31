@@ -1,7 +1,7 @@
 <?php $title = 'Đăng ký - Tuyển sinh HVU'; include __DIR__ . '/../layouts/header.php'; ?>
 
-<div class="flex items-center justify-center py-12">
-    <div class="glass-card p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
+<div class="flex items-center justify-center py-6 px-4 sm:py-12">
+    <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
         <h2 class="text-2xl font-bold text-center text-hvu-red mb-6">Đăng ký Hồ sơ</h2>
         
         <?php if (isset($error)): ?>
@@ -27,7 +27,7 @@
                 <input type="text" name="fullname" value="<?= htmlspecialchars($old['fullname'] ?? '') ?>" required class="hvu-input uppercase" placeholder="Nhập họ và tên đầy đủ" oninput="this.value = this.value.toUpperCase();">
             </div>
 
-            <div class="grid grid-cols-2 gap-4 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 <div>
                     <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                         <i class="fas fa-phone text-hvu-red mr-2"></i> SĐT
@@ -42,7 +42,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                 <div>
                     <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                         <i class="fas fa-key text-hvu-red mr-2"></i> Mật khẩu <span class="text-red-500 ml-1">*</span>

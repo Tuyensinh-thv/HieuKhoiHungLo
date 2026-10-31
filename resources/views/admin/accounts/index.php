@@ -56,7 +56,7 @@
 </div>
 
 <!-- Table Card Container -->
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden accounts-table-container">
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-x-auto accounts-table-container">
     <table class="accounts-table">
         <thead>
             <tr>
