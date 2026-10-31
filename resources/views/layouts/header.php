@@ -288,9 +288,10 @@
                     
                     // Simplify classes for mobile view
                     $mobileClass = 'block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg text-center font-medium';
-                    if (strpos($menu['css_class'], 'bg-hvu-red') !== false) {
+                    $menuClass = (string)($menu['css_class'] ?? '');
+                    if (strpos($menuClass, 'bg-hvu-red') !== false) {
                         $mobileClass = 'block px-4 py-3 bg-hvu-red text-white font-bold rounded-lg text-center shadow mt-2';
-                    } elseif (strpos($menu['css_class'], 'hvu-btn-primary') !== false) {
+                    } elseif (strpos($menuClass, 'hvu-btn-primary') !== false) {
                         $mobileClass = 'block px-4 py-3 bg-blue-50 text-blue-700 font-bold rounded-lg mb-1 mt-2';
                     }
 
