@@ -394,7 +394,7 @@ class BackupService
         $isWin = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
         $ext = $isWin ? '.exe' : '';
 
-        // Try PG_BIN_PATH first
+        // 1. Try PG_BIN_PATH first
         if (!empty($this->pgBinPath)) {
             $path = rtrim($this->pgBinPath, '/\\') . DIRECTORY_SEPARATOR . $name . $ext;
             if (file_exists($path)) {
@@ -402,7 +402,34 @@ class BackupService
             }
         }
 
-        // Try system PATH
+        // 2. Try common system locations (Linux & Windows)
+        $candidates = $isWin ? [
+            'C:\\Program Files\\PostgreSQL\\17\\bin',
+            'C:\\Program Files\\PostgreSQL\\16\\bin',
+            'C:\\Program Files\\PostgreSQL\\15\\bin',
+            'C:\\Program Files\\PostgreSQL\\14\\bin',
+            'C:\\Program Files\\PostgreSQL\\13\\bin',
+            'C:\\Program Files\\PostgreSQL\\12\\bin',
+            'C:\\PostgreSQL\\bin',
+        ] : [
+            '/usr/lib/postgresql/14/bin',
+            '/usr/lib/postgresql/15/bin',
+            '/usr/lib/postgresql/16/bin',
+            '/usr/lib/postgresql/17/bin',
+            '/usr/lib/postgresql/13/bin',
+            '/usr/lib/postgresql/12/bin',
+            '/usr/bin',
+            '/usr/local/bin',
+        ];
+
+        foreach ($candidates as $dir) {
+            $path = rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . $name . $ext;
+            if (file_exists($path)) {
+                return $path;
+            }
+        }
+
+        // 3. Try system PATH
         if ($this->commandExists($name)) {
             return $name;
         }
@@ -412,8 +439,9 @@ class BackupService
 
     protected function commandExists($cmd)
     {
-        $where = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? 'where' : 'which';
-        $process = proc_open("$where $cmd", [
+        $isWin = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
+        $where = $isWin ? "where $cmd" : "command -v $cmd 2>/dev/null || which $cmd 2>/dev/null";
+        $process = proc_open($where, [
             1 => ['pipe', 'w'],
             2 => ['pipe', 'w'],
         ], $pipes);
