@@ -266,7 +266,7 @@ class BackupController extends Controller
             } else {
                 $this->redirect(url('/admin/system/backup?error=Lỗi khi khôi phục'));
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->redirect(url('/admin/system/backup?error=Lỗi: ' . urlencode($e->getMessage())));
         }
     }

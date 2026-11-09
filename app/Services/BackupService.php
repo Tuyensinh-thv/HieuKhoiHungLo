@@ -234,7 +234,7 @@ class BackupService
                     $db->exec('ALTER TABLE "' . $fk['table_name'] . '" DROP CONSTRAINT "' . $fk['constraint_name'] . '"');
                 } catch (\Exception $e) {
                     error_log("Failed to drop constraint {$fk['constraint_name']} on {$fk['table_name']}: " . $e->getMessage());
-                    file_put_contents(public_path('error_log_service.txt'), "FK Drop Failed: " . $e->getMessage() . "\n", FILE_APPEND);
+                    @file_put_contents(dirname(__DIR__, 2) . '/storage/logs/backup.log', "FK Drop Failed: " . $e->getMessage() . "\n", FILE_APPEND);
                 }
             }
 
@@ -263,7 +263,7 @@ class BackupService
             }
         } catch (\Exception $e) {
             error_log("Pre-clean connection failed: " . $e->getMessage());
-            file_put_contents(public_path('error_log_service.txt'), "Pre-clean failed: " . $e->getMessage() . "\n", FILE_APPEND);
+            @file_put_contents(dirname(__DIR__, 2) . '/storage/logs/backup.log', "Pre-clean failed: " . $e->getMessage() . "\n", FILE_APPEND);
         }
 
         exec($cmd, $output, $returnCode);
