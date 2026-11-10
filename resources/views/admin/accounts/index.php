@@ -1,137 +1,137 @@
 <?php $title = 'Quản lý Tài khoản - Admin'; ?>
 <?php ob_start(); ?>
 
-<!-- Custom Styles matching the candidate table style with grid lines and normal fonts -->
-<style>
-    .accounts-table-container {
-        background: #fff;
-    }
-    .accounts-table {
-        border-collapse: separate !important;
-        border-spacing: 0;
-        width: 100%;
-    }
-    .accounts-table th, .accounts-table td {
-        padding: 0.5rem 0.75rem;
-        border: none !important;
-        border-bottom: 1px solid #e2e8f0 !important;
-        border-right: 1px solid #e2e8f0 !important;
-        vertical-align: middle;
-        font-size: 14px;
-        font-weight: 400 !important; /* Chữ thường, không đậm */
-        color: #0f172a !important; /* Màu đen/slate đậm tối giản */
-    }
-    .accounts-table th:first-child, .accounts-table td:first-child {
-        border-left: 1px solid #e2e8f0 !important;
-    }
-    .accounts-table thead tr:first-child th {
-        border-top: 1px solid #e2e8f0 !important;
-    }
-
-    /* Header Styling */
-    .accounts-table thead th {
-        background-color: #f8fafc !important;
-        color: #475569 !important;
-        font-weight: 600 !important; /* Đậm vừa phải cho tiêu đề */
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-        font-size: 13px !important;
-    }
-
-    /* Hover State */
-    .accounts-table tbody tr:hover td {
-        background-color: #f8fafc !important;
-    }
-</style>
-
-<!-- Compact Header -->
-<div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-    <div>
-        <h2 class="text-xl lg:text-2xl font-black text-slate-800 dark:text-white uppercase tracking-tight font-heading">Quản lý Tài khoản</h2>
-        <p class="text-xs text-slate-400 dark:text-slate-500 font-medium">Danh sách quản trị viên và cán bộ xử lý hệ thống</p>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Breadcrumb & Header -->
+    <div class="mb-6">
+        <nav class="flex items-center text-xs text-gray-500 mb-2 space-x-2">
+            <a href="<?= url('/admin/dashboard') ?>" class="hover:text-blue-700 transition">Hệ thống</a>
+            <span>/</span>
+            <span class="text-gray-900 font-medium">Tài khoản Admin</span>
+        </nav>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-medium text-gray-900">Quản lý Tài khoản Quản trị</h1>
+                <p class="text-sm text-gray-500 mt-0.5">Danh sách cán bộ quản trị, phân quyền xử lý và trạng thái hoạt động trên hệ thống.</p>
+            </div>
+            <a href="<?= url('/admin/accounts/create') ?>" class="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-md shadow-sm transition">
+                <i class="fas fa-plus text-xs"></i>
+                <span>Thêm tài khoản mới</span>
+            </a>
+        </div>
     </div>
-    <a href="<?= url('/admin/accounts/create') ?>" class="inline-flex items-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-blue-100 dark:shadow-none hover:-translate-y-0.5 transition duration-150">
-        <i class="fas fa-plus mr-1.5"></i> Thêm mới
-    </a>
-</div>
 
-<!-- Table Card Container -->
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-x-auto accounts-table-container">
-    <table class="accounts-table">
-        <thead>
-            <tr>
-                <th class="w-1/6">Tài khoản</th>
-                <th class="w-1/4">Tên hiển thị</th>
-                <th class="w-1/3">Phân quyền</th>
-                <th class="w-1/8 text-center">Trạng thái</th>
-                <th class="w-1/8 text-right">Tác vụ</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php if (empty($accounts)): ?>
-                <tr>
-                    <td colspan="5" class="px-6 py-12 text-center text-slate-400 italic font-normal">
-                        Danh sách trống.
-                    </td>
-                </tr>
-            <?php else: ?>
-                <?php foreach ($accounts as $acc): ?>
-                    <tr class="group">
-                        <!-- Tài khoản (Username) -->
-                        <td class="font-mono text-slate-800 dark:text-slate-200">
-                            @<?= htmlspecialchars($acc['ten_dang_nhap']) ?>
-                        </td>
-                        
-                        <!-- Tên hiển thị -->
-                        <td class="text-slate-800 dark:text-slate-200">
-                            <?= htmlspecialchars($acc['ho_ten']) ?>
-                        </td>
-                        
-                        <!-- Phân quyền (Roles/Permissions) -->
-                        <td class="text-slate-800 dark:text-slate-200">
-                            <?php 
-                                $perms = json_decode($acc['permissions'] ?? '[]', true);
-                                if (in_array('all', $perms)) {
-                                    echo 'super admin';
-                                } else {
-                                    if (empty($perms)) {
-                                        echo '<span class="text-slate-400 dark:text-slate-600 italic">không có quyền</span>';
-                                    } else {
-                                        echo implode(', ', array_map('strtolower', $perms));
-                                    }
-                                }
-                            ?>
-                        </td>
-                        
-                        <!-- Trạng thái (Status) -->
-                        <td class="text-center">
-                            <span class="inline-flex items-center text-slate-800 dark:text-slate-200">
-                                <span class="w-1.5 h-1.5 rounded-full <?= $acc['is_active'] ? 'bg-emerald-500' : 'bg-slate-300' ?> mr-1.5"></span>
-                                <?= $acc['is_active'] ? 'hoạt động' : 'khóa' ?>
-                            </span>
-                        </td>
-                        
-                        <!-- Tác vụ (Actions) -->
-                        <td class="text-right">
-                            <div class="flex items-center justify-end space-x-1">
-                                <a href="<?= url('/admin/accounts/edit?id=' . $acc['id']) ?>" 
-                                   class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-700 rounded-lg transition-colors" title="Chỉnh sửa">
-                                    <i class="fas fa-edit text-sm"></i>
-                                </a>
-                                <?php if ($acc['id'] != $_SESSION['admin_id'] && $acc['id'] != 1): ?>
-                                    <a href="<?= url('/admin/accounts/delete?id=' . $acc['id']) ?>" 
-                                       onclick="return confirm('Bạn có chắc chắn muốn xóa tài khoản này?')" 
-                                       class="p-2 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-lg transition-colors" title="Xóa">
-                                        <i class="fas fa-trash-alt text-sm"></i>
-                                    </a>
-                                <?php endif; ?>
-                            </div>
-                        </td>
+    <!-- Alert Messages -->
+    <?php if (isset($_SESSION['success'])): ?>
+        <div class="mb-5 p-3.5 bg-emerald-50 border border-emerald-200 rounded-md text-emerald-800 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-check-circle text-emerald-600"></i>
+                <span><?= htmlspecialchars($_SESSION['success']); unset($_SESSION['success']); ?></span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700">&times;</button>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['error'])): ?>
+        <div class="mb-5 p-3.5 bg-rose-50 border border-rose-200 rounded-md text-rose-800 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-exclamation-triangle text-rose-600"></i>
+                <span><?= htmlspecialchars($_SESSION['error']); unset($_SESSION['error']); ?></span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700">&times;</button>
+        </div>
+    <?php endif; ?>
+
+    <!-- Table Container -->
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+            <span class="text-xs font-medium text-gray-700 uppercase tracking-wider">Danh sách tài khoản cán bộ (<?= count($accounts ?? []) ?>)</span>
+            <span class="text-xs text-gray-500">Bảo mật đa lớp & phân quyền RBAC</span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm text-gray-900">
+                <thead>
+                    <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
+                        <th class="py-3 px-4 w-12 text-center">STT</th>
+                        <th class="py-3 px-4 w-48">Tên đăng nhập</th>
+                        <th class="py-3 px-4">Họ và tên cán bộ</th>
+                        <th class="py-3 px-4">Vai trò / Phân quyền</th>
+                        <th class="py-3 px-4 text-center w-36">Trạng thái</th>
+                        <th class="py-3 px-4 text-center w-28">Thao tác</th>
                     </tr>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </tbody>
-    </table>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    <?php if (empty($accounts)): ?>
+                        <tr>
+                            <td colspan="6" class="py-12 px-4 text-center text-gray-500">
+                                <i class="fas fa-user-shield text-3xl text-gray-300 mb-2 block"></i>
+                                <span>Chưa có tài khoản nào được khai báo.</span>
+                            </td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($accounts as $idx => $acc): ?>
+                            <tr class="hover:bg-gray-50/80 transition">
+                                <td class="py-3 px-4 text-center text-gray-500 text-xs font-normal">
+                                    <?= $idx + 1 ?>
+                                </td>
+                                <td class="py-3 px-4 font-mono text-xs font-medium text-blue-800">
+                                    @<?= htmlspecialchars($acc['ten_dang_nhap']) ?>
+                                </td>
+                                <td class="py-3 px-4 font-normal text-gray-900">
+                                    <div class="font-medium text-gray-900"><?= htmlspecialchars($acc['ho_ten']) ?></div>
+                                    <?php if (!empty($acc['email'])): ?>
+                                        <div class="text-xs text-gray-500"><?= htmlspecialchars($acc['email']) ?></div>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="py-3 px-4 text-xs">
+                                    <?php 
+                                        $perms = json_decode($acc['permissions'] ?? '[]', true);
+                                        if (in_array('all', $perms)) {
+                                            echo '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-purple-50 text-purple-700 border border-purple-200">Toàn quyền (Super Admin)</span>';
+                                        } else {
+                                            if (empty($perms)) {
+                                                echo '<span class="text-gray-400 italic">Chưa gán quyền</span>';
+                                            } else {
+                                                echo '<span class="text-gray-700 font-normal">' . htmlspecialchars(implode(', ', $perms)) . '</span>';
+                                            }
+                                        }
+                                    ?>
+                                </td>
+                                <td class="py-3 px-4 text-center">
+                                    <?php if ($acc['is_active']): ?>
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                            Hoạt động
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-gray-100 text-gray-600 border border-gray-200">
+                                            Khóa
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="py-3 px-4 text-center">
+                                    <div class="flex items-center justify-center gap-1.5">
+                                        <a href="<?= url('/admin/accounts/edit?id=' . $acc['id']) ?>" 
+                                           class="px-2 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa">
+                                            Sửa
+                                        </a>
+                                        <?php if ($acc['id'] != $_SESSION['admin_id'] && $acc['id'] != 1): ?>
+                                            <a href="<?= url('/admin/accounts/delete?id=' . $acc['id']) ?>" 
+                                               onclick="return confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa tài khoản này?')" 
+                                               class="px-2 py-1 text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition" title="Xóa">
+                                                Xóa
+                                            </a>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 
 <?php 
