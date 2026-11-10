@@ -1,108 +1,149 @@
 <?php $title = 'Quản lý Đợt Tuyển sinh - Admin'; ?>
 <?php ob_start(); ?>
 
-<div class="max-w-6xl mx-auto p-4 md:p-8">
-    <header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-            <a href="<?= url('/admin/master-data') ?>" class="text-[#0066FF] text-xs font-bold uppercase tracking-widest hover:underline transition block mb-2">&larr; Quay lại danh mục</a>
-            <h2 class="text-3xl font-black text-slate-800 uppercase font-heading">Đợt Tuyển sinh</h2>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Breadcrumb & Header -->
+    <div class="mb-6">
+        <nav class="flex items-center text-xs text-gray-500 mb-2 space-x-2">
+            <a href="<?= url('/admin/dashboard') ?>" class="hover:text-blue-700 transition">Hệ thống</a>
+            <span>/</span>
+            <span class="text-gray-700">Cấu hình tuyển sinh</span>
+            <span>/</span>
+            <span class="text-gray-900 font-medium">Đợt tuyển sinh</span>
+        </nav>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-medium text-gray-900">Quản lý Đợt Tuyển sinh</h1>
+                <p class="text-sm text-gray-500 mt-0.5">Khai báo danh mục đợt xét tuyển, thời gian thu nhận hồ sơ và chế độ vận hành dữ liệu.</p>
+            </div>
+            <button onclick="openModal()" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-md shadow-sm transition">
+                <i class="fas fa-plus text-xs"></i>
+                <span>Thêm đợt mới</span>
+            </button>
         </div>
-        <button onclick="openModal()" class="bg-[#0066FF] hover:bg-blue-700 text-white font-black py-3 px-6 rounded-xl shadow-lg transform hover:scale-105 transition flex items-center">
-            <i class="fas fa-plus mr-2"></i> Thêm đợt mới
-        </button>
-    </header>
+    </div>
 
-    <div class="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden">
+    <!-- Alert Message -->
+    <?php if (!empty($_GET['success'])): ?>
+        <div class="mb-5 p-3.5 bg-emerald-50 border border-emerald-200 rounded-md text-emerald-800 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-check-circle text-emerald-600"></i>
+                <span><?= htmlspecialchars($_GET['success']) ?></span>
+            </div>
+        </div>
+    <?php elseif (!empty($_GET['error'])): ?>
+        <div class="mb-5 p-3.5 bg-rose-50 border border-rose-200 rounded-md text-rose-800 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-exclamation-circle text-rose-600"></i>
+                <span><?= htmlspecialchars($_GET['error']) ?></span>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!-- Data Table Container -->
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+            <span class="text-xs font-medium text-gray-700 uppercase tracking-wider">Danh sách các đợt tuyển sinh (<?= count($sessions ?? []) ?>)</span>
+            <span class="text-xs text-gray-500">Cập nhật theo thời gian thực</span>
+        </div>
+        
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-left border-collapse text-sm text-gray-900">
                 <thead>
-                    <tr class="bg-slate-50 border-b border-slate-100 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
-                        <th class="px-6 py-5 pl-8">#</th>
-                        <th class="px-6 py-5">Tên đợt</th>
-                        <th class="px-6 py-5">Loại xét tuyển</th>
-                        <th class="px-6 py-5">Năm</th>
-                        <th class="px-6 py-5">Thời gian nhận hồ sơ</th>
-                        <th class="px-6 py-5">Trạng thái</th>
-                        <th class="px-6 py-5 pr-8 text-center">Thao tác</th>
+                    <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
+                        <th class="py-3 px-4 w-12 text-center">STT</th>
+                        <th class="py-3 px-4">Tên đợt tuyển sinh</th>
+                        <th class="py-3 px-4">Phương thức</th>
+                        <th class="py-3 px-4 text-center">Năm</th>
+                        <th class="py-3 px-4">Thời gian nhận hồ sơ</th>
+                        <th class="py-3 px-4">Trạng thái vận hành</th>
+                        <th class="py-3 px-4 text-center w-28">Thao tác</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-50">
+                <tbody class="divide-y divide-gray-200">
                     <?php if (empty($sessions)): ?>
                         <tr>
-                            <td colspan="7" class="px-6 py-20 text-center">
-                                <div class="flex flex-col items-center">
-                                    <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4 text-slate-200">
-                                        <i class="fas fa-calendar-times text-3xl"></i>
-                                    </div>
-                                    <p class="text-slate-400 font-bold uppercase text-[10px] tracking-widest">Chưa có đợt tuyển sinh nào</p>
-                                </div>
+                            <td colspan="7" class="py-12 px-4 text-center text-gray-500">
+                                <i class="fas fa-calendar-times text-3xl text-gray-300 mb-2 block"></i>
+                                <span>Chưa có đợt tuyển sinh nào trong hệ thống.</span>
                             </td>
                         </tr>
                     <?php else: ?>
-                        <?php foreach ($sessions as $session): ?>
-                            <tr class="hover:bg-slate-50/50 transition group">
-                                <td class="px-6 py-6 pl-8">
-                                    <span class="text-xs font-black text-slate-300">#<?= $session['id'] ?></span>
+                        <?php foreach ($sessions as $idx => $session): ?>
+                            <tr class="hover:bg-gray-50/80 transition">
+                                <td class="py-3 px-4 text-center text-gray-500 text-xs font-normal">
+                                    <?= $idx + 1 ?>
                                 </td>
-                                <td class="px-6 py-6">
-                                    <div class="font-black text-slate-700 uppercase tracking-tight"><?= htmlspecialchars($session['ten_dot']) ?></div>
+                                <td class="py-3 px-4 font-normal text-gray-900">
+                                    <div class="font-medium text-gray-900"><?= htmlspecialchars($session['ten_dot']) ?></div>
+                                    <div class="text-xs text-gray-500">ID: #<?= $session['id'] ?></div>
                                 </td>
-                                <td class="px-6 py-6">
-                                    <span class="text-xs font-black px-2.5 py-1.5 rounded-lg <?= ($session['loai_xet_tuyen'] ?? 'chinh_thuc') === 'hoc_ba' ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-indigo-50 text-indigo-700 border border-indigo-200' ?>">
-                                        <?= ($session['loai_xet_tuyen'] ?? 'chinh_thuc') === 'hoc_ba' ? 'Học bạ' : 'Chính thức' ?>
-                                    </span>
+                                <td class="py-3 px-4">
+                                    <?php if (($session['loai_xet_tuyen'] ?? 'chinh_thuc') === 'hoc_ba'): ?>
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-teal-50 text-teal-800 border border-teal-200">
+                                            Xét tuyển sớm (Học bạ)
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-blue-50 text-blue-800 border border-blue-200">
+                                            Chính thức (Điểm thi THPT)
+                                        </span>
+                                    <?php endif; ?>
                                 </td>
-                                <td class="px-6 py-6">
-                                    <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-lg">
-                                        <?= $session['nam_tuyen_sinh'] ?>
-                                    </span>
+                                <td class="py-3 px-4 text-center font-normal text-gray-800">
+                                    <?= htmlspecialchars((string)$session['nam_tuyen_sinh']) ?>
                                 </td>
-                                <td class="px-6 py-6">
-                                    <div class="flex items-center space-x-3 text-xs">
-                                        <div class="text-slate-600 font-bold"><?= date('d/m/Y', strtotime($session['ngay_bat_dau'])) ?></div>
-                                        <i class="fas fa-long-arrow-alt-right text-slate-200"></i>
-                                        <div class="text-slate-600 font-bold"><?= date('d/m/Y', strtotime($session['ngay_ket_thuc'])) ?></div>
+                                <td class="py-3 px-4 font-normal text-gray-700 text-xs">
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="far fa-calendar-alt text-gray-400"></i>
+                                        <span><?= date('d/m/Y', strtotime($session['ngay_bat_dau'])) ?></span>
+                                        <span class="text-gray-400">→</span>
+                                        <span><?= date('d/m/Y', strtotime($session['ngay_ket_thuc'])) ?></span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-6">
+                                <td class="py-3 px-4">
                                     <div class="flex flex-wrap gap-1.5 items-center">
                                         <?php if ($session['kich_hoat']): ?>
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black bg-amber-100 text-amber-700 uppercase tracking-wider">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5 animate-pulse"></span>
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                                                 Kích hoạt
                                             </span>
                                         <?php else: ?>
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black bg-slate-100 text-slate-400 uppercase tracking-wider">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-gray-100 text-gray-600 border border-gray-200">
                                                 Tắt
                                             </span>
                                         <?php endif; ?>
-                                        
+
                                         <?php if (!empty($session['la_du_lieu_bo'])): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[9px] font-black bg-blue-100 text-blue-800 uppercase tracking-wider" title="Đợt sử dụng dữ liệu chính thức từ Bộ GD&ĐT">
-                                                <i class="fas fa-university mr-1"></i> Dữ liệu Bộ
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-blue-50 text-blue-700 border border-blue-200" title="Đợt sử dụng dữ liệu chính thức từ Bộ GD&ĐT">
+                                                <i class="fas fa-university text-[10px]"></i>
+                                                Dữ liệu Bộ
                                             </span>
                                         <?php endif; ?>
 
                                         <?php if (!empty($session['khoa_chinh_sua_diem'])): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[9px] font-black bg-purple-100 text-purple-800 uppercase tracking-wider" title="Khóa chỉnh sửa điểm học bạ & THPT">
-                                                <i class="fas fa-lock mr-1"></i> Khóa điểm
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-purple-50 text-purple-700 border border-purple-200" title="Khóa sửa điểm">
+                                                <i class="fas fa-lock text-[10px]"></i>
+                                                Khóa điểm
                                             </span>
                                         <?php endif; ?>
 
                                         <?php if (!empty($session['is_locked'])): ?>
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black bg-rose-100 text-rose-700 uppercase tracking-wider" title="Đóng băng lọc ảo & xét tuyển">
-                                                <i class="fas fa-lock mr-1"></i> Đã khóa xét tuyển
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-rose-50 text-rose-700 border border-rose-200" title="Đã khóa xét tuyển lọc ảo">
+                                                <i class="fas fa-lock text-[10px]"></i>
+                                                Khóa xét tuyển
                                             </span>
                                         <?php endif; ?>
                                     </div>
                                 </td>
-                                <td class="px-6 py-6 pr-8 text-center text-xs opacity-0 group-hover:opacity-100 transition">
-                                    <button onclick='editSession(<?= json_encode($session) ?>)' class="font-black uppercase tracking-widest text-[#0066FF] hover:text-blue-800 hover:underline">
-                                        Sửa
-                                    </button>
-                                    <button onclick="deleteSession(<?= $session['id'] ?>)" class="ml-4 font-black uppercase tracking-widest text-red-500 hover:text-red-700 hover:underline">
-                                        Xóa
-                                    </button>
+                                <td class="py-3 px-4 text-center">
+                                    <div class="flex items-center justify-center gap-2">
+                                        <button type="button" onclick='editSession(<?= json_encode($session) ?>)' class="px-2.5 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa đợt">
+                                            Sửa
+                                        </button>
+                                        <button type="button" onclick="deleteSession(<?= (int)$session['id'] ?>)" class="px-2.5 py-1 text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition" title="Xóa đợt">
+                                            Xóa
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -113,102 +154,137 @@
     </div>
 </div>
 
-<!-- Modal -->
-<div id="modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[100]">
-    <div class="bg-white rounded-[2rem] p-8 w-full max-w-md shadow-2xl transform transition-all">
-        <div class="flex justify-between items-center mb-6">
-            <h3 id="modal-title" class="text-xl font-black uppercase text-slate-800 font-heading">Đợt Tuyển sinh</h3>
-            <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 transition">
-                <i class="fas fa-times text-xl"></i>
+<!-- Modal Thêm/Sửa Đợt Tuyển Sinh - Chuẩn Hành chính Nhà Nước -->
+<div id="modal" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-[100]">
+    <div class="bg-white rounded-lg w-full max-w-lg shadow-xl border border-gray-200 overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in zoom-in-95 duration-150">
+        <!-- Modal Header -->
+        <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded bg-blue-100 text-blue-700 flex items-center justify-center text-sm">
+                    <i class="far fa-calendar-check"></i>
+                </div>
+                <div>
+                    <h3 id="modal-title" class="text-base font-medium text-gray-900">Thêm đợt tuyển sinh mới</h3>
+                    <p class="text-xs text-gray-500">Cập nhật thông tin cấu hình thời gian và chế độ khóa</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal()" class="text-gray-400 hover:text-gray-600 p-1.5 rounded-md hover:bg-gray-200/60 transition" aria-label="Đóng">
+                <i class="fas fa-times text-base"></i>
             </button>
         </div>
         
-        <form action="<?= url('/admin/master-data/sessions') ?>" method="POST" class="space-y-5">
+        <!-- Modal Body -->
+        <form action="<?= url('/admin/master-data/sessions') ?>" method="POST" id="sessionForm" class="flex flex-col flex-grow overflow-hidden">
             <input type="hidden" name="csrf_token" value="<?= (string) $this->csrfToken() ?>">
             <input type="hidden" name="id" id="session_id">
             
-            <div>
-                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Tên đợt tuyển sinh</label>
-                <input type="text" name="ten_dot" id="ten_dot" required 
-                       class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-[#0066FF] focus:bg-white transition"
-                       placeholder="VD: Đợt 1">
-            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-gray-900 flex-grow">
+                <div>
+                    <label for="ten_dot" class="block text-sm font-medium text-gray-900 mb-1">
+                        Tên đợt tuyển sinh <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" name="ten_dot" id="ten_dot" required 
+                           class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition"
+                           placeholder="Ví dụ: Đợt 1 - Tuyển sinh chính quy">
+                </div>
 
-            <div>
-                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Loại xét tuyển</label>
-                <select name="loai_xet_tuyen" id="loai_xet_tuyen" required
-                        class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-[#0066FF] focus:bg-white transition">
-                    <option value="chinh_thuc">Chính thức (Điểm thi THPT)</option>
-                    <option value="hoc_ba">Xét tuyển sớm (Học bạ)</option>
-                </select>
-            </div>
-            
-            <div>
-                <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Năm tuyển sinh</label>
-                <input type="number" name="nam_tuyen_sinh" id="nam_tuyen_sinh" required value="<?= date('Y') ?>" 
-                       class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-[#0066FF] focus:bg-white transition">
-            </div>
-            
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Ngày bắt đầu</label>
-                    <input type="date" name="ngay_bat_dau" id="ngay_bat_dau" required 
-                           class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-[#0066FF] focus:bg-white transition">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="loai_xet_tuyen" class="block text-sm font-medium text-gray-900 mb-1">
+                            Loại xét tuyển <span class="text-rose-500">*</span>
+                        </label>
+                        <select name="loai_xet_tuyen" id="loai_xet_tuyen" required
+                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
+                            <option value="chinh_thuc">Chính thức (Điểm thi THPT)</option>
+                            <option value="hoc_ba">Xét tuyển sớm (Học bạ)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="nam_tuyen_sinh" class="block text-sm font-medium text-gray-900 mb-1">
+                            Năm tuyển sinh <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="number" name="nam_tuyen_sinh" id="nam_tuyen_sinh" required value="<?= date('Y') ?>" 
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Ngày kết thúc</label>
-                    <input type="date" name="ngay_ket_thuc" id="ngay_ket_thuc" required 
-                           class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-[#0066FF] focus:bg-white transition">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ngay_bat_dau" class="block text-sm font-medium text-gray-900 mb-1">
+                            Ngày bắt đầu <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="date" name="ngay_bat_dau" id="ngay_bat_dau" required 
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
+                    </div>
+                    <div>
+                        <label for="ngay_ket_thuc" class="block text-sm font-medium text-gray-900 mb-1">
+                            Ngày kết thúc <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="date" name="ngay_ket_thuc" id="ngay_ket_thuc" required 
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
+                    </div>
                 </div>
-            </div>
-            
-            <label class="flex items-center space-x-3 cursor-pointer p-4 bg-slate-50 rounded-2xl hover:bg-slate-100 transition border border-slate-100">
-                <div class="relative inline-block w-12 h-6 transition duration-200 ease-in-out bg-slate-200 rounded-full">
-                    <input type="checkbox" name="kich_hoat" id="kich_hoat" class="absolute w-6 h-6 bg-white border-2 border-slate-200 rounded-full appearance-none cursor-pointer checked:right-0 checked:border-[#0066FF] right-6 focus:outline-none transition-all duration-200 shadow-sm" style="top: 0;">
-                </div>
-                <span class="text-sm font-bold text-slate-700">Kích hoạt đợt này</span>
-            </label>
 
-            <label class="flex items-center space-x-3 cursor-pointer p-4 bg-blue-50 rounded-2xl hover:bg-blue-100 transition border border-blue-100">
-                <div class="relative inline-block w-12 h-6 transition duration-200 ease-in-out bg-blue-200 rounded-full">
-                    <input type="checkbox" name="la_du_lieu_bo" id="la_du_lieu_bo" class="absolute w-6 h-6 bg-white border-2 border-blue-200 rounded-full appearance-none cursor-pointer checked:right-0 checked:border-blue-600 right-6 focus:outline-none transition-all duration-200 shadow-sm" style="top: 0;">
-                </div>
-                <div>
-                    <div class="text-sm font-bold text-blue-700">Đợt dữ liệu từ Bộ GD&ĐT</div>
-                    <div class="text-[10px] text-blue-500 mt-0.5">Đánh dấu đợt này dùng dữ liệu điểm chính thức từ Bộ</div>
-                </div>
-            </label>
+                <!-- Thiết lập trạng thái vận hành -->
+                <div class="pt-2">
+                    <label class="block text-sm font-medium text-gray-900 mb-2">Chế độ vận hành & Bảo vệ dữ liệu</label>
+                    <div class="border border-gray-200 rounded-md divide-y divide-gray-200 bg-gray-50/50">
+                        <!-- Kích hoạt -->
+                        <label class="flex items-start gap-3 p-3 hover:bg-gray-100/60 cursor-pointer transition">
+                            <input type="checkbox" name="kich_hoat" id="kich_hoat" class="mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                            <div>
+                                <span class="text-sm font-medium text-gray-900 block leading-tight">Kích hoạt đợt này</span>
+                                <span class="text-xs text-gray-500 block mt-0.5">Cho phép thí sinh và cán bộ thao tác với đợt tuyển sinh</span>
+                            </div>
+                        </label>
 
-            <label class="flex items-center space-x-3 cursor-pointer p-4 bg-purple-50 rounded-2xl hover:bg-purple-100 transition border border-purple-100">
-                <div class="relative inline-block w-12 h-6 transition duration-200 ease-in-out bg-purple-200 rounded-full">
-                    <input type="checkbox" name="khoa_chinh_sua_diem" id="khoa_chinh_sua_diem" class="absolute w-6 h-6 bg-white border-2 border-purple-200 rounded-full appearance-none cursor-pointer checked:right-0 checked:border-purple-600 right-6 focus:outline-none transition-all duration-200 shadow-sm" style="top: 0;">
+                        <!-- Dữ liệu từ Bộ -->
+                        <label class="flex items-start gap-3 p-3 hover:bg-gray-100/60 cursor-pointer transition">
+                            <input type="checkbox" name="la_du_lieu_bo" id="la_du_lieu_bo" class="mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                            <div>
+                                <span class="text-sm font-medium text-gray-900 block leading-tight">Đợt dữ liệu từ Bộ GD&ĐT</span>
+                                <span class="text-xs text-gray-500 block mt-0.5">Đánh dấu đợt này sử dụng danh sách điểm thi chính thức từ cơ sở dữ liệu của Bộ</span>
+                            </div>
+                        </label>
+
+                        <!-- Khóa sửa điểm -->
+                        <label class="flex items-start gap-3 p-3 hover:bg-gray-100/60 cursor-pointer transition">
+                            <input type="checkbox" name="khoa_chinh_sua_diem" id="khoa_chinh_sua_diem" class="mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                            <div>
+                                <span class="text-sm font-medium text-gray-900 block leading-tight">Khóa chỉnh sửa điểm</span>
+                                <span class="text-xs text-gray-500 block mt-0.5">Không cho phép thí sinh và cán bộ sửa đổi điểm học bạ, THPT trong đợt này</span>
+                            </div>
+                        </label>
+
+                        <!-- Khóa dữ liệu xét tuyển -->
+                        <label class="flex items-start gap-3 p-3 hover:bg-gray-100/60 cursor-pointer transition">
+                            <input type="checkbox" name="is_locked" id="is_locked" class="mt-0.5 rounded border-gray-300 text-rose-600 focus:ring-rose-500 w-4 h-4">
+                            <div>
+                                <span class="text-sm font-medium text-rose-900 block leading-tight">Khóa dữ liệu xét tuyển đợt này</span>
+                                <span class="text-xs text-rose-600 block mt-0.5">Đóng băng dữ liệu hồ sơ để thực hiện quy trình lọc ảo và công bố kết quả</span>
+                            </div>
+                        </label>
+                    </div>
                 </div>
-                <div>
-                    <div class="text-sm font-bold text-purple-700">Khóa chỉnh sửa điểm</div>
-                    <div class="text-[10px] text-purple-500 mt-0.5">Khóa sửa điểm học bạ & THPT cho tất cả hồ sơ trong đợt này</div>
-                </div>
-            </label>
+            </div>
             
-            <label class="flex items-center space-x-3 cursor-pointer p-4 bg-rose-50 rounded-2xl hover:bg-rose-100 transition border border-rose-100">
-                <div class="relative inline-block w-12 h-6 transition duration-200 ease-in-out bg-rose-200 rounded-full">
-                    <input type="checkbox" name="is_locked" id="is_locked" class="absolute w-6 h-6 bg-white border-2 border-rose-200 rounded-full appearance-none cursor-pointer checked:right-0 checked:border-rose-600 right-6 focus:outline-none transition-all duration-200 shadow-sm" style="top: 0;">
-                </div>
-                <div>
-                    <div class="text-sm font-bold text-rose-700">Khóa dữ liệu xét tuyển đợt này</div>
-                    <div class="text-[10px] text-rose-500 mt-1">Đóng băng thao tác Lọc Ảo & Xét tuyển</div>
-                </div>
-            </label>
-            
-            <div class="flex space-x-4 pt-4">
+            <!-- Modal Footer -->
+            <div class="px-6 py-3.5 bg-gray-50 border-t border-gray-200 flex items-center justify-end gap-3 flex-shrink-0">
                 <button type="button" onclick="closeModal()" 
-                        class="flex-grow py-4 bg-slate-100 text-slate-600 font-black uppercase text-xs tracking-widest rounded-2xl hover:bg-slate-200 transition">Hủy</button>
+                        class="px-4 py-2 bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium text-sm rounded-md transition shadow-sm">
+                    Hủy bỏ
+                </button>
                 <button type="submit" 
-                        class="flex-grow py-4 bg-[#0066FF] text-white font-black uppercase text-xs tracking-widest rounded-2xl shadow-lg hover:shadow-xl hover:bg-blue-700 transition">Lưu dữ liệu</button>
+                        class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white font-medium text-sm rounded-md shadow-sm transition">
+                    Lưu dữ liệu
+                </button>
             </div>
         </form>
     </div>
 </div>
 
+<!-- Form xóa ẩn -->
 <form id="deleteForm" action="<?= url('/admin/master-data/sessions/delete') ?>" method="POST" class="hidden">
     <input type="hidden" name="csrf_token" value="<?= (string) $this->csrfToken() ?>">
     <input type="hidden" name="id" id="delete_id">
@@ -216,9 +292,10 @@
 
 <script>
     function openModal() {
-        document.getElementById('modal').classList.remove('hidden');
-        document.getElementById('modal').classList.add('flex');
-        document.getElementById('modal-title').innerText = 'Thêm đợt mới';
+        const modal = document.getElementById('modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('modal-title').innerText = 'Thêm đợt tuyển sinh mới';
         document.getElementById('session_id').value = '';
         document.getElementById('ten_dot').value = '';
         document.getElementById('loai_xet_tuyen').value = 'chinh_thuc';
@@ -230,19 +307,22 @@
         document.getElementById('khoa_chinh_sua_diem').checked = false;
         document.getElementById('is_locked').checked = false;
     }
+    
     function closeModal() {
-        document.getElementById('modal').classList.add('hidden');
-        document.getElementById('modal').classList.remove('flex');
+        const modal = document.getElementById('modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
     }
+    
     function editSession(s) {
         openModal();
-        document.getElementById('modal-title').innerText = 'Sửa đợt tuyển sinh';
+        document.getElementById('modal-title').innerText = 'Cập nhật đợt tuyển sinh';
         document.getElementById('session_id').value = s.id;
-        document.getElementById('ten_dot').value = s.ten_dot;
+        document.getElementById('ten_dot').value = s.ten_dot || '';
         document.getElementById('loai_xet_tuyen').value = s.loai_xet_tuyen || 'chinh_thuc';
-        document.getElementById('nam_tuyen_sinh').value = s.nam_tuyen_sinh;
-        document.getElementById('ngay_bat_dau').value = s.ngay_bat_dau;
-        document.getElementById('ngay_ket_thuc').value = s.ngay_ket_thuc;
+        document.getElementById('nam_tuyen_sinh').value = s.nam_tuyen_sinh || '<?= date('Y') ?>';
+        document.getElementById('ngay_bat_dau').value = s.ngay_bat_dau || '';
+        document.getElementById('ngay_ket_thuc').value = s.ngay_ket_thuc || '';
         document.getElementById('kich_hoat').checked = parseInt(s.kich_hoat) === 1 || s.kich_hoat === true || s.kich_hoat === 't';
         document.getElementById('la_du_lieu_bo').checked = parseInt(s.la_du_lieu_bo) === 1 || s.la_du_lieu_bo === true || s.la_du_lieu_bo === 't';
         document.getElementById('khoa_chinh_sua_diem').checked = parseInt(s.khoa_chinh_sua_diem) === 1 || s.khoa_chinh_sua_diem === true || s.khoa_chinh_sua_diem === 't';
@@ -250,7 +330,7 @@
     }
     
     function deleteSession(id) {
-        if(confirm('CẢNH BÁO: Hành động này sẽ khóa hoặc xóa đợt tuyển sinh này.\n\nNếu đợt này đã có dữ liệu hồ sơ, hệ thống sẽ chặn xóa để bảo vệ dữ liệu.\n\nBạn có chắc chắn muốn tiếp tục?')) {
+        if(confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa đợt tuyển sinh này?\n\nLưu ý: Nếu đợt đã có dữ liệu hồ sơ hoặc kết quả xét tuyển, hệ thống sẽ tự động ngăn chặn xóa để đảm bảo toàn vẹn dữ liệu.')) {
             document.getElementById('delete_id').value = id;
             document.getElementById('deleteForm').submit();
         }
