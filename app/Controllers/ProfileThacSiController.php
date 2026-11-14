@@ -1,0 +1,273 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Models\HoSoThacSi;
+use App\Models\ChuyenNganhThacSi;
+use App\Repositories\ThiSinhRepository;
+use App\Core\FileUploader;
+use App\Services\NgoaiNguConverterService;
+use App\Services\ThacSiScoreService;
+
+class ProfileThacSiController extends Controller
+{
+    protected ThiSinhRepository $thiSinhRepo;
+    protected HoSoThacSi $hoSoThacSiModel;
+    protected ChuyenNganhThacSi $chuyenNganhModel;
+    protected $user;
+
+    public function __construct()
+    {
+        if (!isset($_SESSION['user_id'])) {
+            $this->redirect(url('/login'));
+        }
+
+        $this->thiSinhRepo = new ThiSinhRepository();
+        $this->hoSoThacSiModel = new HoSoThacSi();
+        $this->chuyenNganhModel = new ChuyenNganhThacSi();
+
+        if (!isset($_SESSION['user_cached']) || $_SESSION['user_cached_cccd'] !== $_SESSION['cccd']) {
+            $this->user = $this->thiSinhRepo->findByCCCD($_SESSION['cccd']);
+            $_SESSION['user_cached'] = $this->user;
+            $_SESSION['user_cached_cccd'] = $_SESSION['cccd'];
+        } else {
+            $this->user = $_SESSION['user_cached'];
+        }
+    }
+
+    public function index()
+    {
+        $this->redirect(url('/profile/thac-si/step1'));
+    }
+
+    /**
+     * Step 1: Thông tin cá nhân, công tác & lý lịch gia đình
+     */
+    public function step1()
+    {
+        $masterData = new \App\Models\MasterData();
+        $provinces = $masterData->getProvinces();
+        $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Cập nhật thông tin thí sinh
+            $updateUser = [
+                'ho_va_ten' => trim($_POST['fullname'] ?? ''),
+                'ngay_sinh' => $_POST['dob'] ?? null,
+                'gioi_tinh' => $_POST['gender'] ?? 'Nam',
+                'dien_thoai' => trim($_POST['phone'] ?? ''),
+                'email' => trim($_POST['email'] ?? ''),
+                'dan_toc' => trim($_POST['dan_toc'] ?? 'Kinh'),
+                'dia_chi_thuong_tru' => trim($_POST['address'] ?? ''),
+                'ma_tinh_thuong_tru' => $_POST['ma_tinh_thuong_tru'] ?? null,
+            ];
+            $this->thiSinhRepo->updateByCCCD($this->user['so_cccd'], $updateUser);
+            unset($_SESSION['user_cached']);
+
+            $saveData = array_merge($hoSo ?: ['so_cccd' => $this->user['so_cccd']], [
+                'ton_giao' => trim($_POST['ton_giao'] ?? 'Không'),
+                'thanh_phan_gia_dinh' => trim($_POST['thanh_phan_gia_dinh'] ?? ''),
+                'trinh_do_van_hoa' => trim($_POST['trinh_do_van_hoa'] ?? '12/12'),
+                'ngay_vao_dang' => !empty($_POST['ngay_vao_dang']) ? $_POST['ngay_vao_dang'] : null,
+                'tinh_trang_suc_khoe' => trim($_POST['tinh_trang_suc_khoe'] ?? 'Tốt'),
+                'doi_tuong_du_thi' => $_POST['doi_tuong_du_thi'] ?? 'tu_do',
+                'co_quan_cong_tac' => trim($_POST['co_quan_cong_tac'] ?? '') ?: null,
+                'chuc_vu' => trim($_POST['chuc_vu'] ?? '') ?: null,
+                'dien_can_bo' => $_POST['dien_can_bo'] ?? null,
+                'tham_nien_nam' => intval($_POST['tham_nien_nam'] ?? 0),
+                'dien_thoai_co_quan' => trim($_POST['dien_thoai_co_quan'] ?? '') ?: null,
+                'ho_ten_bo' => trim($_POST['ho_ten_bo'] ?? '') ?: null,
+                'nam_sinh_bo' => !empty($_POST['nam_sinh_bo']) ? intval($_POST['nam_sinh_bo']) : null,
+                'nghe_nghiep_bo' => trim($_POST['nghe_nghiep_bo'] ?? '') ?: null,
+                'cho_o_bo' => trim($_POST['cho_o_bo'] ?? '') ?: null,
+                'ho_ten_me' => trim($_POST['ho_ten_me'] ?? '') ?: null,
+                'nam_sinh_me' => !empty($_POST['nam_sinh_me']) ? intval($_POST['nam_sinh_me']) : null,
+                'nghe_nghiep_me' => trim($_POST['nghe_nghiep_me'] ?? '') ?: null,
+                'cho_o_me' => trim($_POST['cho_o_me'] ?? '') ?: null,
+                'ho_ten_vo_chong' => trim($_POST['ho_ten_vo_chong'] ?? '') ?: null,
+                'nam_sinh_vo_chong' => !empty($_POST['nam_sinh_vo_chong']) ? intval($_POST['nam_sinh_vo_chong']) : null,
+                'nghe_nghiep_vo_chong' => trim($_POST['nghe_nghiep_vo_chong'] ?? '') ?: null,
+                'cho_o_vo_chong' => trim($_POST['cho_o_vo_chong'] ?? '') ?: null,
+            ]);
+
+            $this->hoSoThacSiModel->save($saveData);
+            $this->redirect(url('/profile/thac-si/step2'));
+            return;
+        }
+
+        $this->view('profile/thac_si/step1', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+            'provinces' => $provinces,
+            'activeStep' => 1
+        ]);
+    }
+
+    /**
+     * Step 2: Văn bằng Đại học & Điểm tốt nghiệp
+     */
+    public function step2()
+    {
+        $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $saveData = array_merge($hoSo ?: ['so_cccd' => $this->user['so_cccd']], [
+                'truong_tot_nghiep' => trim($_POST['truong_tot_nghiep'] ?? ''),
+                'nganh_tot_nghiep' => trim($_POST['nganh_tot_nghiep'] ?? ''),
+                'he_dao_tao_dh' => trim($_POST['he_dao_tao_dh'] ?? 'Chính quy'),
+                'nam_tot_nghiep' => intval($_POST['nam_tot_nghiep'] ?? date('Y')),
+                'loai_tot_nghiep' => $_POST['loai_tot_nghiep'] ?? 'Khá',
+                'diem_tb_toan_khoa' => floatval($_POST['diem_tb_toan_khoa'] ?? 0),
+            ]);
+
+            $this->hoSoThacSiModel->save($saveData);
+            $this->redirect(url('/profile/thac-si/step3'));
+            return;
+        }
+
+        $this->view('profile/thac_si/step2', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+            'activeStep' => 2
+        ]);
+    }
+
+    /**
+     * Step 3: Ngoại ngữ & Đối tượng ưu tiên
+     */
+    public function step3()
+    {
+        $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $mienNn = isset($_POST['dien_mien_ngoai_ngu']) && $_POST['dien_mien_ngoai_ngu'] == '1';
+            $loaiCc = trim($_POST['loai_chung_chi_nn'] ?? '');
+            $diemCc = trim($_POST['diem_chung_chi_nn'] ?? '');
+
+            $diemNnQuyDoi = 5.0;
+            if ($mienNn) {
+                $diemNnQuyDoi = 8.5;
+            } elseif (!empty($loaiCc) && !empty($diemCc)) {
+                $diemNnQuyDoi = NgoaiNguConverterService::convertToScore($loaiCc, $diemCc);
+            }
+
+            $uuTienData = [
+                'uu_tien_kv1_2nam' => isset($_POST['uu_tien_kv1_2nam']),
+                'uu_tien_thuong_binh' => isset($_POST['uu_tien_thuong_binh']),
+                'uu_tien_con_liet_si' => isset($_POST['uu_tien_con_liet_si']),
+                'uu_tien_anh_hung' => isset($_POST['uu_tien_anh_hung']),
+                'uu_tien_dan_toc_kv1' => isset($_POST['uu_tien_dan_toc_kv1']),
+                'uu_tien_chat_doc_da_cam' => isset($_POST['uu_tien_chat_doc_da_cam']),
+            ];
+            $diemUt = ThacSiScoreService::calculateDiemUuTien($uuTienData);
+
+            $saveData = array_merge($hoSo ?: ['so_cccd' => $this->user['so_cccd']], $uuTienData, [
+                'dien_mien_ngoai_ngu' => $mienNn,
+                'loai_chung_chi_nn' => $loaiCc ?: null,
+                'diem_chung_chi_nn' => $diemCc ?: null,
+                'ngay_cap_chung_chi' => !empty($_POST['ngay_cap_chung_chi']) ? $_POST['ngay_cap_chung_chi'] : null,
+                'diem_nn_quy_doi' => $diemNnQuyDoi,
+                'diem_uu_tien' => $diemUt,
+            ]);
+
+            $this->hoSoThacSiModel->save($saveData);
+            $this->redirect(url('/profile/thac-si/step4'));
+            return;
+        }
+
+        $this->view('profile/thac_si/step3', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+            'activeStep' => 3
+        ]);
+    }
+
+    /**
+     * Step 4: Tải lên hồ sơ minh chứng
+     */
+    public function step4()
+    {
+        $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $filesUpdate = [];
+            $fileFields = [
+                'file_so_yeu_ly_lich', 'file_bang_dai_hoc', 'file_bang_diem_dh',
+                'file_chung_chi_nn', 'file_giay_uu_tien', 'file_quyet_dinh_cu_di_hoc'
+            ];
+
+            foreach ($fileFields as $field) {
+                if (isset($_FILES[$field]) && $_FILES[$field]['error'] === UPLOAD_ERR_OK) {
+                    $ext = strtolower(pathinfo($_FILES[$field]['name'], PATHINFO_EXTENSION));
+                    $filename = $field . '_' . time() . '.' . $ext;
+                    $targetPath = ROOT_PATH . '/public/uploads/thac_si/' . $this->user['so_cccd'] . '/' . $filename;
+                    if (!is_dir(dirname($targetPath))) {
+                        mkdir(dirname($targetPath), 0777, true);
+                    }
+                    if (move_uploaded_file($_FILES[$field]['tmp_name'], $targetPath)) {
+                        $filesUpdate[$field] = '/uploads/thac_si/' . $this->user['so_cccd'] . '/' . $filename;
+                    }
+                }
+            }
+
+            if (!empty($filesUpdate)) {
+                $saveData = array_merge($hoSo ?: ['so_cccd' => $this->user['so_cccd']], $filesUpdate);
+                $this->hoSoThacSiModel->save($saveData);
+            }
+
+            $this->redirect(url('/profile/thac-si/step5'));
+            return;
+        }
+
+        $this->view('profile/thac_si/step4', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+            'activeStep' => 4
+        ]);
+    }
+
+    /**
+     * Step 5: Chọn chuyên ngành Thạc sĩ & Xác nhận nộp hồ sơ
+     */
+    public function step5()
+    {
+        $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
+        $chuyenNganhs = $this->chuyenNganhModel->getAllActive();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $maCn = trim($_POST['chuyen_nganh_dang_ky'] ?? '');
+            $ctDaoTao = $_POST['chuong_trinh_dao_tao'] ?? 'ung_dung';
+            $heDaoTao = $_POST['he_dao_tao_dang_ky'] ?? 'chinh_quy';
+
+            // Tìm đợt tuyển sinh Thạc sĩ đang mở
+            $db = \App\Core\Database::getInstance()->getConnection();
+            $stmt = $db->query("SELECT id FROM dot_tuyen_sinh WHERE (he_dao_tao = 'thac_si' OR he_dao_tao = 'dai_hoc') AND kich_hoat IS TRUE ORDER BY id DESC LIMIT 1");
+            $dotId = $stmt->fetchColumn() ?: null;
+
+            if ($hoSo && !empty($maCn)) {
+                $saveData = array_merge($hoSo, [
+                    'dot_tuyen_sinh_id' => $dotId,
+                    'chuyen_nganh_dang_ky' => $maCn,
+                    'chuong_trinh_dao_tao' => $ctDaoTao,
+                    'he_dao_tao_dang_ky' => $heDaoTao,
+                    'can_hoc_bo_sung' => isset($_POST['can_hoc_bo_sung']),
+                    'mon_hoc_bo_sung' => trim($_POST['mon_hoc_bo_sung'] ?? '') ?: null,
+                ]);
+
+                $this->hoSoThacSiModel->save($saveData);
+            }
+
+            $_SESSION['flash_success'] = 'Hồ sơ tuyển sinh trình độ Thạc sĩ của bạn đã được ghi nhận thành công!';
+            $this->redirect(url('/profile/thac-si/step5'));
+            return;
+        }
+
+        $this->view('profile/thac_si/step5', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+            'chuyenNganhs' => $chuyenNganhs,
+            'activeStep' => 5
+        ]);
+    }
+}

@@ -37,6 +37,39 @@ $router->group(['middleware' => 'rate_limit:30,1'], function ($router) {
 
 $router->get('/logout', 'AuthController@logout');
 
+// Multi-tier Admission: Selection of Academic Program (Đại học / Liên thông / Thạc sĩ)
+$router->get('/profile/select-program', function() {
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: ' . url('/login'));
+        exit;
+    }
+    include ROOT_PATH . '/resources/views/profile/select_program.php';
+});
+
+// Profile Routes for Đại học Liên thông
+$router->get('/profile/lien-thong', 'ProfileLienThongController@index');
+$router->get('/profile/lien-thong/step1', 'ProfileLienThongController@step1');
+$router->post('/profile/lien-thong/step1', 'ProfileLienThongController@step1');
+$router->get('/profile/lien-thong/step2', 'ProfileLienThongController@step2');
+$router->post('/profile/lien-thong/step2', 'ProfileLienThongController@step2');
+$router->get('/profile/lien-thong/step3', 'ProfileLienThongController@step3');
+$router->post('/profile/lien-thong/step3', 'ProfileLienThongController@step3');
+$router->get('/profile/lien-thong/step4', 'ProfileLienThongController@step4');
+$router->post('/profile/lien-thong/step4', 'ProfileLienThongController@step4');
+
+// Profile Routes for Sau đại học (Thạc sĩ)
+$router->get('/profile/thac-si', 'ProfileThacSiController@index');
+$router->get('/profile/thac-si/step1', 'ProfileThacSiController@step1');
+$router->post('/profile/thac-si/step1', 'ProfileThacSiController@step1');
+$router->get('/profile/thac-si/step2', 'ProfileThacSiController@step2');
+$router->post('/profile/thac-si/step2', 'ProfileThacSiController@step2');
+$router->get('/profile/thac-si/step3', 'ProfileThacSiController@step3');
+$router->post('/profile/thac-si/step3', 'ProfileThacSiController@step3');
+$router->get('/profile/thac-si/step4', 'ProfileThacSiController@step4');
+$router->post('/profile/thac-si/step4', 'ProfileThacSiController@step4');
+$router->get('/profile/thac-si/step5', 'ProfileThacSiController@step5');
+$router->post('/profile/thac-si/step5', 'ProfileThacSiController@step5');
+
 $router->get('/profile/step1', 'ProfileController@step1');
 $router->post('/profile/step1', 'ProfileController@step1');
 
@@ -130,6 +163,18 @@ $router->group(['middleware' => 'auth'], function ($router) {
         exit;
     });
     $router->get('/admin/dashboard', 'AdminController@dashboard');
+
+    // Admin Routes for Đại học Liên thông
+    $router->get('/admin/lien-thong', 'Admin\LienThongController@index');
+    $router->get('/admin/lien-thong/review', 'Admin\LienThongController@review');
+    $router->post('/admin/lien-thong/review', 'Admin\LienThongController@review');
+
+    // Admin Routes for Sau đại học (Thạc sĩ)
+    $router->get('/admin/thac-si', 'Admin\ThacSiController@index');
+    $router->get('/admin/thac-si/review', 'Admin\ThacSiController@review');
+    $router->post('/admin/thac-si/review', 'Admin\ThacSiController@review');
+    $router->get('/admin/master-data/chuyen-nganh-thac-si', 'Admin\ChuyenNganhThacSiController@index');
+    $router->post('/admin/master-data/chuyen-nganh-thac-si', 'Admin\ChuyenNganhThacSiController@index');
     $router->get('/admin/candidate-management', 'CandidateController@index');
     $router->get('/admin/candidate-management/export', 'CandidateController@exportGhost');
     $router->get('/admin/candidates', 'CandidateController@applications');
