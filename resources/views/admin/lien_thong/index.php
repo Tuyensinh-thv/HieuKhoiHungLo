@@ -17,7 +17,10 @@ include __DIR__ . '/../layouts/admin.php';
             </h1>
         </div>
         <div class="flex items-center gap-2">
-            <span class="text-xs text-gray-500">Tổng số hồ sơ: <strong class="text-gray-900 font-semibold"><?= number_format($total) ?></strong></span>
+            <a href="<?= url('/admin/lien-thong/admission-run') ?>" class="inline-flex items-center px-3.5 py-2 bg-emerald-700 text-white rounded-md text-xs font-semibold hover:bg-emerald-800 transition shadow-sm">
+                <i class="fas fa-calculator mr-1.5"></i> Hội đồng xét tuyển & Lọc ảo
+            </a>
+            <span class="text-xs text-gray-500 ml-2">Tổng số hồ sơ: <strong class="text-gray-900 font-semibold"><?= number_format($total) ?></strong></span>
         </div>
     </div>
 

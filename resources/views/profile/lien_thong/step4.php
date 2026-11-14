@@ -117,6 +117,22 @@ include __DIR__ . '/../../layouts/header.php';
                     </label>
                 </div>
 
+                <!-- Action Print Forms (If already registered) -->
+                <?php if (!empty($hoSo['ma_nganh_dang_ky'])): ?>
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-semibold text-emerald-900">In Phiếu đăng ký xét tuyển Đại học Liên thông</div>
+                            <div class="text-[11px] text-emerald-700">Tải về hoặc in trực tiếp mẫu Phiếu đăng ký tự điền sẵn toàn bộ dữ liệu.</div>
+                        </div>
+                        <div>
+                            <a href="<?= url('/profile/lien-thong/print-phieu') ?>" target="_blank"
+                               class="inline-flex items-center px-4 py-2 bg-emerald-700 text-white rounded-md text-xs font-medium hover:bg-emerald-800 transition shadow-sm">
+                                <i class="fas fa-print mr-1.5"></i> In Phiếu đăng ký A4
+                            </a>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
                 <div class="flex items-center justify-between pt-4 border-t border-gray-200">
                     <a href="<?= url('/profile/lien-thong/step3') ?>" class="text-xs text-gray-600 hover:text-gray-900 flex items-center">
                         <i class="fas fa-arrow-left mr-1.5"></i> Quay lại Bước 3

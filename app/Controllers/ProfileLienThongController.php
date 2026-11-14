@@ -201,4 +201,29 @@ class ProfileLienThongController extends Controller
             'activeStep' => 4
         ]);
     }
+
+    /**
+     * In Phiếu đăng ký dự tuyển Đại học Liên thông
+     */
+    public function printPhieu()
+    {
+        $hoSo = $this->hoSoLienThongModel->findByCccd($this->user['so_cccd']);
+        if (!$hoSo) {
+            $this->redirect(url('/profile/lien-thong/step1'));
+            return;
+        }
+
+        // Lấy tên ngành nếu có
+        if (!empty($hoSo['ma_nganh_dang_ky'])) {
+            $db = \App\Core\Database::getInstance()->getConnection();
+            $stmt = $db->prepare("SELECT ten_nganh FROM dm_nganh WHERE ma_nganh = :ma LIMIT 1");
+            $stmt->execute([':ma' => $hoSo['ma_nganh_dang_ky']]);
+            $hoSo['ten_nganh'] = $stmt->fetchColumn() ?: $hoSo['ma_nganh_dang_ky'];
+        }
+
+        $this->view('profile/lien_thong/print_phieu', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+        ]);
+    }
 }

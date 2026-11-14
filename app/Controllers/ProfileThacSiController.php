@@ -270,4 +270,44 @@ class ProfileThacSiController extends Controller
             'activeStep' => 5
         ]);
     }
+
+    /**
+     * In Đơn đăng ký dự tuyển Thạc sĩ
+     */
+    public function printDon()
+    {
+        $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
+        if (!$hoSo) {
+            $this->redirect(url('/profile/thac-si/step1'));
+            return;
+        }
+
+        // Lấy tên chuyên ngành nếu có
+        if (!empty($hoSo['chuyen_nganh_dang_ky'])) {
+            $cn = $this->chuyenNganhModel->findByMa($hoSo['chuyen_nganh_dang_ky']);
+            $hoSo['ten_chuyen_nganh'] = $cn['ten_chuyen_nganh'] ?? $hoSo['chuyen_nganh_dang_ky'];
+        }
+
+        $this->view('profile/thac_si/print_don', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+        ]);
+    }
+
+    /**
+     * In Sơ yếu lý lịch ứng viên Thạc sĩ
+     */
+    public function printLyLich()
+    {
+        $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
+        if (!$hoSo) {
+            $this->redirect(url('/profile/thac-si/step1'));
+            return;
+        }
+
+        $this->view('profile/thac_si/print_ly_lich', [
+            'user' => $this->user,
+            'hoSo' => $hoSo,
+        ]);
+    }
 }

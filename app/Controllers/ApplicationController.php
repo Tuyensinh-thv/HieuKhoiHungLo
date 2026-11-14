@@ -92,6 +92,13 @@ class ApplicationController extends Controller
         // Note: Cache::remember is handled inside Repo/Model now.
         $enableTHPT = $this->masterDataRepo->getSetting('enable_thpt_step') == '1';
 
+        // Multi-tier admissions (Thạc sĩ & Đại học Liên thông)
+        $hoSoThacSiModel = new \App\Models\HoSoThacSi();
+        $hoSoThacSi = $hoSoThacSiModel->findByCccd($cccd);
+
+        $hoSoLienThongModel = new \App\Models\HoSoLienThong();
+        $hoSoLienThong = $hoSoLienThongModel->findByCccd($cccd);
+
         $this->view('application/index', [
             'user' => $user,
             'activeSession' => $activeSession,
@@ -101,7 +108,9 @@ class ApplicationController extends Controller
             'isLocked' => $isLocked,
             'editRequestPending' => $editRequestPending,
             'applicationStatus' => $applicationStatus,
-            'enableTHPT' => $enableTHPT
+            'enableTHPT' => $enableTHPT,
+            'hoSoThacSi' => $hoSoThacSi,
+            'hoSoLienThong' => $hoSoLienThong,
         ]);
     }
 

@@ -23,6 +23,104 @@ for($i=1; $i<=$totalSteps; $i++) {
     <!-- Header Greeting -->
     <?php include __DIR__ . '/partials/header_profile.php'; ?>
 
+    <!-- Multi-tier Programs Widget (Thạc sĩ & Đại học Liên thông) -->
+    <?php if (!empty($hoSoThacSi) || !empty($hoSoLienThong)): ?>
+    <div class="space-y-4">
+        <h2 class="text-lg font-bold text-gray-800 uppercase flex items-center">
+            <i class="fas fa-layer-group text-blue-700 mr-2"></i> Hồ sơ xét tuyển các bậc đào tạo của bạn
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Thạc sĩ Card -->
+            <?php if (!empty($hoSoThacSi)): ?>
+            <div class="bg-white rounded-xl border-2 border-indigo-200 p-5 shadow-sm hover:shadow transition">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Sau đại học</span>
+                            <h3 class="text-sm font-bold text-gray-900 mt-0.5">Tuyển sinh Thạc sĩ năm <?= date('Y') ?></h3>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold <?= ($hoSoThacSi['trang_thai'] ?? '') === 'TrungTuyen' ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800' ?>">
+                            <?= htmlspecialchars($hoSoThacSi['trang_thai'] ?? 'Chờ duyệt') ?>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-gray-100 grid grid-cols-2 gap-2 text-xs text-gray-600">
+                    <div>
+                        <span class="text-gray-400">Chuyên ngành:</span>
+                        <div class="font-semibold text-gray-900 truncate"><?= htmlspecialchars($hoSoThacSi['chuyen_nganh_dang_ky'] ?? 'Chưa đăng ký') ?></div>
+                    </div>
+                    <div>
+                        <span class="text-gray-400">Điểm xét tuyển:</span>
+                        <div class="font-bold text-indigo-700 text-sm"><?= number_format($hoSoThacSi['diem_xet_tuyen'] ?? 0, 2) ?></div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
+                    <a href="<?= url('/profile/thac-si/step5') ?>" class="inline-flex items-center px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white font-medium text-xs rounded-lg transition">
+                        <i class="fas fa-edit mr-1"></i> Quản lý hồ sơ Thạc sĩ
+                    </a>
+                    <a href="<?= url('/profile/thac-si/print-don') ?>" target="_blank" class="inline-flex items-center px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-xs rounded-lg transition">
+                        <i class="fas fa-print mr-1"></i> In Đơn ĐK
+                    </a>
+                    <a href="<?= url('/profile/thac-si/print-ly-lich') ?>" target="_blank" class="inline-flex items-center px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-xs rounded-lg transition">
+                        <i class="fas fa-file-alt mr-1"></i> In Lý lịch
+                    </a>
+                </div>
+            </div>
+            <?php endif; ?>
+
+            <!-- Liên thông Card -->
+            <?php if (!empty($hoSoLienThong)): ?>
+            <div class="bg-white rounded-xl border-2 border-emerald-200 p-5 shadow-sm hover:shadow transition">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Vừa làm vừa học</span>
+                            <h3 class="text-sm font-bold text-gray-900 mt-0.5">Đại học Liên thông năm <?= date('Y') ?></h3>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold <?= ($hoSoLienThong['trang_thai'] ?? '') === 'TrungTuyen' ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-100 text-emerald-800' ?>">
+                            <?= htmlspecialchars($hoSoLienThong['trang_thai'] ?? 'Chờ duyệt') ?>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-gray-100 grid grid-cols-2 gap-2 text-xs text-gray-600">
+                    <div>
+                        <span class="text-gray-400">Ngành xét tuyển:</span>
+                        <div class="font-semibold text-gray-900 truncate"><?= htmlspecialchars($hoSoLienThong['ma_nganh_dang_ky'] ?? 'Chưa đăng ký') ?></div>
+                    </div>
+                    <div>
+                        <span class="text-gray-400">Điểm xét tuyển:</span>
+                        <div class="font-bold text-emerald-700 text-sm"><?= number_format($hoSoLienThong['diem_xet_tuyen'] ?? 0, 2) ?></div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
+                    <a href="<?= url('/profile/lien-thong/step4') ?>" class="inline-flex items-center px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs rounded-lg transition">
+                        <i class="fas fa-edit mr-1"></i> Quản lý hồ sơ Liên thông
+                    </a>
+                    <a href="<?= url('/profile/lien-thong/print-phieu') ?>" target="_blank" class="inline-flex items-center px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-xs rounded-lg transition">
+                        <i class="fas fa-print mr-1"></i> In Phiếu ĐK A4
+                    </a>
+                </div>
+            </div>
+            <?php endif; ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <!-- Roadmap Section -->
     <?php include __DIR__ . '/partials/roadmap.php'; ?>
 

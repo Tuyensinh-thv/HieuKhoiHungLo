@@ -156,6 +156,26 @@ include __DIR__ . '/../../layouts/header.php';
                     </label>
                 </div>
 
+                <!-- Action Print Forms (If already registered) -->
+                <?php if (!empty($hoSo['chuyen_nganh_dang_ky'])): ?>
+                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-semibold text-indigo-900">In hồ sơ theo mẫu chuẩn của Trường Đại học Hùng Vương</div>
+                            <div class="text-[11px] text-indigo-700">Tải về hoặc in trực tiếp mẫu Đơn đăng ký và Sơ yếu lý lịch tự điền sẵn dữ liệu.</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="<?= url('/profile/thac-si/print-don') ?>" target="_blank"
+                               class="inline-flex items-center px-3.5 py-2 bg-indigo-700 text-white rounded-md text-xs font-medium hover:bg-indigo-800 transition shadow-sm">
+                                <i class="fas fa-print mr-1.5"></i> In Đơn đăng ký
+                            </a>
+                            <a href="<?= url('/profile/thac-si/print-ly-lich') ?>" target="_blank"
+                               class="inline-flex items-center px-3.5 py-2 bg-white border border-indigo-300 text-indigo-700 rounded-md text-xs font-medium hover:bg-indigo-50 transition shadow-sm">
+                                <i class="fas fa-file-alt mr-1.5"></i> In Sơ yếu lý lịch
+                            </a>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
                 <div class="flex items-center justify-between pt-4 border-t border-gray-200">
                     <a href="<?= url('/profile/thac-si/step4') ?>" class="text-xs text-gray-600 hover:text-gray-900 flex items-center">
                         <i class="fas fa-arrow-left mr-1.5"></i> Quay lại Bước 4

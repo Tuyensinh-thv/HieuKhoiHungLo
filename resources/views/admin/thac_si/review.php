@@ -15,9 +15,19 @@ include __DIR__ . '/../layouts/admin.php';
                 Thẩm định hồ sơ: <?= htmlspecialchars($hoSo['ho_va_ten']) ?> (CCCD: <?= htmlspecialchars($hoSo['so_cccd']) ?>)
             </h1>
         </div>
-        <a href="<?= url('/admin/thac-si') ?>" class="text-xs text-gray-600 hover:text-gray-900 flex items-center">
-            <i class="fas fa-arrow-left mr-1.5"></i> Quay lại danh sách
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="<?= url('/admin/thac-si/print-don?id=' . $hoSo['id']) ?>" target="_blank"
+               class="inline-flex items-center px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 rounded text-xs font-medium hover:bg-indigo-100 transition">
+                <i class="fas fa-print mr-1.5"></i> In Đơn ĐK
+            </a>
+            <a href="<?= url('/admin/thac-si/print-ly-lich?id=' . $hoSo['id']) ?>" target="_blank"
+               class="inline-flex items-center px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 rounded text-xs font-medium hover:bg-indigo-100 transition">
+                <i class="fas fa-file-alt mr-1.5"></i> In Sơ yếu lý lịch
+            </a>
+            <a href="<?= url('/admin/thac-si') ?>" class="text-xs text-gray-600 hover:text-gray-900 flex items-center ml-2">
+                <i class="fas fa-arrow-left mr-1.5"></i> Quay lại
+            </a>
+        </div>
     </div>
 
     <?php if (!empty($_SESSION['flash_message'])): ?>

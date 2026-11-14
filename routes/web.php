@@ -56,6 +56,7 @@ $router->get('/profile/lien-thong/step3', 'ProfileLienThongController@step3');
 $router->post('/profile/lien-thong/step3', 'ProfileLienThongController@step3');
 $router->get('/profile/lien-thong/step4', 'ProfileLienThongController@step4');
 $router->post('/profile/lien-thong/step4', 'ProfileLienThongController@step4');
+$router->get('/profile/lien-thong/print-phieu', 'ProfileLienThongController@printPhieu');
 
 // Profile Routes for Sau đại học (Thạc sĩ)
 $router->get('/profile/thac-si', 'ProfileThacSiController@index');
@@ -69,6 +70,8 @@ $router->get('/profile/thac-si/step4', 'ProfileThacSiController@step4');
 $router->post('/profile/thac-si/step4', 'ProfileThacSiController@step4');
 $router->get('/profile/thac-si/step5', 'ProfileThacSiController@step5');
 $router->post('/profile/thac-si/step5', 'ProfileThacSiController@step5');
+$router->get('/profile/thac-si/print-don', 'ProfileThacSiController@printDon');
+$router->get('/profile/thac-si/print-ly-lich', 'ProfileThacSiController@printLyLich');
 
 $router->get('/profile/step1', 'ProfileController@step1');
 $router->post('/profile/step1', 'ProfileController@step1');
@@ -168,11 +171,20 @@ $router->group(['middleware' => 'auth'], function ($router) {
     $router->get('/admin/lien-thong', 'Admin\LienThongController@index');
     $router->get('/admin/lien-thong/review', 'Admin\LienThongController@review');
     $router->post('/admin/lien-thong/review', 'Admin\LienThongController@review');
+    $router->get('/admin/lien-thong/print-phieu', 'Admin\LienThongController@printPhieu');
+    $router->get('/admin/lien-thong/admission-run', 'Admin\LienThongController@admissionRun');
+    $router->post('/admin/lien-thong/admission-run', 'Admin\LienThongController@admissionRun');
+    $router->get('/admin/lien-thong/export-decision', 'Admin\LienThongController@exportDecision');
 
     // Admin Routes for Sau đại học (Thạc sĩ)
     $router->get('/admin/thac-si', 'Admin\ThacSiController@index');
     $router->get('/admin/thac-si/review', 'Admin\ThacSiController@review');
     $router->post('/admin/thac-si/review', 'Admin\ThacSiController@review');
+    $router->get('/admin/thac-si/print-don', 'Admin\ThacSiController@printDon');
+    $router->get('/admin/thac-si/print-ly-lich', 'Admin\ThacSiController@printLyLich');
+    $router->get('/admin/thac-si/admission-run', 'Admin\ThacSiController@admissionRun');
+    $router->post('/admin/thac-si/admission-run', 'Admin\ThacSiController@admissionRun');
+    $router->get('/admin/thac-si/export-decision', 'Admin\ThacSiController@exportDecision');
     $router->get('/admin/master-data/chuyen-nganh-thac-si', 'Admin\ChuyenNganhThacSiController@index');
     $router->post('/admin/master-data/chuyen-nganh-thac-si', 'Admin\ChuyenNganhThacSiController@index');
     $router->get('/admin/candidate-management', 'CandidateController@index');
