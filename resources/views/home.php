@@ -119,9 +119,17 @@ if (isset($stepStatus)) {
         <div class="container mx-auto px-4 py-8 md:py-12 relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
             <!-- Hero Content -->
             <div class="md:w-1/2 space-y-6 text-center md:text-left">
-                <span class="inline-block px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-widest border border-white/20">
-                    ⭐ Tuyển sinh Đại học Chính quy <?= date('Y') ?>
-                </span>
+                <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                    <span class="inline-block px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider border border-white/20">
+                        Đại học chính quy
+                    </span>
+                    <a href="<?= url('/profile/select-program') ?>" class="inline-block px-3 py-1 bg-emerald-500/80 hover:bg-emerald-500 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider border border-emerald-300 text-white transition">
+                        Liên thông VLVH
+                    </a>
+                    <a href="<?= url('/profile/select-program') ?>" class="inline-block px-3 py-1 bg-indigo-500/80 hover:bg-indigo-500 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider border border-indigo-300 text-white transition">
+                        Thạc sĩ <?= date('Y') ?>
+                    </a>
+                </div>
                 <h1 class="text-3xl md:text-6xl font-black font-heading leading-tight">
                     KHÁT VỌNG <br />
                     <span class="text-hvu-gold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">VƯƠN XA</span>
