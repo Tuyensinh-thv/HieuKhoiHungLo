@@ -74,7 +74,7 @@ ob_start();
                         <label class="block text-xs font-medium text-gray-700 mb-1">
                             Mật khẩu truy cập <?= isset($account['id']) ? '<span class="text-gray-400 font-normal">(Để trống nếu không đổi)</span>' : '<span class="text-rose-500">*</span>' ?>
                         </label>
-                        <input type="password" name="password" <?= isset($account['id']) ? '' : 'required' ?> 
+                        <input type="password" name="password" autocomplete="new-password" <?= isset($account['id']) ? '' : 'required' ?> 
                                placeholder="••••••••"
                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
                     </div>

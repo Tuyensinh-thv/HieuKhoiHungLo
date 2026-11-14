@@ -15,6 +15,8 @@ include __DIR__ . '/layouts/header.php';
 </div>
 
 <style>
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: #e5e7eb #f9fafb; }
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: #e5e7eb #f9fafb; }
 .custom-scrollbar::-webkit-scrollbar { width: 4px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: #f9fafb; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 20px; }

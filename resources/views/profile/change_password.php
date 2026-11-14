@@ -65,7 +65,7 @@
                             <span class="absolute inset-y-0 left-0 pl-4 w-11 flex items-center justify-center text-gray-400 group-focus-within:text-red-500 transition-colors pointer-events-none z-10">
                                 <i class="fas fa-lock text-[15px]"></i>
                             </span>
-                            <input type="password" name="current_password" required id="current_password"
+                            <input type="password" name="current_password" autocomplete="current-password" required id="current_password"
                                    class="w-full bg-slate-50 border border-slate-200 text-gray-900 rounded-xl focus:bg-white focus:ring-4 focus:ring-red-50 focus:border-red-400 block py-3.5 password-input outline-none transition-all font-medium text-[15px]" 
                                    placeholder="Nhập mật khẩu bạn đang dùng">
                             <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center justify-center w-12 text-gray-400 hover:text-gray-600 toggle-password focus:outline-none z-10" data-target="current_password">
@@ -84,7 +84,7 @@
                                 <span class="absolute inset-y-0 left-0 pl-4 w-11 flex items-center justify-center text-gray-400 group-focus-within:text-red-500 transition-colors pointer-events-none z-10">
                                     <i class="fas fa-key text-[15px]"></i>
                                 </span>
-                                <input type="password" name="new_password" required id="new_password"
+                                <input type="password" name="new_password" autocomplete="new-password" required id="new_password"
                                        class="w-full bg-slate-50 border border-slate-200 text-gray-900 rounded-xl focus:bg-white focus:ring-4 focus:ring-red-50 focus:border-red-400 block py-3.5 password-input outline-none transition-all font-medium text-[15px]" 
                                        placeholder="Tạo mật khẩu mới">
                                 <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center justify-center w-12 text-gray-400 hover:text-gray-600 toggle-password focus:outline-none z-10" data-target="new_password">
@@ -104,7 +104,7 @@
                                 <span class="absolute inset-y-0 left-0 pl-4 w-11 flex items-center justify-center text-gray-400 group-focus-within:text-red-500 transition-colors pointer-events-none z-10">
                                     <i class="fas fa-check-double text-[15px]"></i>
                                 </span>
-                                <input type="password" name="confirm_password" required id="confirm_password"
+                                <input type="password" name="confirm_password" autocomplete="new-password" required id="confirm_password"
                                        class="w-full bg-slate-50 border border-slate-200 text-gray-900 rounded-xl focus:bg-white focus:ring-4 focus:ring-red-50 focus:border-red-400 block py-3.5 password-input outline-none transition-all font-medium text-[15px]" 
                                        placeholder="Nhập lại mật khẩu mới">
                                 <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center justify-center w-12 text-gray-400 hover:text-gray-600 toggle-password focus:outline-none z-10" data-target="confirm_password">

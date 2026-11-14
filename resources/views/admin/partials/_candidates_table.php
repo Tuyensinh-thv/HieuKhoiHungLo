@@ -1136,9 +1136,10 @@ function sort_url($field, $currentSort, $currentDir, $baseUrl, $filters) {
         }
     }
 
-    // Attach global Enter-key listener to all data-filter-key inputs
+    // Attach global Enter-key listener to all data-filter-key inputs (IME safe for Vietnamese typing)
     document.addEventListener('keydown', function(e) {
         if (e.target.hasAttribute('data-filter-key') && e.key === 'Enter') {
+            if (e.isComposing || e.keyCode === 229) return;
             e.preventDefault(); // Stop form submission (Bulk Action Form)
             if (typeof window.applyCandidateFilters === 'function') {
                 window.applyCandidateFilters();

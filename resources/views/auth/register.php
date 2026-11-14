@@ -47,13 +47,13 @@
                     <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                         <i class="fas fa-key text-hvu-red mr-2"></i> Mật khẩu <span class="text-red-500 ml-1">*</span>
                     </label>
-                    <input type="password" name="password" required class="hvu-input" placeholder="Tạo mật khẩu">
+                    <input type="password" name="password" autocomplete="new-password" required class="hvu-input" placeholder="Tạo mật khẩu">
                 </div>
                 <div>
                     <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                         <i class="fas fa-check-circle text-hvu-red mr-2"></i> Xác nhận
                     </label>
-                    <input type="password" name="confirm_password" required class="hvu-input" placeholder="Nhập lại">
+                    <input type="password" name="confirm_password" autocomplete="new-password" required class="hvu-input" placeholder="Nhập lại">
                 </div>
             </div>
 

@@ -44,7 +44,7 @@
                 <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                     <i class="fas fa-lock text-hvu-red mr-2"></i> Mật khẩu
                 </label>
-                <input type="password" name="password" required class="hvu-input" placeholder="Nhập mật khẩu">
+                <input type="password" name="password" autocomplete="current-password" required class="hvu-input" placeholder="Nhập mật khẩu">
             </div>
             <div class="mb-8 flex items-center">
                 <input type="checkbox" name="remember" id="remember" class="w-4 h-4 text-hvu-red bg-white border-gray-300 rounded focus:ring-hvu-red/50 focus:ring-2">

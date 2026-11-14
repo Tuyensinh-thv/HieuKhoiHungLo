@@ -7,6 +7,7 @@ class Router {
     protected $middlewareMap = [
         'auth' => \App\Middleware\AuthMiddleware::class,
         'rate_limit' => \App\Middleware\RateLimitMiddleware::class,
+        'api_auth' => \App\Middleware\ApiAuthMiddleware::class,
     ];
 
     public function get($path, $callback) {
@@ -23,13 +24,17 @@ class Router {
             $middleware = [$middleware];
         }
 
-        // Normalize path: trim all slashes and ensure exactly one leading slash
-        $path = '/' . trim($path, '/');
+        $prefix = $this->currentGroupOptions['prefix'] ?? '';
+        if (!empty($prefix)) {
+            $fullPath = '/' . trim($prefix, '/') . '/' . trim($path, '/');
+        } else {
+            $fullPath = '/' . trim($path, '/');
+        }
 
-        $this->routes[$method][$path] = [
+        $this->routes[$method][$fullPath] = [
             'callback' => $callback,
             'middleware' => $middleware,
-            'prefix' => $this->currentGroupOptions['prefix'] ?? ''
+            'prefix' => $prefix
         ];
     }
 
@@ -60,7 +65,7 @@ class Router {
 
     public function resolve() {
         $path = $_SERVER['REQUEST_URI'] ?? '/';
-        $method = $_SERVER['REQUEST_METHOD'];
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $path = explode('?', $path)[0];
 
         $baseUrl = App::getBaseUrl();
@@ -94,10 +99,10 @@ class Router {
 
         // Execute Middlewares
         foreach ($middlewares as $middlewareDefinition) {
-            // Tách middleware name và params (ví dụ: 'rate_limit:5,1')
+            // Tách middleware name và params (ví dụ: 'rate_limit:5,1' hoặc 'api_auth:read:admitted')
             $parts = explode(':', $middlewareDefinition);
             $mwName = $parts[0];
-            $params = isset($parts[1]) ? explode(',', $parts[1]) : [];
+            $params = isset($parts[1]) ? array_slice($parts, 1) : [];
 
             if (isset($this->middlewareMap[$mwName])) {
                 $mwClass = $this->middlewareMap[$mwName];

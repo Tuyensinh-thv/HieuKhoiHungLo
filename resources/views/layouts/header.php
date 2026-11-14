@@ -57,7 +57,7 @@
 
     <!-- Font Awesome (preloaded for faster icon rendering) -->
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 
     <!-- Alpine.js (for interactive components) — self-hosted v3.14.9 for reliability & speed -->
     <script defer src="<?= url('/assets/js/alpine-collapse.min.js') ?>"></script>
@@ -66,7 +66,7 @@
     <!-- Fallback for browsers with JS disabled -->
     <noscript>
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
     </noscript>
 </head>
 
@@ -148,6 +148,7 @@
                                         color: #1877F2;
                                     }
 
+                                    #notification-list { scrollbar-width: thin; scrollbar-color: #cbd5e1 #f8fafc; }
                                     #notification-list::-webkit-scrollbar {
                                         width: 6px;
                                     }

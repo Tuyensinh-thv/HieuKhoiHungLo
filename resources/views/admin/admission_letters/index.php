@@ -663,7 +663,11 @@
 
     document.querySelectorAll('input[data-filter-key]').forEach(input => {
         input.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') applyFilters();
+            if (e.key === 'Enter') {
+                if (e.isComposing || e.keyCode === 229) return;
+                e.preventDefault();
+                applyFilters();
+            }
         });
     });
 

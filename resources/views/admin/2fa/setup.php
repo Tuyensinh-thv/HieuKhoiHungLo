@@ -53,7 +53,7 @@
             <form action="<?= url('/admin/2fa/disable') ?>" method="POST" onsubmit="return confirm('Bạn chắc chắn muốn tắt 2FA?');">
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?? '' ?>">
                 <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Để tắt 2FA, nhập mật khẩu tài khoản:</p>
-                <input type="password" name="password" required 
+                <input type="password" name="password" autocomplete="current-password" required 
                        class="w-full px-4 py-3 border rounded-lg mb-4 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
                        placeholder="Mật khẩu">
                 <button type="submit" class="w-full py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-blue-700 transition">

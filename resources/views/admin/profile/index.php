@@ -90,19 +90,19 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Mật khẩu hiện tại</label>
-                        <input type="password" name="current_password" required
+                        <input type="password" name="current_password" autocomplete="current-password" required
                             class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition text-sm dark:text-white">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Mật khẩu mới</label>
-                            <input type="password" name="new_password" required minlength="6"
+                            <input type="password" name="new_password" autocomplete="new-password" required minlength="6"
                                 class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition text-sm dark:text-white">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Xác nhận mật khẩu mới</label>
-                            <input type="password" name="confirm_password" required minlength="6"
+                            <input type="password" name="confirm_password" autocomplete="new-password" required minlength="6"
                                 class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition text-sm dark:text-white">
                         </div>
                     </div>

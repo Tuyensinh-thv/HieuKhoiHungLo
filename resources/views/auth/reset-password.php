@@ -21,13 +21,13 @@
                 <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                     <i class="fas fa-key text-hvu-red mr-2"></i> Mật khẩu mới
                 </label>
-                <input type="password" name="password" required class="hvu-input" placeholder="Nhập mật khẩu mới">
+                <input type="password" name="password" autocomplete="new-password" required class="hvu-input" placeholder="Nhập mật khẩu mới">
             </div>
             <div class="mb-8">
                 <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                     <i class="fas fa-check-circle text-hvu-red mr-2"></i> Xác nhận mật khẩu
                 </label>
-                <input type="password" name="confirm_password" required class="hvu-input" placeholder="Nhập lại mật khẩu mới">
+                <input type="password" name="confirm_password" autocomplete="new-password" required class="hvu-input" placeholder="Nhập lại mật khẩu mới">
             </div>
             <button type="submit" class="w-full hvu-btn-primary py-3">
                 <i class="fas fa-sync-alt mr-2"></i> Cập nhật mật khẩu

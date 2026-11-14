@@ -509,6 +509,13 @@ $router->group(['middleware' => 'auth'], function ($router) {
     $router->get('/admin/system/backup/download', 'BackupController@download');
     $router->post('/admin/system/backup/settings', 'BackupController@saveSettings');
 
+    // API Integration Management
+    $router->get('/admin/settings/api-clients', 'AdminApiController@index');
+    $router->post('/admin/settings/api-clients/save', 'AdminApiController@save');
+    $router->post('/admin/settings/api-clients/regenerate', 'AdminApiController@regenerateToken');
+    $router->post('/admin/settings/api-clients/delete', 'AdminApiController@delete');
+    $router->get('/admin/settings/api-logs', 'AdminApiController@logs');
+
     // 2FA Management
     $router->get('/admin/2fa/setup', 'TwoFactorController@setup');
     $router->post('/admin/2fa/enable', 'TwoFactorController@enable');
@@ -577,3 +584,7 @@ $router->group(['middleware' => 'auth'], function ($router) {
 // Public Talent Test Route
 $router->get('/tra-cuu-nang-khieu', 'TalentTestPublicController@index');
 $router->post('/tra-cuu-nang-khieu/search', 'TalentTestPublicController@search');
+
+
+// Load External RESTful API Routes
+require_once __DIR__ . '/api.php';
