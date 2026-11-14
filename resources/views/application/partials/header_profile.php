@@ -14,15 +14,12 @@
                  <a href="<?= url('/application/register?id=' . $activeSession['id']) ?>" class="inline-flex items-center px-4 py-2.5 bg-gradient-to-r from-green-600 to-green-700 text-white font-bold text-xs rounded-xl shadow-sm transition">
                     <i class="fas fa-plus-circle mr-1.5"></i> Đăng ký hồ sơ đợt này
                  </a>
+            <?php elseif ($isDone($totalSteps)): ?>
+                 <a href="<?= url('/application/results') ?>" class="inline-flex items-center px-4 py-2.5 bg-gradient-to-r from-hvu-red to-red-600 text-white font-bold text-xs rounded-xl shadow-sm transition">
+                    <i class="fas fa-chart-bar mr-1.5"></i> Tra cứu kết quả
+                 </a>
             <?php endif; ?>
         </div>
-        <?php elseif ($isDone($totalSteps)): ?>
-            <div class="mt-6">
-                 <a href="<?= url('/application/results') ?>" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-hvu-red to-red-600 text-white font-black text-sm rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 hover:-translate-y-1 transition-all uppercase tracking-widest">
-                    <i class="fas fa-chart-bar mr-2 text-lg"></i> Tra cứu kết quả
-                 </a>
-            </div>
-        <?php endif; ?>
     </div>
     <?php if ($currentApp): ?>
         <div class="bg-white px-6 py-3 rounded-2xl shadow-sm border-2 border-dashed border-red-100 flex items-center justify-between">
