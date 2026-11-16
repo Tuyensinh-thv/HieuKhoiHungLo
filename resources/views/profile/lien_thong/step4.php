@@ -1,149 +1,172 @@
 <?php
 $title = "Hồ sơ Đại học Liên thông - Bước 4: Đăng ký ngành xét tuyển & Hoàn tất";
 include __DIR__ . '/../../layouts/header.php';
+
+$steps = [
+    1 => ['title' => 'Thông tin cá nhân', 'url' => url('/profile/lien-thong/step1')],
+    2 => ['title' => 'Văn bằng & Điểm TBCHT', 'url' => url('/profile/lien-thong/step2')],
+    3 => ['title' => 'Đính kèm minh chứng', 'url' => url('/profile/lien-thong/step3')],
+    4 => ['title' => 'Ngành ĐK & Hoàn tất', 'url' => url('/profile/lien-thong/step4')]
+];
+$currentStep = 4;
 ?>
 
-<div class="min-h-screen bg-gray-50 py-8">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
         
-        <!-- Breadcrumbs -->
-        <nav class="flex items-center text-xs text-gray-500 mb-6 space-x-2">
-            <a href="<?= url('/profile/select-program') ?>" class="hover:text-emerald-700">Tuyển sinh</a>
-            <span>/</span>
-            <span class="text-gray-900 font-medium">Đại học Liên thông</span>
-            <span>/</span>
-            <span class="text-emerald-700 font-semibold">Bước 4: Đăng ký ngành & Hoàn tất</span>
-        </nav>
-
-        <?php if (!empty($_SESSION['flash_success'])): ?>
-            <div class="mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between">
-                <div class="flex items-center">
-                    <i class="fas fa-check-circle mr-2 text-base text-emerald-600"></i>
-                    <span><?= htmlspecialchars($_SESSION['flash_success']) ?></span>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-emerald-600 hover:text-emerald-800"><i class="fas fa-times"></i></button>
+        <!-- Header Gradient chuẩn ĐH chính quy -->
+        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold mb-2 border border-white/20">
+                <i class="fas fa-check-double"></i> BẬC ĐÀO TẠO ĐẠI HỌC LIÊN THÔNG (VLVH)
             </div>
-            <?php unset($_SESSION['flash_success']); ?>
-        <?php endif; ?>
-
-        <!-- Progress Steps Bar -->
-        <div class="bg-white border border-gray-200 rounded-lg p-4 mb-6 shadow-sm">
-            <div class="grid grid-cols-4 gap-2 text-center text-xs">
-                <a href="<?= url('/profile/lien-thong/step1') ?>" class="border-b-2 border-emerald-600 pb-2 text-emerald-700 font-medium">
-                    <i class="fas fa-check-circle mr-1"></i> 1. Thông tin cá nhân
-                </a>
-                <a href="<?= url('/profile/lien-thong/step2') ?>" class="border-b-2 border-emerald-600 pb-2 text-emerald-700 font-medium">
-                    <i class="fas fa-check-circle mr-1"></i> 2. Văn bằng & Điểm TBCHT
-                </a>
-                <a href="<?= url('/profile/lien-thong/step3') ?>" class="border-b-2 border-emerald-600 pb-2 text-emerald-700 font-medium">
-                    <i class="fas fa-check-circle mr-1"></i> 3. Đính kèm minh chứng
-                </a>
-                <div class="border-b-2 border-emerald-600 pb-2 text-emerald-700 font-medium">
-                    4. Ngành ĐK & Hoàn tất
-                </div>
-            </div>
+            <h2 class="text-2xl font-bold uppercase tracking-wide">Đăng ký ngành đào tạo & Hoàn tất hồ sơ</h2>
+            <p class="text-white/80 text-sm mt-1">Bước 4/4: Chọn ngành Liên thông dự tuyển và xác nhận nộp hồ sơ xét tuyển</p>
         </div>
 
-        <!-- Form Card -->
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 flex justify-between items-center">
-                <h2 class="text-base font-semibold text-gray-900 flex items-center">
-                    <i class="fas fa-clipboard-check text-emerald-600 mr-2"></i> Lựa chọn ngành đào tạo & Xác nhận nộp hồ sơ
-                </h2>
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-100 text-emerald-800">
-                    Trạng thái: <?= htmlspecialchars($hoSo['trang_thai'] ?? 'Chờ duyệt') ?>
-                </span>
-            </div>
+        <!-- Wizard Navigation chuẩn giao diện ĐH chính quy -->
+        <?php include __DIR__ . '/../partials/wizard_step_bar.php'; ?>
 
-            <form method="POST" action="<?= url('/profile/lien-thong/step4') ?>" class="p-6 space-y-6">
+        <div class="p-4 sm:p-8">
+
+            <?php if (!empty($_SESSION['flash_success'])): ?>
+                <div class="mb-6 p-4 rounded-2xl bg-green-50 border border-green-200 text-green-900 text-sm flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle mr-3 text-xl text-green-600"></i>
+                        <span class="font-bold"><?= htmlspecialchars($_SESSION['flash_success']) ?></span>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-green-600 hover:text-green-800"><i class="fas fa-times"></i></button>
+                </div>
+                <?php unset($_SESSION['flash_success']); ?>
+            <?php endif; ?>
+
+            <form method="POST" action="<?= url('/profile/lien-thong/step4') ?>" class="space-y-10">
                 <?= csrf_field() ?>
 
-                <!-- Selection for Major -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-900 mb-1">
-                        Ngành Đại học đăng ký liên thông <span class="text-red-500">*</span>
-                    </label>
-                    <select name="ma_nganh_dang_ky" required class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-emerald-600 focus:border-emerald-600">
-                        <option value="">-- Chọn ngành đăng ký học liên thông --</option>
-                        <?php foreach ($majors as $m): ?>
-                            <option value="<?= htmlspecialchars($m['ma_nganh']) ?>" <?= ($hoSo['ma_nganh_dang_ky'] ?? '') === $m['ma_nganh'] ? 'selected' : '' ?>>
-                                [<?= htmlspecialchars($m['ma_nganh']) ?>] <?= htmlspecialchars($m['ten_nganh']) ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
+                <!-- Section 1: Chọn Đợt & Ngành -->
+                <section>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">1</div>
+                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Chọn đợt tuyển sinh & Ngành đào tạo liên thông</h3>
+                    </div>
 
-                <!-- Summary Review Box -->
-                <div class="bg-gray-50 border border-gray-200 rounded-lg p-5">
-                    <h3 class="text-xs font-semibold text-gray-900 mb-3 uppercase tracking-wider">Tóm tắt thông tin hồ sơ xét tuyển</h3>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <span class="text-gray-500">Họ và tên:</span>
-                            <span class="font-medium text-gray-900 ml-1"><?= htmlspecialchars($user['ho_va_ten']) ?></span>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Đợt tuyển sinh Liên thông <span class="text-hvu-red">*</span></label>
+                            <select name="dot_tuyen_sinh_id" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <?php if (!empty($dotList)): ?>
+                                    <?php foreach ($dotList as $dot): ?>
+                                        <option value="<?= $dot['id'] ?>" <?= ($hoSo['dot_tuyen_sinh_id'] ?? '') == $dot['id'] ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($dot['ten_dot']) ?> (<?= $dot['nam_tuyen_sinh'] ?>)
+                                        </option>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
+                                    <option value="">Tuyển sinh Liên thông VLVH năm <?= date('Y') ?></option>
+                                <?php endif; ?>
+                            </select>
                         </div>
+
                         <div>
-                            <span class="text-gray-500">Số CCCD:</span>
-                            <span class="font-mono text-gray-900 ml-1"><?= htmlspecialchars($user['so_cccd']) ?></span>
-                        </div>
-                        <div>
-                            <span class="text-gray-500">Bằng đã tốt nghiệp:</span>
-                            <span class="font-medium text-gray-900 ml-1"><?= htmlspecialchars($hoSo['bac_tot_nghiep'] ?? 'N/A') ?> - <?= htmlspecialchars($hoSo['nganh_tot_nghiep'] ?? '') ?></span>
-                        </div>
-                        <div>
-                            <span class="text-gray-500">Trường tốt nghiệp:</span>
-                            <span class="font-medium text-gray-900 ml-1"><?= htmlspecialchars($hoSo['truong_tot_nghiep'] ?? 'N/A') ?></span>
-                        </div>
-                        <div>
-                            <span class="text-gray-500">Điểm TB toàn khóa:</span>
-                            <span class="font-semibold text-emerald-700 ml-1"><?= number_format($hoSo['diem_tbcht'] ?? 0, 2) ?></span>
-                        </div>
-                        <div>
-                            <span class="text-gray-500">Điểm ưu tiên đối tượng:</span>
-                            <span class="font-semibold text-emerald-700 ml-1">+<?= number_format($hoSo['diem_uu_tien'] ?? 0, 2) ?></span>
-                        </div>
-                        <div class="sm:col-span-2 pt-2 border-t border-gray-200 flex justify-between items-center text-sm">
-                            <span class="font-medium text-gray-900">Tổng điểm xét tuyển dự kiến:</span>
-                            <span class="font-bold text-emerald-700 text-base"><?= number_format($hoSo['diem_xet_tuyen'] ?? 0, 2) ?></span>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ngành đào tạo dự tuyển <span class="text-hvu-red">*</span></label>
+                            <select name="ma_nganh" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <option value="">-- Chọn ngành liên thông --</option>
+                                <?php foreach ($majors as $m): ?>
+                                    <option value="<?= htmlspecialchars($m['ma_nganh']) ?>" <?= ($hoSo['ma_nganh'] ?? '') == $m['ma_nganh'] ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($m['ten_nganh']) ?> (Mã: <?= htmlspecialchars($m['ma_nganh']) ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Commitment -->
-                <div class="flex items-start">
-                    <input type="checkbox" id="commit" required checked class="mt-0.5 w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
-                    <label for="commit" class="ml-2 text-xs text-gray-600 leading-relaxed cursor-pointer">
-                        Tôi xin cam đoan các thông tin kê khai và tài liệu minh chứng đính kèm là hoàn toàn chính xác. Nếu có sai sót hoặc gian lận, tôi xin chịu hoàn toàn trách nhiệm trước Hội đồng tuyển sinh và pháp luật.
-                    </label>
-                </div>
+                <hr class="border-gray-100">
 
-                <!-- Action Print Forms (If already registered) -->
-                <?php if (!empty($hoSo['ma_nganh_dang_ky'])): ?>
-                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <div>
-                            <div class="text-xs font-semibold text-emerald-900">In Phiếu đăng ký xét tuyển Đại học Liên thông</div>
-                            <div class="text-[11px] text-emerald-700">Tải về hoặc in trực tiếp mẫu Phiếu đăng ký tự điền sẵn toàn bộ dữ liệu.</div>
+                <!-- Section 2: Tóm tắt điểm xét tuyển -->
+                <section>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">2</div>
+                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Tóm tắt kết quả xét tuyển dự kiến</h3>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-red-50 to-orange-50 border border-red-100 rounded-2xl p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-red-50">
+                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Điểm TBCHT (Quy đổi thang 10)</span>
+                                <span class="text-3xl font-black text-hvu-red mt-1 block">
+                                    <?= number_format($hoSo['diem_tbcht_quy_doi'] ?? ($hoSo['diem_tbcht'] ?? 0), 2) ?>
+                                </span>
+                                <span class="text-[10px] text-gray-400">Từ kết quả tốt nghiệp</span>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-red-50">
+                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Điểm ưu tiên</span>
+                                <span class="text-3xl font-black text-emerald-600 mt-1 block">
+                                    +<?= number_format($hoSo['diem_uu_tien'] ?? 0, 2) ?>
+                                </span>
+                                <span class="text-[10px] text-gray-400">Khu vực & Đối tượng</span>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl shadow-sm border-2 border-hvu-red">
+                                <span class="text-[11px] font-bold text-hvu-red uppercase tracking-wider block">Tổng điểm xét tuyển</span>
+                                <span class="text-3xl font-black text-hvu-red mt-1 block">
+                                    <?= number_format($hoSo['tong_diem_xet_tuyen'] ?? 0, 2) ?>
+                                </span>
+                                <span class="text-[10px] text-gray-500 font-bold">Thang điểm 10</span>
+                            </div>
                         </div>
-                        <div>
-                            <a href="<?= url('/profile/lien-thong/print-phieu') ?>" target="_blank"
-                               class="inline-flex items-center px-4 py-2 bg-emerald-700 text-white rounded-md text-xs font-medium hover:bg-emerald-800 transition shadow-sm">
-                                <i class="fas fa-print mr-1.5"></i> In Phiếu đăng ký A4
-                            </a>
+
+                        <div class="mt-4 pt-4 border-t border-dashed border-red-200 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-600">
+                            <span><i class="fas fa-calculator mr-1 text-hvu-red"></i> <strong>Công thức:</strong> Điểm xét tuyển = Điểm TBCHT (quy đổi thang 10) + Điểm ưu tiên</span>
+                            <span class="mt-2 sm:mt-0 font-bold text-gray-800">Trạng thái: <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full font-black"><?= htmlspecialchars($hoSo['trang_thai'] ?? 'Chờ duyệt') ?></span></span>
                         </div>
                     </div>
-                <?php endif; ?>
+                </section>
 
-                <div class="flex items-center justify-between pt-4 border-t border-gray-200">
-                    <a href="<?= url('/profile/lien-thong/step3') ?>" class="text-xs text-gray-600 hover:text-gray-900 flex items-center">
-                        <i class="fas fa-arrow-left mr-1.5"></i> Quay lại Bước 3
+                <hr class="border-gray-100">
+
+                <!-- Section 3: In phiếu đăng ký Liên thông A4 chuẩn HVU -->
+                <section>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">3</div>
+                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">In phiếu đăng ký xét tuyển (Chuẩn HVU)</h3>
+                    </div>
+
+                    <a href="<?= url('/profile/lien-thong/print-phieu') ?>" target="_blank"
+                       class="flex items-center justify-between p-5 bg-gray-50 hover:bg-red-50 border-2 border-gray-200 hover:border-hvu-red rounded-2xl transition group max-w-lg">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-xl bg-red-100 text-hvu-red flex items-center justify-center text-xl mr-4 group-hover:scale-110 transition">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm group-hover:text-hvu-red">Phiếu đăng ký dự tuyển Liên thông VLVH</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Biểu mẫu khổ A4 in nộp kèm hồ sơ</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-external-link-alt text-gray-400 group-hover:text-hvu-red text-base"></i>
                     </a>
-                    <button type="submit" class="inline-flex items-center px-5 py-2.5 bg-emerald-600 text-white rounded-md text-sm font-medium hover:bg-emerald-700 shadow-sm transition">
-                        <i class="fas fa-paper-plane mr-2 text-xs"></i> Cập nhật & Nộp hồ sơ
+                </section>
+
+                <!-- Cam kết & Hoàn tất -->
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                    <label class="flex items-start text-xs text-gray-700 leading-relaxed cursor-pointer">
+                        <input type="checkbox" required class="w-5 h-5 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3 mt-0.5">
+                        <span>
+                            Tôi cam đoan những lời khai trong hồ sơ tuyển sinh là đúng sự thật. Nếu có sai sót, tôi xin hoàn toàn chịu trách nhiệm trước Hội đồng tuyển sinh và quy định của pháp luật.
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="<?= url('/profile/lien-thong/step3') ?>" class="inline-flex items-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm rounded-xl transition">
+                        <i class="fas fa-arrow-left mr-2"></i> Quay lại Bước 3
+                    </a>
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-10 py-4 bg-hvu-red hover:bg-red-700 text-white font-black text-sm uppercase tracking-wider rounded-xl shadow-xl shadow-red-200 transition transform hover:-translate-y-0.5">
+                        <i class="fas fa-paper-plane mr-2"></i> Xác nhận & Nộp hồ sơ Liên thông
                     </button>
                 </div>
             </form>
         </div>
-
     </div>
 </div>
 

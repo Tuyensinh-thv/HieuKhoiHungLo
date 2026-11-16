@@ -1,133 +1,158 @@
 <?php
 $title = "Hồ sơ Thạc sĩ - Bước 2: Văn bằng Đại học";
 include __DIR__ . '/../../layouts/header.php';
+
+$steps = [
+    1 => ['title' => 'Cá nhân & Công tác', 'url' => url('/profile/thac-si/step1')],
+    2 => ['title' => 'Văn bằng ĐH', 'url' => url('/profile/thac-si/step2')],
+    3 => ['title' => 'Ngoại ngữ & Ưu tiên', 'url' => url('/profile/thac-si/step3')],
+    4 => ['title' => 'Đính kèm hồ sơ', 'url' => url('/profile/thac-si/step4')],
+    5 => ['title' => 'Chuyên ngành & Hoàn tất', 'url' => url('/profile/thac-si/step5')]
+];
+$currentStep = 2;
 ?>
 
-<div class="min-h-screen bg-gray-50 py-8">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
         
-        <!-- Breadcrumbs -->
-        <nav class="flex items-center text-xs text-gray-500 mb-6 space-x-2">
-            <a href="<?= url('/profile/select-program') ?>" class="hover:text-indigo-700">Tuyển sinh</a>
-            <span>/</span>
-            <span class="text-gray-900 font-medium">Sau đại học (Thạc sĩ)</span>
-            <span>/</span>
-            <span class="text-indigo-700 font-semibold">Bước 2: Văn bằng ĐH</span>
-        </nav>
-
-        <!-- Progress Steps Bar -->
-        <div class="bg-white border border-gray-200 rounded-lg p-4 mb-6 shadow-sm">
-            <div class="grid grid-cols-5 gap-2 text-center text-xs">
-                <a href="<?= url('/profile/thac-si/step1') ?>" class="border-b-2 border-indigo-600 pb-2 text-indigo-700 font-medium">
-                    <i class="fas fa-check-circle mr-1"></i> 1. Cá nhân & Công tác
-                </a>
-                <div class="border-b-2 border-indigo-600 pb-2 text-indigo-700 font-medium">
-                    2. Văn bằng ĐH
-                </div>
-                <div class="border-b-2 border-gray-200 pb-2 text-gray-400">
-                    3. Ngoại ngữ & Ưu tiên
-                </div>
-                <div class="border-b-2 border-gray-200 pb-2 text-gray-400">
-                    4. Đính kèm hồ sơ
-                </div>
-                <div class="border-b-2 border-gray-200 pb-2 text-gray-400">
-                    5. Chuyên ngành & Hoàn tất
-                </div>
+        <!-- Header Gradient chuẩn ĐH chính quy -->
+        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold mb-2 border border-white/20">
+                <i class="fas fa-graduation-cap"></i> BẬC ĐÀO TẠO THẠC SĨ (SAU ĐẠI HỌC)
             </div>
+            <h2 class="text-2xl font-bold uppercase tracking-wide">Văn bằng & Kết quả tốt nghiệp đại học</h2>
+            <p class="text-white/80 text-sm mt-1">Bước 2/5: Khai báo bằng cử nhân/kỹ sư và điểm tốt nghiệp (chiếm 70% điểm xét tuyển)</p>
         </div>
 
-        <!-- Form Card -->
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 flex justify-between items-center">
-                <h2 class="text-base font-semibold text-gray-900 flex items-center">
-                    <i class="fas fa-graduation-cap text-indigo-600 mr-2"></i> Văn bằng & Kết quả tốt nghiệp đại học
-                </h2>
-                <span class="text-xs text-gray-500">Bước 2 / 5</span>
-            </div>
+        <!-- Wizard Navigation chuẩn giao diện ĐH chính quy -->
+        <?php include __DIR__ . '/../partials/wizard_step_bar.php'; ?>
 
-            <form method="POST" action="<?= url('/profile/thac-si/step2') ?>" class="p-6 space-y-6">
+        <div class="p-4 sm:p-8">
+            <form method="POST" action="<?= url('/profile/thac-si/step2') ?>" class="space-y-10">
                 <?= csrf_field() ?>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">
-                            Trường Đại học tốt nghiệp <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" name="truong_tot_nghiep" required
-                               placeholder="Ví dụ: Trường Đại học Hùng Vương"
-                               value="<?= htmlspecialchars($hoSo['truong_tot_nghiep'] ?? '') ?>"
-                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
+                <!-- Section 1: Thông tin văn bằng -->
+                <section>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">1</div>
+                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Thông tin văn bằng tốt nghiệp đại học</h3>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">
-                            Ngành tốt nghiệp đại học <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" name="nganh_tot_nghiep" required
-                               placeholder="Ví dụ: Sư phạm Toán học / Quản trị kinh doanh"
-                               value="<?= htmlspecialchars($hoSo['nganh_tot_nghiep'] ?? '') ?>"
-                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Trường tốt nghiệp đại học <span class="text-hvu-red">*</span></label>
+                            <input type="text" name="truong_tot_nghiep_dh" required value="<?= htmlspecialchars($hoSo['truong_tot_nghiep_dh'] ?? '') ?>"
+                                   placeholder="VD: Trường Đại học Hùng Vương, ĐH Bách Khoa..."
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ngành tốt nghiệp đại học <span class="text-hvu-red">*</span></label>
+                            <input type="text" name="nganh_tot_nghiep_dh" required value="<?= htmlspecialchars($hoSo['nganh_tot_nghiep_dh'] ?? '') ?>"
+                                   placeholder="VD: Công nghệ thông tin, Sư phạm Toán, Quản trị kinh doanh..."
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
                     </div>
 
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Năm tốt nghiệp ĐH <span class="text-hvu-red">*</span></label>
+                            <input type="number" name="nam_tot_nghiep_dh" min="1970" max="<?= date('Y') ?>" required value="<?= htmlspecialchars($hoSo['nam_tot_nghiep_dh'] ?? (date('Y') - 1)) ?>"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Hệ đào tạo ĐH <span class="text-hvu-red">*</span></label>
+                            <select name="he_dao_tao_dh" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <option value="Chính quy" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Chính quy' ? 'selected' : '' ?>>Chính quy</option>
+                                <option value="Vừa làm vừa học" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Vừa làm vừa học' ? 'selected' : '' ?>>Vừa làm vừa học</option>
+                                <option value="Liên thông" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Liên thông' ? 'selected' : '' ?>>Liên thông</option>
+                                <option value="Văn bằng 2" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Văn bằng 2' ? 'selected' : '' ?>>Văn bằng 2</option>
+                                <option value="Từ xa" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Từ xa' ? 'selected' : '' ?>>Từ xa / Trực tuyến</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Xếp loại tốt nghiệp ĐH <span class="text-hvu-red">*</span></label>
+                            <select name="loai_tot_nghiep_dh" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <option value="Xuất sắc" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Xuất sắc' ? 'selected' : '' ?>>Xuất sắc</option>
+                                <option value="Giỏi" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Giỏi' ? 'selected' : '' ?>>Giỏi</option>
+                                <option value="Khá" <?= ($hoSo['loai_tot_nghiep_dh'] ?? 'Khá') === 'Khá' ? 'selected' : '' ?>>Khá</option>
+                                <option value="Trung bình khá" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Trung bình khá' ? 'selected' : '' ?>>Trung bình khá</option>
+                                <option value="Trung bình" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Trung bình' ? 'selected' : '' ?>>Trung bình</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-gray-100">
+
+                <!-- Section 2: Điểm tốt nghiệp & Chuyển đổi thang điểm -->
+                <section>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">2</div>
+                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Điểm tốt nghiệp toàn khóa</h3>
+                    </div>
+
+                    <div class="bg-red-50/50 p-6 rounded-2xl border border-red-100 mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Thang điểm văn bằng <span class="text-hvu-red">*</span></label>
+                                <select name="thang_diem_dh" id="thang_diem_dh" onchange="updateScoreHelper()" required class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                    <option value="4" <?= ($hoSo['thang_diem_dh'] ?? '4') == '4' ? 'selected' : '' ?>>Thang điểm 4 (GPA 0.0 - 4.0)</option>
+                                    <option value="10" <?= ($hoSo['thang_diem_dh'] ?? '') == '10' ? 'selected' : '' ?>>Thang điểm 10 (0.0 - 10.0)</option>
+                                    <option value="100" <?= ($hoSo['thang_diem_dh'] ?? '') == '100' ? 'selected' : '' ?>>Thang điểm 100 (0 - 100)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Điểm tốt nghiệp ghi trên bảng điểm <span class="text-hvu-red">*</span></label>
+                                <input type="number" step="0.01" min="0" name="diem_tot_nghiep_dh" id="diem_tot_nghiep_dh" required value="<?= htmlspecialchars($hoSo['diem_tot_nghiep_dh'] ?? '') ?>"
+                                       placeholder="VD: 3.25 (Thang 4) hoặc 7.8 (Thang 10)"
+                                       class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-3 flex items-center">
+                            <i class="fas fa-info-circle text-hvu-red mr-1.5"></i> Hệ thống tự động quy đổi về thang điểm 10 để tính điểm môn chuyên môn (trọng số 70%).
+                        </p>
+                    </div>
+
+                    <!-- Phân loại ngành dự tuyển so với ĐH -->
                     <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">
-                            Hệ đào tạo đại học <span class="text-red-500">*</span>
-                        </label>
-                        <select name="he_dao_tao_dh" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
-                            <option value="Chính quy" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Chính quy' ? 'selected' : '' ?>>Chính quy</option>
-                            <option value="Vừa làm vừa học" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Vừa làm vừa học' ? 'selected' : '' ?>>Vừa làm vừa học / Tại chức</option>
-                            <option value="Liên thông" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Liên thông' ? 'selected' : '' ?>>Liên thông đại học</option>
-                            <option value="Văn bằng 2" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Văn bằng 2' ? 'selected' : '' ?>>Văn bằng 2</option>
-                            <option value="Từ xa" <?= ($hoSo['he_dao_tao_dh'] ?? '') === 'Từ xa' ? 'selected' : '' ?>>Đào tạo từ xa</option>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Mối quan hệ giữa ngành tốt nghiệp ĐH và chuyên ngành Thạc sĩ dự tuyển</label>
+                        <select name="nganh_phu_hop" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            <option value="đúng ngành" <?= ($hoSo['nganh_phu_hop'] ?? 'đúng ngành') === 'đúng ngành' ? 'selected' : '' ?>>Đúng ngành / Ngành phù hợp (Không cần học bổ sung kiến thức)</option>
+                            <option value="ngành gần" <?= ($hoSo['nganh_phu_hop'] ?? '') === 'ngành gần' ? 'selected' : '' ?>>Ngành gần (Cần học bổ sung kiến thức theo quy định)</option>
+                            <option value="ngành khác" <?= ($hoSo['nganh_phu_hop'] ?? '') === 'ngành khác' ? 'selected' : '' ?>>Ngành khác (Cần học bổ sung kiến thức trước khi dự tuyển)</option>
                         </select>
                     </div>
+                </section>
 
-                    <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">
-                            Năm tốt nghiệp đại học <span class="text-red-500">*</span>
-                        </label>
-                        <input type="number" min="1980" max="<?= date('Y') ?>" name="nam_tot_nghiep" required
-                               value="<?= htmlspecialchars($hoSo['nam_tot_nghiep'] ?? date('Y')) ?>"
-                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">
-                            Loại tốt nghiệp đại học <span class="text-red-500">*</span>
-                        </label>
-                        <select name="loai_tot_nghiep" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
-                            <option value="Xuất sắc" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Xuất sắc' ? 'selected' : '' ?>>Xuất sắc</option>
-                            <option value="Giỏi" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Giỏi' ? 'selected' : '' ?>>Giỏi</option>
-                            <option value="Khá" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Khá' ? 'selected' : '' ?>>Khá</option>
-                            <option value="Trung bình khá" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Trung bình khá' ? 'selected' : '' ?>>Trung bình khá</option>
-                            <option value="Trung bình" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Trung bình' ? 'selected' : '' ?>>Trung bình</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">
-                            Điểm trung bình toàn khóa (thang 10) <span class="text-red-500">*</span>
-                        </label>
-                        <input type="number" step="0.01" min="0" max="10" name="diem_tb_toan_khoa" required
-                               placeholder="Ví dụ: 7.85 (Điểm quy đổi thang 10)"
-                               value="<?= htmlspecialchars($hoSo['diem_tb_toan_khoa'] ?? '') ?>"
-                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm font-semibold text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
-                        <p class="text-[11px] text-gray-500 mt-1">Căn cứ theo Bảng điểm tốt nghiệp đại học toàn khóa (chiếm tỷ trọng 60% tổng điểm xét).</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between pt-4 border-t border-gray-200">
-                    <a href="<?= url('/profile/thac-si/step1') ?>" class="text-xs text-gray-600 hover:text-gray-900 flex items-center">
-                        <i class="fas fa-arrow-left mr-1.5"></i> Quay lại Bước 1
+                <!-- Actions -->
+                <div class="pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="<?= url('/profile/thac-si/step1') ?>" class="inline-flex items-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm rounded-xl transition">
+                        <i class="fas fa-arrow-left mr-2"></i> Quay lại Bước 1
                     </a>
-                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm transition">
-                        Lưu và sang Bước 3 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-hvu-red hover:bg-red-700 text-white font-black text-sm uppercase tracking-wider rounded-xl shadow-xl shadow-red-200 transition transform hover:-translate-y-0.5">
+                        Lưu và tiếp tục Bước 3 <i class="fas fa-arrow-right ml-2"></i>
                     </button>
                 </div>
             </form>
         </div>
-
     </div>
 </div>
+
+<script>
+function updateScoreHelper() {
+    const scale = document.getElementById('thang_diem_dh').value;
+    const input = document.getElementById('diem_tot_nghiep_dh');
+    if (scale === '4') {
+        input.max = 4.0;
+        input.placeholder = "VD: 3.25";
+    } else if (scale === '10') {
+        input.max = 10.0;
+        input.placeholder = "VD: 7.85";
+    } else {
+        input.max = 100.0;
+        input.placeholder = "VD: 82.5";
+    }
+}
+</script>
 
 <?php include __DIR__ . '/../../layouts/footer.php'; ?>

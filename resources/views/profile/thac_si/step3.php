@@ -1,157 +1,139 @@
 <?php
 $title = "Hồ sơ Thạc sĩ - Bước 3: Ngoại ngữ & Đối tượng ưu tiên";
 include __DIR__ . '/../../layouts/header.php';
+
+$steps = [
+    1 => ['title' => 'Cá nhân & Công tác', 'url' => url('/profile/thac-si/step1')],
+    2 => ['title' => 'Văn bằng ĐH', 'url' => url('/profile/thac-si/step2')],
+    3 => ['title' => 'Ngoại ngữ & Ưu tiên', 'url' => url('/profile/thac-si/step3')],
+    4 => ['title' => 'Đính kèm hồ sơ', 'url' => url('/profile/thac-si/step4')],
+    5 => ['title' => 'Chuyên ngành & Hoàn tất', 'url' => url('/profile/thac-si/step5')]
+];
+$currentStep = 3;
 ?>
 
-<div class="min-h-screen bg-gray-50 py-8">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
         
-        <!-- Breadcrumbs -->
-        <nav class="flex items-center text-xs text-gray-500 mb-6 space-x-2">
-            <a href="<?= url('/profile/select-program') ?>" class="hover:text-indigo-700">Tuyển sinh</a>
-            <span>/</span>
-            <span class="text-gray-900 font-medium">Sau đại học (Thạc sĩ)</span>
-            <span>/</span>
-            <span class="text-indigo-700 font-semibold">Bước 3: Ngoại ngữ & Ưu tiên</span>
-        </nav>
-
-        <!-- Progress Steps Bar -->
-        <div class="bg-white border border-gray-200 rounded-lg p-4 mb-6 shadow-sm">
-            <div class="grid grid-cols-5 gap-2 text-center text-xs">
-                <a href="<?= url('/profile/thac-si/step1') ?>" class="border-b-2 border-indigo-600 pb-2 text-indigo-700 font-medium">
-                    <i class="fas fa-check-circle mr-1"></i> 1. Cá nhân & Công tác
-                </a>
-                <a href="<?= url('/profile/thac-si/step2') ?>" class="border-b-2 border-indigo-600 pb-2 text-indigo-700 font-medium">
-                    <i class="fas fa-check-circle mr-1"></i> 2. Văn bằng ĐH
-                </a>
-                <div class="border-b-2 border-indigo-600 pb-2 text-indigo-700 font-medium">
-                    3. Ngoại ngữ & Ưu tiên
-                </div>
-                <div class="border-b-2 border-gray-200 pb-2 text-gray-400">
-                    4. Đính kèm hồ sơ
-                </div>
-                <div class="border-b-2 border-gray-200 pb-2 text-gray-400">
-                    5. Chuyên ngành & Hoàn tất
-                </div>
+        <!-- Header Gradient chuẩn ĐH chính quy -->
+        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold mb-2 border border-white/20">
+                <i class="fas fa-language"></i> BẬC ĐÀO TẠO THẠC SĨ (SAU ĐẠI HỌC)
             </div>
+            <h2 class="text-2xl font-bold uppercase tracking-wide">Trình độ ngoại ngữ & Chế độ ưu tiên xét tuyển</h2>
+            <p class="text-white/80 text-sm mt-1">Bước 3/5: Chuẩn ngoại ngữ đầu vào B1/VSTEP (chiếm 30% điểm xét tuyển) & Đối tượng ưu tiên</p>
         </div>
 
-        <!-- Form Card -->
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 flex justify-between items-center">
-                <h2 class="text-base font-semibold text-gray-900 flex items-center">
-                    <i class="fas fa-language text-indigo-600 mr-2"></i> Trình độ ngoại ngữ & Chế độ ưu tiên xét tuyển
-                </h2>
-                <span class="text-xs text-gray-500">Chuẩn đầu vào tối thiểu: Bậc 3 (B1)</span>
-            </div>
+        <!-- Wizard Navigation chuẩn giao diện ĐH chính quy -->
+        <?php include __DIR__ . '/../partials/wizard_step_bar.php'; ?>
 
-            <form method="POST" action="<?= url('/profile/thac-si/step3') ?>" class="p-6 space-y-6">
+        <div class="p-4 sm:p-8">
+            <form method="POST" action="<?= url('/profile/thac-si/step3') ?>" class="space-y-10">
                 <?= csrf_field() ?>
 
-                <!-- Khối Ngoại ngữ -->
-                <div class="bg-indigo-50/40 p-5 rounded-lg border border-indigo-100">
-                    <h3 class="text-xs font-semibold text-indigo-900 uppercase tracking-wider mb-3 flex items-center">
-                        <i class="fas fa-certificate text-indigo-600 mr-2"></i> 1. Năng lực Ngoại ngữ (Chiếm 30% tổng điểm xét tuyển)
-                    </h3>
+                <!-- Section 1: Năng lực Ngoại ngữ -->
+                <section>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">1</div>
+                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Năng lực Ngoại ngữ (Chiếm 30% tổng điểm xét tuyển)</h3>
+                    </div>
 
-                    <div class="mb-4">
-                        <label class="flex items-center text-xs text-gray-800 font-medium cursor-pointer">
+                    <div class="bg-red-50/50 p-6 rounded-2xl border border-red-100 mb-6">
+                        <label class="flex items-center text-sm text-gray-800 font-bold cursor-pointer">
                             <input type="checkbox" name="dien_mien_ngoai_ngu" value="1" id="dien_mien_ngoai_ngu"
                                    <?= !empty($hoSo['dien_mien_ngoai_ngu']) ? 'checked' : '' ?>
-                                   class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                            <span class="ml-2 font-semibold">Thuộc diện miễn ngoại ngữ (Tốt nghiệp ĐH ngành ngôn ngữ nước ngoài hoặc tốt nghiệp ĐH tại nước ngoài)</span>
+                                   onchange="toggleForeignLanguageSection()"
+                                   class="w-5 h-5 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
+                            <span>Tôi thuộc diện MIỄN thi / MIỄN xét ngoại ngữ (Có bằng ĐH chuyên ngành ngoại ngữ, bằng ĐH ở nước ngoài...)</span>
                         </label>
                     </div>
 
-                    <div id="chung_chi_box" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-indigo-100 <?= !empty($hoSo['dien_mien_ngoai_ngu']) ? 'opacity-50 pointer-events-none' : '' ?>">
-                        <div>
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Loại văn bằng / Chứng chỉ</label>
-                            <select name="loai_chung_chi_nn" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
-                                <option value="">-- Chọn loại chứng chỉ --</option>
-                                <option value="VSTEP" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'VSTEP' ? 'selected' : '' ?>>VSTEP (Khung năng lực ngoại ngữ VN 6 bậc)</option>
-                                <option value="IELTS" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'IELTS' ? 'selected' : '' ?>>IELTS Academic</option>
-                                <option value="TOEFL_IBT" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'TOEFL_IBT' ? 'selected' : '' ?>>TOEFL iBT</option>
-                                <option value="TOEIC" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'TOEIC' ? 'selected' : '' ?>>TOEIC 4 kỹ năng</option>
-                                <option value="KHAC" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'KHAC' ? 'selected' : '' ?>>Chứng chỉ quốc tế khác (Cambridge, v.v.)</option>
-                            </select>
+                    <div id="foreign_lang_details" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Loại chứng chỉ / Văn bằng ngoại ngữ</label>
+                                <select name="loai_chung_chi_nn" id="loai_chung_chi_nn" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                    <option value="">-- Chọn chứng chỉ --</option>
+                                    <option value="VSTEP" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'VSTEP' ? 'selected' : '' ?>>VSTEP (Khung 6 bậc VN)</option>
+                                    <option value="IELTS" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'IELTS' ? 'selected' : '' ?>>IELTS Academic</option>
+                                    <option value="TOEFL iBT" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'TOEFL iBT' ? 'selected' : '' ?>>TOEFL iBT</option>
+                                    <option value="TOEIC" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'TOEIC' ? 'selected' : '' ?>>TOEIC (4 kỹ năng / 2 kỹ năng)</option>
+                                    <option value="B1 Khung Châu Âu" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'B1 Khung Châu Âu' ? 'selected' : '' ?>>B1 Khung Châu Âu (CEFR)</option>
+                                    <option value="Bằng ĐH Ngoại ngữ" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'Bằng ĐH Ngoại ngữ' ? 'selected' : '' ?>>Bằng cử nhân ngành Ngoại ngữ</option>
+                                    <option value="Khác" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'Khác' ? 'selected' : '' ?>>Khác</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Điểm / Bậc đạt được</label>
+                                <input type="text" name="diem_chung_chi_nn" value="<?= htmlspecialchars($hoSo['diem_chung_chi_nn'] ?? '') ?>"
+                                       placeholder="VD: 6.0, Bậc 3 (B1), 550..."
+                                       class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ngày cấp chứng chỉ</label>
+                                <input type="date" name="ngay_cap_chung_chi" value="<?= htmlspecialchars($hoSo['ngay_cap_chung_chi'] ?? '') ?>"
+                                       class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Bậc đạt được / Điểm thi</label>
-                            <input type="text" name="diem_chung_chi_nn" placeholder="Ví dụ: B1 / 5.5 / 550"
-                                   value="<?= htmlspecialchars($hoSo['diem_chung_chi_nn'] ?? '') ?>"
-                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Ngày cấp chứng chỉ</label>
-                            <input type="date" name="ngay_cap_chung_chi"
-                                   value="<?= htmlspecialchars($hoSo['ngay_cap_chung_chi'] ?? '') ?>"
-                                   class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600">
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nơi cấp / Đơn vị tổ chức thi</label>
+                            <input type="text" name="noi_cap_chung_chi" value="<?= htmlspecialchars($hoSo['noi_cap_chung_chi'] ?? '') ?>"
+                                   placeholder="VD: Trường Đại học Sư phạm Hà Nội, British Council, IIG Việt Nam..."
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Khối Đối tượng ưu tiên -->
-                <div class="border-t border-gray-200 pt-5">
-                    <h3 class="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-2">2. Chế độ ưu tiên xét tuyển (Cộng 0.5 điểm)</h3>
-                    <p class="text-xs text-gray-500 mb-4">Thí sinh tích chọn diện ưu tiên nếu thỏa mãn (Cần đính kèm minh chứng xác nhận ở Bước 4):</p>
+                <hr class="border-gray-100">
 
-                    <div class="space-y-3">
-                        <label class="flex items-start cursor-pointer text-xs text-gray-700">
-                            <input type="checkbox" name="uu_tien_kv1_2nam" value="1" <?= !empty($hoSo['uu_tien_kv1_2nam']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-indigo-600 border-gray-300 rounded">
-                            <span class="ml-2">Có thời gian công tác liên tục từ 2 năm trở lên tại các xã thuộc vùng có ĐK kinh tế - xã hội đặc biệt khó khăn (KV1).</span>
-                        </label>
-
-                        <label class="flex items-start cursor-pointer text-xs text-gray-700">
-                            <input type="checkbox" name="uu_tien_thuong_binh" value="1" <?= !empty($hoSo['uu_tien_thuong_binh']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-indigo-600 border-gray-300 rounded">
-                            <span class="ml-2">Thương binh, người hưởng chính sách như thương binh.</span>
-                        </label>
-
-                        <label class="flex items-start cursor-pointer text-xs text-gray-700">
-                            <input type="checkbox" name="uu_tien_con_liet_si" value="1" <?= !empty($hoSo['uu_tien_con_liet_si']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-indigo-600 border-gray-300 rounded">
-                            <span class="ml-2">Con liệt sĩ, con đẻ người hoạt động kháng chiến bị nhiễm chất độc hóa học.</span>
-                        </label>
-
-                        <label class="flex items-start cursor-pointer text-xs text-gray-700">
-                            <input type="checkbox" name="uu_tien_anh_hung" value="1" <?= !empty($hoSo['uu_tien_anh_hung']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-indigo-600 border-gray-300 rounded">
-                            <span class="ml-2">Anh hùng lực lượng vũ trang nhân dân, Anh hùng lao động.</span>
-                        </label>
-
-                        <label class="flex items-start cursor-pointer text-xs text-gray-700">
-                            <input type="checkbox" name="uu_tien_dan_toc_kv1" value="1" <?= !empty($hoSo['uu_tien_dan_toc_kv1']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-indigo-600 border-gray-300 rounded">
-                            <span class="ml-2">Người dân tộc thiểu số có nơi thường trú từ 2 năm trở lên ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn.</span>
-                        </label>
+                <!-- Section 2: Chế độ Ưu tiên -->
+                <section>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">2</div>
+                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Đối tượng ưu tiên xét tuyển sau đại học</h3>
                     </div>
-                </div>
 
-                <div class="flex items-center justify-between pt-4 border-t border-gray-200">
-                    <a href="<?= url('/profile/thac-si/step2') ?>" class="text-xs text-gray-600 hover:text-gray-900 flex items-center">
-                        <i class="fas fa-arrow-left mr-1.5"></i> Quay lại Bước 2
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Đối tượng ưu tiên (Theo Quy chế Tuyển sinh Sau đại học của Bộ GD&ĐT)</label>
+                        <select name="doi_tuong_uu_tien" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            <option value="0" <?= ($hoSo['doi_tuong_uu_tien'] ?? '0') === '0' ? 'selected' : '' ?>>Không thuộc diện ưu tiên (0 điểm)</option>
+                            <option value="1" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '1' ? 'selected' : '' ?>>Người có thời gian công tác 2 năm liên tục tại vùng KV1 / hải đảo / vùng ĐKKPXH (+1.0 điểm)</option>
+                            <option value="2" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '2' ? 'selected' : '' ?>>Thương binh, người hưởng chính sách như thương binh (+1.0 điểm)</option>
+                            <option value="3" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '3' ? 'selected' : '' ?>>Người dân tộc thiểu số có HKTT tại vùng đặc biệt khó khăn (+1.0 điểm)</option>
+                            <option value="4" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '4' ? 'selected' : '' ?>>Con liệt sĩ, con thương binh suy giảm KNLĐ từ 81% trở lên (+1.0 điểm)</option>
+                        </select>
+                        <p class="text-xs text-gray-500 mt-2">
+                            * Lưu ý: Thí sinh thuộc đối tượng ưu tiên cần chuẩn bị giấy tờ minh chứng để đính kèm ở Bước 4.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Actions -->
+                <div class="pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="<?= url('/profile/thac-si/step2') ?>" class="inline-flex items-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm rounded-xl transition">
+                        <i class="fas fa-arrow-left mr-2"></i> Quay lại Bước 2
                     </a>
-                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm transition">
-                        Lưu và sang Bước 4 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-hvu-red hover:bg-red-700 text-white font-black text-sm uppercase tracking-wider rounded-xl shadow-xl shadow-red-200 transition transform hover:-translate-y-0.5">
+                        Lưu và tiếp tục Bước 4 <i class="fas fa-arrow-right ml-2"></i>
                     </button>
                 </div>
             </form>
         </div>
-
     </div>
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const cbMien = document.getElementById('dien_mien_ngoai_ngu');
-    const boxCc = document.getElementById('chung_chi_box');
-
-    cbMien.addEventListener('change', function() {
-        if (this.checked) {
-            boxCc.classList.add('opacity-50', 'pointer-events-none');
-        } else {
-            boxCc.classList.remove('opacity-50', 'pointer-events-none');
-        }
-    });
-});
+function toggleForeignLanguageSection() {
+    const isExempt = document.getElementById('dien_mien_ngoai_ngu').checked;
+    const details = document.getElementById('foreign_lang_details');
+    if (isExempt) {
+        details.classList.add('opacity-40', 'pointer-events-none');
+    } else {
+        details.classList.remove('opacity-40', 'pointer-events-none');
+    }
+}
+document.addEventListener('DOMContentLoaded', toggleForeignLanguageSection);
 </script>
 
 <?php include __DIR__ . '/../../layouts/footer.php'; ?>
