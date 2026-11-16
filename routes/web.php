@@ -43,7 +43,7 @@ $router->get('/profile/select-program', function() {
         header('Location: ' . url('/login'));
         exit;
     }
-    include ROOT_PATH . '/resources/views/profile/select_program.php';
+    include __DIR__ . '/../resources/views/profile/select_program.php';
 });
 
 // Profile Routes for Đại học Liên thông
