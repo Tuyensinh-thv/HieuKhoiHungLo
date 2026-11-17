@@ -11,34 +11,52 @@ include __DIR__ . '/../layouts/header.php';
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="bg-gray-100 px-3 sm:px-6 py-3 sm:py-4 border-b flex justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
+        <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
+                        <?= $enableTHPTSetting ? '5' : '4' ?>
+                    </span>
+                    <span class="text-xs font-bold text-gray-900 truncate">
+                        Đăng ký nguyện vọng xét tuyển
+                    </span>
+                </div>
+                <span class="text-[11px] font-mono font-bold text-gray-500">
+                    <?= $enableTHPTSetting ? '5/5' : '4/4' ?> (100%)
+                </span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-red-600 to-hvu-red h-1.5 rounded-full" style="width: 100%"></div>
+            </div>
+        </div>
+        <div class="hidden sm:flex bg-gray-100 px-3 sm:px-6 py-3 sm:py-4 border-b justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
            <a href="<?= url('/profile/step1') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
                <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
-                <span class="hidden sm:block">Hồ sơ</span>
+                <span>Hồ sơ</span>
            </a>
            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
            <a href="<?= url('/profile/step2') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
                  <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
-                <span class="hidden sm:block">Học bạ</span>
+                <span>Học bạ</span>
            </a>
             <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
            <a href="<?= url('/profile/step3') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-                 <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></path></svg></span>
-                <span class="hidden sm:block">Chứng chỉ quốc tế</span>
+                 <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
+                <span>Chứng chỉ quốc tế</span>
            </a>
 
            <?php if ($enableTHPTSetting): ?>
                <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
                <a href="<?= url('/profile/step4') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
                     <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
-                    <span class="hidden sm:block">Điểm thi</span>
+                    <span>Điểm thi</span>
                </a>
            <?php endif; ?>
 
            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-hvu-red"></div>
            <div class="text-hvu-red flex flex-col items-center min-w-fit px-2">
                <span class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mb-1 border-2 border-hvu-red font-bold"><?= $enableTHPTSetting ? 5 : 4 ?></span>
-                <span class="hidden sm:block">Nguyện vọng</span>
+                <span>Nguyện vọng</span>
            </div>
         </div>
 

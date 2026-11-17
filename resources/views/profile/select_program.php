@@ -3,96 +3,108 @@ $title = "Chọn bậc đào tạo tuyển sinh - Trường Đại học Hùng V
 include __DIR__ . '/../layouts/header.php';
 ?>
 
-<div class="min-h-screen bg-gray-50 py-10">
+<div class="min-h-screen bg-gray-50 py-6 sm:py-10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header banner -->
-        <div class="text-center mb-10">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mb-3">
-                <i class="fas fa-university mr-1.5"></i> Cổng thông tin tuyển sinh trực tuyến
+        <div class="text-center mb-6 sm:mb-10">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-hvu-red mb-2 sm:mb-3">
+                <i class="fas fa-university mr-1.5"></i> CỔNG TUYỂN SINH TRỰC TUYẾN QUỐC GIA
             </span>
-            <h1 class="text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight">
-                Lựa chọn bậc đào tạo đăng ký xét tuyển
+            <h1 class="text-xl sm:text-3xl font-black text-gray-900 tracking-tight uppercase">
+                Lựa chọn bậc đào tạo đăng ký
             </h1>
-            <p class="mt-2 text-sm text-gray-600 max-w-xl mx-auto">
-                Vui lòng chọn bậc đào tạo phù hợp với văn bằng và nguyện vọng học tập của bạn tại Trường Đại học Hùng Vương.
+            <p class="mt-1.5 sm:mt-2 text-xs sm:text-sm text-gray-600 max-w-xl mx-auto">
+                Chọn chương trình đào tạo phù hợp để tiếp tục hoàn thiện hồ sơ xét tuyển trực tuyến.
             </p>
         </div>
 
         <!-- 3 Cards for 3 Admission Tiers -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
 
             <!-- Card 1: Đại học chính quy -->
-            <div class="bg-white rounded-lg border border-gray-200 hover:border-blue-500 transition-all shadow-sm hover:shadow-md p-6 flex flex-col justify-between">
+            <div class="bg-white rounded-2xl border border-gray-200 hover:border-hvu-red transition-all shadow-sm p-5 sm:p-6 flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-xl mb-4 border border-blue-100">
-                        <i class="fas fa-graduation-cap"></i>
+                    <div class="flex items-center gap-3 mb-3 sm:mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-red-50 text-hvu-red flex items-center justify-center text-xl border border-red-100 flex-shrink-0">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-hvu-red bg-red-50 px-2 py-0.5 rounded">Hệ Chính quy</span>
+                            <h3 class="text-base sm:text-lg font-black text-gray-900 leading-tight">Đại học chính quy</h3>
+                        </div>
                     </div>
-                    <h3 class="text-lg font-medium text-gray-900 mb-1">Đại học chính quy</h3>
-                    <p class="text-xs text-blue-700 font-medium mb-3">Dành cho học sinh tốt nghiệp THPT</p>
-                    <p class="text-sm text-gray-600 mb-4 leading-relaxed">
-                        Xét tuyển dựa trên học bạ THPT (lớp 10, 11, 12), điểm thi tốt nghiệp THPT hoặc điểm thi năng khiếu.
+                    <p class="text-xs text-gray-500 mb-3 sm:mb-4 leading-relaxed">
+                        Dành cho học sinh tốt nghiệp THPT. Xét tuyển theo Học bạ, Điểm thi tốt nghiệp THPT hoặc Chứng chỉ quốc tế.
                     </p>
-                    <ul class="text-xs text-gray-500 space-y-1.5 mb-6">
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Xét tuyển theo tổ hợp môn</li>
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Đăng ký nhiều nguyện vọng</li>
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Tự động tính điểm tối ưu</li>
+                    <ul class="text-xs text-gray-600 space-y-1.5 mb-5 sm:mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Xét tuyển theo tổ hợp môn</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Tự động tính điểm tối ưu nhất</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Đăng ký nhiều nguyện vọng</li>
                     </ul>
                 </div>
                 <a href="<?= url('/profile/step1') ?>" 
-                   class="inline-flex items-center justify-center w-full px-4 py-2.5 bg-white border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-700 hover:border-blue-300 transition">
+                   class="inline-flex items-center justify-center w-full px-4 py-3 bg-hvu-red text-white rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-red-700 shadow-md shadow-red-200 transition">
                     Tiếp tục hồ sơ ĐH <i class="fas fa-arrow-right ml-2 text-xs"></i>
                 </a>
             </div>
 
             <!-- Card 2: Đại học Liên thông / VLVH -->
-            <div class="bg-white rounded-lg border-2 border-emerald-500 hover:border-emerald-600 transition-all shadow-sm hover:shadow-md p-6 flex flex-col justify-between relative">
-                <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-600 text-white shadow-sm">
-                    Đang mở đăng ký
+            <div class="bg-white rounded-2xl border-2 border-emerald-500 hover:border-emerald-600 transition-all shadow-sm p-5 sm:p-6 flex flex-col justify-between relative">
+                <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-sm">
+                    Đang mở đợt
                 </span>
                 <div>
-                    <div class="w-12 h-12 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl mb-4 border border-emerald-100">
-                        <i class="fas fa-layer-group"></i>
+                    <div class="flex items-center gap-3 mb-3 sm:mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl border border-emerald-100 flex-shrink-0">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Hệ VLVH</span>
+                            <h3 class="text-base sm:text-lg font-black text-gray-900 leading-tight">Đại học Liên thông</h3>
+                        </div>
                     </div>
-                    <h3 class="text-lg font-medium text-gray-900 mb-1">Đại học Liên thông</h3>
-                    <p class="text-xs text-emerald-700 font-medium mb-3">Trung cấp, Cao đẳng lên Đại học</p>
-                    <p class="text-sm text-gray-600 mb-4 leading-relaxed">
-                        Xét tuyển dựa trên bảng điểm tốt nghiệp toàn khóa (TBCHT) kết hợp điểm ưu tiên đối tượng.
+                    <p class="text-xs text-gray-500 mb-3 sm:mb-4 leading-relaxed">
+                        Từ Trung cấp, Cao đẳng lên Đại học. Xét tuyển theo điểm TBCHT toàn khóa kết hợp ưu tiên.
                     </p>
-                    <ul class="text-xs text-gray-500 space-y-1.5 mb-6">
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Điểm XT = TBCHT + Điểm ƯT</li>
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Hệ Vừa làm vừa học linh hoạt</li>
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Áp dụng cho liên kết đào tạo</li>
+                    <ul class="text-xs text-gray-600 space-y-1.5 mb-5 sm:mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Xét tuyển hồ sơ (không thi)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Lịch học linh hoạt cuối tuần</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Bằng ĐH chuẩn quốc gia</li>
                     </ul>
                 </div>
                 <a href="<?= url('/profile/lien-thong/step1') ?>" 
-                   class="inline-flex items-center justify-center w-full px-4 py-2.5 bg-emerald-600 text-white rounded-md text-sm font-medium hover:bg-emerald-700 transition shadow-sm">
+                   class="inline-flex items-center justify-center w-full px-4 py-3 bg-emerald-600 text-white rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-emerald-700 shadow-md shadow-emerald-200 transition">
                     Đăng ký Liên thông <i class="fas fa-arrow-right ml-2 text-xs"></i>
                 </a>
             </div>
 
             <!-- Card 3: Thạc sĩ (Sau đại học) -->
-            <div class="bg-white rounded-lg border-2 border-indigo-500 hover:border-indigo-600 transition-all shadow-sm hover:shadow-md p-6 flex flex-col justify-between relative">
-                <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-600 text-white shadow-sm">
+            <div class="bg-white rounded-2xl border-2 border-blue-600 hover:border-blue-700 transition-all shadow-sm p-5 sm:p-6 flex flex-col justify-between relative">
+                <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-600 text-white shadow-sm">
                     Xét hồ sơ & Ngoại ngữ
                 </span>
                 <div>
-                    <div class="w-12 h-12 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center text-xl mb-4 border border-indigo-100">
-                        <i class="fas fa-user-graduate"></i>
+                    <div class="flex items-center gap-3 mb-3 sm:mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl border border-blue-100 flex-shrink-0">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Sau đại học</span>
+                            <h3 class="text-base sm:text-lg font-black text-gray-900 leading-tight">Tuyển sinh Thạc sĩ</h3>
+                        </div>
                     </div>
-                    <h3 class="text-lg font-medium text-gray-900 mb-1">Tuyển sinh Thạc sĩ</h3>
-                    <p class="text-xs text-indigo-700 font-medium mb-3">Trình độ Sau đại học</p>
-                    <p class="text-sm text-gray-600 mb-4 leading-relaxed">
-                        Xét tuyển hồ sơ kết hợp chuẩn ngoại ngữ đầu vào (B1/VSTEP/IELTS) và đối tượng công tác.
+                    <p class="text-xs text-gray-500 mb-3 sm:mb-4 leading-relaxed">
+                        Dành cho người có bằng Đại học. Xét kết quả tốt nghiệp ĐH kết hợp chuẩn ngoại ngữ B1/VSTEP.
                     </p>
-                    <ul class="text-xs text-gray-500 space-y-1.5 mb-6">
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Xét tuyển hồ sơ (không thi tuyển)</li>
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> ĐK Bổ sung kiến thức nếu ngành gần</li>
-                        <li class="flex items-center"><i class="fas fa-check text-emerald-600 mr-2 text-[10px]"></i> Xuất mẫu Sơ yếu lý lịch chuẩn HVU</li>
+                    <ul class="text-xs text-gray-600 space-y-1.5 mb-5 sm:mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Xét tuyển hồ sơ (không thi tuyển)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> ĐK Bổ sung kiến thức nếu ngành gần</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2 text-[10px]"></i> Xuất mẫu Sơ yếu lý lịch chuẩn HVU</li>
                     </ul>
                 </div>
                 <a href="<?= url('/profile/thac-si/step1') ?>" 
-                   class="inline-flex items-center justify-center w-full px-4 py-2.5 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 transition shadow-sm">
+                   class="inline-flex items-center justify-center w-full px-4 py-3 bg-blue-600 text-white rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-blue-700 shadow-md shadow-blue-200 transition">
                     Đăng ký Thạc sĩ <i class="fas fa-arrow-right ml-2 text-xs"></i>
                 </a>
             </div>
@@ -100,12 +112,12 @@ include __DIR__ . '/../layouts/header.php';
         </div>
 
         <!-- Support footer note -->
-        <div class="mt-10 bg-white border border-gray-200 rounded-lg p-4 text-xs text-gray-600 flex items-center justify-between">
+        <div class="mt-6 sm:mt-8 bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div class="flex items-center space-x-2">
-                <i class="fas fa-info-circle text-blue-600 text-sm"></i>
+                <i class="fas fa-info-circle text-hvu-red text-sm flex-shrink-0"></i>
                 <span>Bạn có thể quay lại trang này bất kỳ lúc nào để chuyển đổi hoặc bổ sung hồ sơ các hệ đào tạo khác.</span>
             </div>
-            <a href="<?= url('/profile/step1') ?>" class="text-blue-600 hover:underline font-medium ml-4 shrink-0">Về hồ sơ chính</a>
+            <a href="<?= url('/profile/step1') ?>" class="text-hvu-red font-bold hover:underline shrink-0">Về hồ sơ chính</a>
         </div>
 
     </div>

@@ -1,21 +1,20 @@
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-l-8 border-hvu-red pl-6 py-2">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-l-4 sm:border-l-8 border-hvu-red pl-4 sm:pl-6 py-2">
     <div>
-        <h1 class="text-4xl font-black text-gray-900 tracking-tight">CHÀO MỪNG, <span class="text-hvu-red"><?= htmlspecialchars($user['ho_va_ten'] ?? 'Thí sinh') ?></span>!</h1>
+        <h1 class="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight">CHÀO MỪNG, <span class="text-hvu-red"><?= htmlspecialchars($user['ho_va_ten'] ?? 'Thí sinh') ?></span>!</h1>
         <?php if ($activeSession): ?>
-            <p class="text-gray-500 mt-2 font-medium">Hệ thống đang mở nhận hồ sơ xét tuyển <span class="text-hvu-red font-bold text-lg"><?= htmlspecialchars($activeSession['ten_dot']) ?></span> năm <?= $activeSession['nam_tuyen_sinh'] ?>.</p>
-        <?php else: ?>
+            <p class="text-gray-500 mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium">Hệ thống đang mở nhận hồ sơ xét tuyển <span class="text-hvu-red font-bold text-sm sm:text-base"><?= htmlspecialchars($activeSession['ten_dot']) ?></span> năm <?= $activeSession['nam_tuyen_sinh'] ?>.</p>
         <?php endif; ?>
         
-        <div class="mt-6 flex flex-wrap gap-3 items-center">
-            <a href="<?= url('/profile/select-program') ?>" class="inline-flex items-center px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-xl shadow-sm transition">
-                <i class="fas fa-layer-group mr-2"></i> Chuyển đổi bậc tuyển sinh (ĐH / Liên thông / Thạc sĩ)
+        <div class="mt-4 sm:mt-6 flex flex-wrap gap-2.5 sm:gap-3 items-center">
+            <a href="<?= url('/profile/select-program') ?>" class="inline-flex items-center px-3.5 sm:px-4 py-2 sm:py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-xl shadow-sm transition">
+                <i class="fas fa-layer-group mr-2"></i> Chuyển đổi bậc tuyển sinh
             </a>
             <?php if (!$currentApp && $activeSession): ?>
-                 <a href="<?= url('/application/register?id=' . $activeSession['id']) ?>" class="inline-flex items-center px-4 py-2.5 bg-gradient-to-r from-green-600 to-green-700 text-white font-bold text-xs rounded-xl shadow-sm transition">
+                 <a href="<?= url('/application/register?id=' . $activeSession['id']) ?>" class="inline-flex items-center px-3.5 sm:px-4 py-2 sm:py-2.5 bg-green-700 text-white font-bold text-xs rounded-xl shadow-sm transition">
                     <i class="fas fa-plus-circle mr-1.5"></i> Đăng ký hồ sơ đợt này
                  </a>
-            <?php elseif ($isDone($totalSteps)): ?>
-                 <a href="<?= url('/application/results') ?>" class="inline-flex items-center px-4 py-2.5 bg-gradient-to-r from-hvu-red to-red-600 text-white font-bold text-xs rounded-xl shadow-sm transition">
+            <?php elseif (isset($isDone) && $isDone($totalSteps)): ?>
+                 <a href="<?= url('/application/results') ?>" class="inline-flex items-center px-3.5 sm:px-4 py-2 sm:py-2.5 bg-hvu-red text-white font-bold text-xs rounded-xl shadow-sm transition">
                     <i class="fas fa-chart-bar mr-1.5"></i> Tra cứu kết quả
                  </a>
             <?php endif; ?>
