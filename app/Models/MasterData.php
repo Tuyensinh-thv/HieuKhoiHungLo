@@ -261,11 +261,16 @@ class MasterData extends Model {
         });
     }
 
-    public function getSchoolsPaginated($search = '', $maTinh = '', $khuVuc = '', $sort = 'ten_truong', $dir = 'ASC', $limit = 10, $offset = 0) {
+    public function getSchoolsPaginated($search = '', $maTinh = '', $khuVuc = '', $sort = 'ten_truong', $dir = 'ASC', $limit = 10, $offset = 0, $status = 'active') {
         $sql = "SELECT s.*, p.ten_tinh 
                 FROM dm_truong_thpt s 
                 LEFT JOIN dm_tinh p ON s.ma_tinh = p.ma_tinh 
-                WHERE COALESCE(s.is_active, true) = true";
+                WHERE 1=1";
+        if ($status === 'active') {
+            $sql .= " AND COALESCE(s.is_active, true) = true";
+        } elseif ($status === 'inactive') {
+            $sql .= " AND s.is_active = false";
+        }
         $params = [];
 
         if (!empty($search)) {
@@ -317,11 +322,16 @@ class MasterData extends Model {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function countSchoolsFiltered($search = '', $maTinh = '', $khuVuc = '') {
+    public function countSchoolsFiltered($search = '', $maTinh = '', $khuVuc = '', $status = 'active') {
         $sql = "SELECT COUNT(*) 
                 FROM dm_truong_thpt s 
                 LEFT JOIN dm_tinh p ON s.ma_tinh = p.ma_tinh 
-                WHERE COALESCE(s.is_active, true) = true";
+                WHERE 1=1";
+        if ($status === 'active') {
+            $sql .= " AND COALESCE(s.is_active, true) = true";
+        } elseif ($status === 'inactive') {
+            $sql .= " AND s.is_active = false";
+        }
         $params = [];
 
         if (!empty($search)) {

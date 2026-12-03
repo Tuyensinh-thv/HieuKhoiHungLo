@@ -208,7 +208,7 @@ if (isset($stepStatus)) {
             </div>
 
             <!-- Right: Video Card (Desktop) -->
-            <div class="hidden md:block md:w-1/2 relative mt-8 md:mt-0">
+            <div class="hidden md:block md:w-1/2 relative mt-8 md:-mt-[85px]">
                 <div class="relative z-10 bg-white/10 backdrop-blur-xl border border-white/20 p-2 rounded-[2rem] shadow-2xl transform rotate-3 hover:rotate-0 transition duration-500 group">
                     <div class="relative w-full rounded-[1.5rem] overflow-hidden" style="aspect-ratio: 16/9;">
                         <iframe

@@ -206,7 +206,10 @@ function pageUrl($page, $filters) {
                                         <?= htmlspecialchars($school['ma_truong']) ?>
                                     </td>
                                     <td class="py-3 px-4 font-normal text-gray-900">
-                                        <?= htmlspecialchars($school['ten_truong']) ?>
+                                        <div><?= htmlspecialchars($school['ten_truong']) ?></div>
+                                        <?php if (!empty($school['dia_chi'])): ?>
+                                            <div class="text-[11px] text-gray-500 mt-0.5"><?= htmlspecialchars($school['dia_chi']) ?></div>
+                                        <?php endif; ?>
                                     </td>
                                     <td class="py-3 px-4">
                                         <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-emerald-50 text-emerald-800 border border-emerald-200">
