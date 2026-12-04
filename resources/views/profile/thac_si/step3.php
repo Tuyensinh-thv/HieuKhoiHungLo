@@ -38,7 +38,7 @@ $currentStep = 3;
                         <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Năng lực Ngoại ngữ (Chiếm 30% tổng điểm xét tuyển)</h3>
                     </div>
 
-                    <div class="bg-red-50/50 p-6 rounded-2xl border border-red-100 mb-6">
+                    <div class="bg-red-50/50 p-6 rounded-2xl border border-red-100 mb-6 space-y-4">
                         <label class="flex items-center text-sm text-gray-800 font-bold cursor-pointer">
                             <input type="checkbox" name="dien_mien_ngoai_ngu" value="1" id="dien_mien_ngoai_ngu"
                                    <?= !empty($hoSo['dien_mien_ngoai_ngu']) ? 'checked' : '' ?>
@@ -46,6 +46,11 @@ $currentStep = 3;
                                    class="w-5 h-5 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
                             <span>Tôi thuộc diện MIỄN thi / MIỄN xét ngoại ngữ (Có bằng ĐH chuyên ngành ngoại ngữ, bằng ĐH ở nước ngoài...)</span>
                         </label>
+                        <div id="exempt_reason_box" class="<?= !empty($hoSo['dien_mien_ngoai_ngu']) ? '' : 'hidden' ?>">
+                            <input type="text" name="ly_do_mien_ngoai_ngu" value="<?= htmlspecialchars($hoSo['ly_do_mien_ngoai_ngu'] ?? '') ?>"
+                                   placeholder="Ghi rõ lý do miễn (VD: Tốt nghiệp ĐH ngành Ngôn ngữ Anh, Bằng ĐH học tại nước ngoài...)"
+                                   class="w-full px-4 py-2.5 bg-white border border-red-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
                     </div>
 
                     <div id="foreign_lang_details" class="space-y-6">
@@ -53,7 +58,7 @@ $currentStep = 3;
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Loại chứng chỉ / Văn bằng ngoại ngữ</label>
                                 <select name="loai_chung_chi_nn" id="loai_chung_chi_nn" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
-                                    <option value="">-- Chọn chứng chỉ --</option>
+                                    <option value="">-- Chưa có chứng chỉ --</option>
                                     <option value="VSTEP" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'VSTEP' ? 'selected' : '' ?>>VSTEP (Khung 6 bậc VN)</option>
                                     <option value="IELTS" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'IELTS' ? 'selected' : '' ?>>IELTS Academic</option>
                                     <option value="TOEFL iBT" <?= ($hoSo['loai_chung_chi_nn'] ?? '') === 'TOEFL iBT' ? 'selected' : '' ?>>TOEFL iBT</option>
@@ -76,11 +81,13 @@ $currentStep = 3;
                             </div>
                         </div>
 
-                        <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nơi cấp / Đơn vị tổ chức thi</label>
-                            <input type="text" name="noi_cap_chung_chi" value="<?= htmlspecialchars($hoSo['noi_cap_chung_chi'] ?? '') ?>"
-                                   placeholder="VD: Trường Đại học Sư phạm Hà Nội, British Council, IIG Việt Nam..."
-                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+                            <label class="flex items-center text-sm text-blue-900 font-semibold cursor-pointer">
+                                <input type="checkbox" name="dang_ky_thi_b1" value="1"
+                                       <?= !empty($hoSo['dang_ky_thi_b1']) ? 'checked' : '' ?>
+                                       class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 mr-3">
+                                <span>Chưa có chứng chỉ — Đăng ký dự thi Đánh giá năng lực Tiếng Anh bậc B1 tại Trường Đại học Hùng Vương</span>
+                            </label>
                         </div>
                     </div>
                 </section>
@@ -94,19 +101,35 @@ $currentStep = 3;
                         <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Đối tượng ưu tiên xét tuyển sau đại học</h3>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Đối tượng ưu tiên (Theo Quy chế Tuyển sinh Sau đại học của Bộ GD&ĐT)</label>
-                        <select name="doi_tuong_uu_tien" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
-                            <option value="0" <?= ($hoSo['doi_tuong_uu_tien'] ?? '0') === '0' ? 'selected' : '' ?>>Không thuộc diện ưu tiên (0 điểm)</option>
-                            <option value="1" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '1' ? 'selected' : '' ?>>Người có thời gian công tác 2 năm liên tục tại vùng KV1 / hải đảo / vùng ĐKKPXH (+1.0 điểm)</option>
-                            <option value="2" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '2' ? 'selected' : '' ?>>Thương binh, người hưởng chính sách như thương binh (+1.0 điểm)</option>
-                            <option value="3" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '3' ? 'selected' : '' ?>>Người dân tộc thiểu số có HKTT tại vùng đặc biệt khó khăn (+1.0 điểm)</option>
-                            <option value="4" <?= ($hoSo['doi_tuong_uu_tien'] ?? '') === '4' ? 'selected' : '' ?>>Con liệt sĩ, con thương binh suy giảm KNLĐ từ 81% trở lên (+1.0 điểm)</option>
-                        </select>
-                        <p class="text-xs text-gray-500 mt-2">
-                            * Lưu ý: Thí sinh thuộc đối tượng ưu tiên cần chuẩn bị giấy tờ minh chứng để đính kèm ở Bước 4.
-                        </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <label class="flex items-start p-3.5 rounded-xl border border-gray-200 hover:border-hvu-red bg-gray-50/50 cursor-pointer transition">
+                            <input type="checkbox" name="uu_tien_kv1_2nam" value="1" <?= !empty($hoSo['uu_tien_kv1_2nam']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
+                            <span class="text-sm text-gray-800">Có thời gian công tác liên tục từ 2 năm trở lên tại KV1</span>
+                        </label>
+                        <label class="flex items-start p-3.5 rounded-xl border border-gray-200 hover:border-hvu-red bg-gray-50/50 cursor-pointer transition">
+                            <input type="checkbox" name="uu_tien_thuong_binh" value="1" <?= !empty($hoSo['uu_tien_thuong_binh']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
+                            <span class="text-sm text-gray-800">Thương binh, người hưởng chính sách như thương binh</span>
+                        </label>
+                        <label class="flex items-start p-3.5 rounded-xl border border-gray-200 hover:border-hvu-red bg-gray-50/50 cursor-pointer transition">
+                            <input type="checkbox" name="uu_tien_con_liet_si" value="1" <?= !empty($hoSo['uu_tien_con_liet_si']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
+                            <span class="text-sm text-gray-800">Con liệt sĩ</span>
+                        </label>
+                        <label class="flex items-start p-3.5 rounded-xl border border-gray-200 hover:border-hvu-red bg-gray-50/50 cursor-pointer transition">
+                            <input type="checkbox" name="uu_tien_anh_hung" value="1" <?= !empty($hoSo['uu_tien_anh_hung']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
+                            <span class="text-sm text-gray-800">Anh hùng lực lượng vũ trang, Anh hùng lao động</span>
+                        </label>
+                        <label class="flex items-start p-3.5 rounded-xl border border-gray-200 hover:border-hvu-red bg-gray-50/50 cursor-pointer transition">
+                            <input type="checkbox" name="uu_tien_dan_toc_kv1" value="1" <?= !empty($hoSo['uu_tien_dan_toc_kv1']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
+                            <span class="text-sm text-gray-800">Người dân tộc thiểu số có HKTT từ 2 năm trở lên tại KV1</span>
+                        </label>
+                        <label class="flex items-start p-3.5 rounded-xl border border-gray-200 hover:border-hvu-red bg-gray-50/50 cursor-pointer transition">
+                            <input type="checkbox" name="uu_tien_chat_doc_da_cam" value="1" <?= !empty($hoSo['uu_tien_chat_doc_da_cam']) ? 'checked' : '' ?> class="mt-0.5 w-4 h-4 text-hvu-red border-gray-300 rounded focus:ring-hvu-red mr-3">
+                            <span class="text-sm text-gray-800">Con đẻ của người bị nhiễm chất độc màu da cam</span>
+                        </label>
                     </div>
+                    <p class="text-xs text-gray-500 mt-3">
+                        * Lưu ý: Thí sinh thuộc đối tượng ưu tiên cần chuẩn bị giấy tờ minh chứng để đính kèm ở Bước 4.
+                    </p>
                 </section>
 
                 <!-- Actions -->
@@ -127,6 +150,8 @@ $currentStep = 3;
 function toggleForeignLanguageSection() {
     const isExempt = document.getElementById('dien_mien_ngoai_ngu').checked;
     const details = document.getElementById('foreign_lang_details');
+    const reasonBox = document.getElementById('exempt_reason_box');
+    if (reasonBox) reasonBox.classList.toggle('hidden', !isExempt);
     if (isExempt) {
         details.classList.add('opacity-40', 'pointer-events-none');
     } else {

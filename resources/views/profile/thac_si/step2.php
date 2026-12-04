@@ -41,13 +41,13 @@ $currentStep = 2;
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Trường tốt nghiệp đại học <span class="text-hvu-red">*</span></label>
-                            <input type="text" name="truong_tot_nghiep_dh" required value="<?= htmlspecialchars($hoSo['truong_tot_nghiep_dh'] ?? '') ?>"
+                            <input type="text" name="truong_tot_nghiep" required value="<?= htmlspecialchars($hoSo['truong_tot_nghiep'] ?? '') ?>"
                                    placeholder="VD: Trường Đại học Hùng Vương, ĐH Bách Khoa..."
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ngành tốt nghiệp đại học <span class="text-hvu-red">*</span></label>
-                            <input type="text" name="nganh_tot_nghiep_dh" required value="<?= htmlspecialchars($hoSo['nganh_tot_nghiep_dh'] ?? '') ?>"
+                            <input type="text" name="nganh_tot_nghiep" required value="<?= htmlspecialchars($hoSo['nganh_tot_nghiep'] ?? '') ?>"
                                    placeholder="VD: Công nghệ thông tin, Sư phạm Toán, Quản trị kinh doanh..."
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
@@ -56,7 +56,7 @@ $currentStep = 2;
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Năm tốt nghiệp ĐH <span class="text-hvu-red">*</span></label>
-                            <input type="number" name="nam_tot_nghiep_dh" min="1970" max="<?= date('Y') ?>" required value="<?= htmlspecialchars($hoSo['nam_tot_nghiep_dh'] ?? (date('Y') - 1)) ?>"
+                            <input type="number" name="nam_tot_nghiep" min="1970" max="<?= date('Y') ?>" required value="<?= htmlspecialchars($hoSo['nam_tot_nghiep'] ?? (date('Y') - 1)) ?>"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
@@ -71,12 +71,12 @@ $currentStep = 2;
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Xếp loại tốt nghiệp ĐH <span class="text-hvu-red">*</span></label>
-                            <select name="loai_tot_nghiep_dh" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
-                                <option value="Xuất sắc" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Xuất sắc' ? 'selected' : '' ?>>Xuất sắc</option>
-                                <option value="Giỏi" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Giỏi' ? 'selected' : '' ?>>Giỏi</option>
-                                <option value="Khá" <?= ($hoSo['loai_tot_nghiep_dh'] ?? 'Khá') === 'Khá' ? 'selected' : '' ?>>Khá</option>
-                                <option value="Trung bình khá" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Trung bình khá' ? 'selected' : '' ?>>Trung bình khá</option>
-                                <option value="Trung bình" <?= ($hoSo['loai_tot_nghiep_dh'] ?? '') === 'Trung bình' ? 'selected' : '' ?>>Trung bình</option>
+                            <select name="loai_tot_nghiep" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <option value="Xuất sắc" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Xuất sắc' ? 'selected' : '' ?>>Xuất sắc</option>
+                                <option value="Giỏi" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Giỏi' ? 'selected' : '' ?>>Giỏi</option>
+                                <option value="Khá" <?= ($hoSo['loai_tot_nghiep'] ?? 'Khá') === 'Khá' ? 'selected' : '' ?>>Khá</option>
+                                <option value="Trung bình khá" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Trung bình khá' ? 'selected' : '' ?>>Trung bình khá</option>
+                                <option value="Trung bình" <?= ($hoSo['loai_tot_nghiep'] ?? '') === 'Trung bình' ? 'selected' : '' ?>>Trung bình</option>
                             </select>
                         </div>
                     </div>
@@ -84,7 +84,7 @@ $currentStep = 2;
 
                 <hr class="border-gray-100">
 
-                <!-- Section 2: Điểm tốt nghiệp & Chuyển đổi thang điểm -->
+                <!-- Section 2: Điểm tốt nghiệp (Thang 10 & Thang 4) -->
                 <section>
                     <div class="flex items-center mb-6">
                         <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">2</div>
@@ -94,32 +94,30 @@ $currentStep = 2;
                     <div class="bg-red-50/50 p-6 rounded-2xl border border-red-100 mb-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Thang điểm văn bằng <span class="text-hvu-red">*</span></label>
-                                <select name="thang_diem_dh" id="thang_diem_dh" onchange="updateScoreHelper()" required class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
-                                    <option value="4" <?= ($hoSo['thang_diem_dh'] ?? '4') == '4' ? 'selected' : '' ?>>Thang điểm 4 (GPA 0.0 - 4.0)</option>
-                                    <option value="10" <?= ($hoSo['thang_diem_dh'] ?? '') == '10' ? 'selected' : '' ?>>Thang điểm 10 (0.0 - 10.0)</option>
-                                    <option value="100" <?= ($hoSo['thang_diem_dh'] ?? '') == '100' ? 'selected' : '' ?>>Thang điểm 100 (0 - 100)</option>
-                                </select>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Điểm TBC toàn khóa (Thang 10) <span class="text-hvu-red">*</span></label>
+                                <input type="number" step="0.01" min="0" max="10" name="diem_tb_toan_khoa" id="diem_tb_toan_khoa" required value="<?= htmlspecialchars($hoSo['diem_tb_toan_khoa'] ?? '') ?>"
+                                       placeholder="VD: 7.85"
+                                       class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Điểm tốt nghiệp ghi trên bảng điểm <span class="text-hvu-red">*</span></label>
-                                <input type="number" step="0.01" min="0" name="diem_tot_nghiep_dh" id="diem_tot_nghiep_dh" required value="<?= htmlspecialchars($hoSo['diem_tot_nghiep_dh'] ?? '') ?>"
-                                       placeholder="VD: 3.25 (Thang 4) hoặc 7.8 (Thang 10)"
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Điểm TBC toàn khóa (Thang 4 - nếu có)</label>
+                                <input type="number" step="0.01" min="0" max="4" name="diem_tb_thang_4" id="diem_tb_thang_4" value="<?= htmlspecialchars($hoSo['diem_tb_thang_4'] ?? '') ?>"
+                                       placeholder="VD: 3.25"
                                        class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                             </div>
                         </div>
                         <p class="text-xs text-gray-500 mt-3 flex items-center">
-                            <i class="fas fa-info-circle text-hvu-red mr-1.5"></i> Hệ thống tự động quy đổi về thang điểm 10 để tính điểm môn chuyên môn (trọng số 70%).
+                            <i class="fas fa-info-circle text-hvu-red mr-1.5"></i> Điểm TBC Thang 10 dùng để tính điểm xét tuyển (trọng số 60%). Nếu bảng điểm chỉ có Thang 4, vui lòng nhập quy đổi tương ứng hoặc liên hệ Hội đồng tuyển sinh.
                         </p>
                     </div>
 
                     <!-- Phân loại ngành dự tuyển so với ĐH -->
                     <div>
                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Mối quan hệ giữa ngành tốt nghiệp ĐH và chuyên ngành Thạc sĩ dự tuyển</label>
-                        <select name="nganh_phu_hop" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
-                            <option value="đúng ngành" <?= ($hoSo['nganh_phu_hop'] ?? 'đúng ngành') === 'đúng ngành' ? 'selected' : '' ?>>Đúng ngành / Ngành phù hợp (Không cần học bổ sung kiến thức)</option>
-                            <option value="ngành gần" <?= ($hoSo['nganh_phu_hop'] ?? '') === 'ngành gần' ? 'selected' : '' ?>>Ngành gần (Cần học bổ sung kiến thức theo quy định)</option>
-                            <option value="ngành khác" <?= ($hoSo['nganh_phu_hop'] ?? '') === 'ngành khác' ? 'selected' : '' ?>>Ngành khác (Cần học bổ sung kiến thức trước khi dự tuyển)</option>
+                        <select name="loai_nganh_tot_nghiep" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            <option value="nganh_dung" <?= ($hoSo['loai_nganh_tot_nghiep'] ?? 'nganh_dung') === 'nganh_dung' ? 'selected' : '' ?>>Đúng ngành / Ngành phù hợp (Không cần học bổ sung kiến thức)</option>
+                            <option value="nganh_gan" <?= ($hoSo['loai_nganh_tot_nghiep'] ?? '') === 'nganh_gan' ? 'selected' : '' ?>>Ngành gần (Cần học bổ sung kiến thức theo quy định)</option>
+                            <option value="nganh_khac" <?= ($hoSo['loai_nganh_tot_nghiep'] ?? '') === 'nganh_khac' ? 'selected' : '' ?>>Ngành khác (Cần học bổ sung kiến thức trước khi dự tuyển)</option>
                         </select>
                     </div>
                 </section>

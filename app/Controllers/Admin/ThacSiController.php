@@ -75,7 +75,26 @@ class ThacSiController extends Controller
 
             $this->model->updateStatus($id, $status, $note, $adminId);
 
-            $_SESSION['flash_message'] = 'Đã cập nhật trạng thái hồ sơ Thạc sĩ thành công!';
+            $loaiNganh = $_POST['loai_nganh_tot_nghiep'] ?? ($hoSo['loai_nganh_tot_nghiep'] ?? 'nganh_dung');
+            if (!in_array($loaiNganh, ['nganh_dung', 'nganh_gan', 'nganh_khac'])) {
+                $loaiNganh = 'nganh_dung';
+            }
+            $soTinChiBskt = max(0, intval($_POST['so_tin_chi_bo_sung'] ?? 0));
+            $monHocBskt = trim($_POST['mon_hoc_bo_sung'] ?? '') ?: null;
+
+            $checklistKeys = [
+                'phieu_dkdt', 'so_yeu_ly_lich', 'bang_dh_cc', 'bang_diem_cc',
+                'cccd', 'ngoai_ngu_cdv', 'don_bskt', 'phieu_dgnl_b1',
+                'anh_3x4', 'qd_tuyen_dung', 'giay_uu_tien', 'du_ho_so'
+            ];
+            $postedChecklist = $_POST['checklist'] ?? [];
+            $checklist = [];
+            foreach ($checklistKeys as $k) {
+                $checklist[$k] = !empty($postedChecklist[$k]);
+            }
+            $this->model->updateReviewMeta($id, $checklist, $loaiNganh, $soTinChiBskt, $monHocBskt);
+
+            $_SESSION['flash_message'] = 'Đã cập nhật trạng thái & thẩm định hồ sơ Thạc sĩ thành công!';
             $this->redirect(url('/admin/thac-si/review?id=' . $id));
             return;
         }

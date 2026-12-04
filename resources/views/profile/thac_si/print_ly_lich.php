@@ -192,11 +192,11 @@ $title = "Sơ yếu lý lịch Thạc sĩ - " . ($user['ho_va_ten'] ?? 'Thí sin
 
         <div class="content-line">
             <strong>Sinh ngày:</strong> <span class="data-val"><?= !empty($user['ngay_sinh']) ? date('d/m/Y', strtotime($user['ngay_sinh'])) : '...../...../..........' ?></span>
-            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Tại:</strong> <span class="data-val"><?= htmlspecialchars($user['dia_chi_thuong_tru'] ?? '') ?></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Tại:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['noi_sinh'] ?? '...................................................') ?></span>
         </div>
 
         <div class="content-line">
-            <strong>Nguyên quán:</strong> <span class="data-val"><?= htmlspecialchars($user['dia_chi_thuong_tru'] ?? '') ?></span>
+            <strong>Nguyên quán:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['nguyen_quan'] ?? '.........................................................................') ?></span>
         </div>
 
         <div class="content-line">
@@ -204,7 +204,7 @@ $title = "Sơ yếu lý lịch Thạc sĩ - " . ($user['ho_va_ten'] ?? 'Thí sin
         </div>
 
         <div class="content-line">
-            <strong>Chỗ ở hiện nay:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['cho_o_bo'] ?? $user['dia_chi_thuong_tru'] ?? '') ?></span>
+            <strong>Chỗ ở hiện nay:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['cho_o_hien_nay'] ?? $user['dia_chi_thuong_tru'] ?? '') ?></span>
         </div>
 
         <div class="content-line">
@@ -224,8 +224,8 @@ $title = "Sơ yếu lý lịch Thạc sĩ - " . ($user['ho_va_ten'] ?? 'Thí sin
         </div>
 
         <div class="content-line">
-            <strong>Nghề nghiệp:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['chuc_vu'] ?? 'Cán bộ') ?></span>
-            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Chức vụ:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['chuc_vu'] ?? 'Nhân viên') ?></span>
+            <strong>Nghề nghiệp:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['nghe_nghiep'] ?? $hoSo['chuc_vu'] ?? 'Tự do') ?></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Chức vụ:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['chuc_vu'] ?? 'Không') ?></span>
         </div>
 
         <div class="content-line">
@@ -289,8 +289,8 @@ $title = "Sơ yếu lý lịch Thạc sĩ - " . ($user['ho_va_ten'] ?? 'Thí sin
         <!-- KHEN THƯỞNG VÀ KỶ LUẬT -->
         <div class="section-heading">III. KHEN THƯỞNG VÀ KỶ LUẬT</div>
         <div class="content-line">
-            - Khen thưởng: Lao động tiên tiến / Giấy khen của cơ quan.<br>
-            - Kỷ luật: Không.
+            - Khen thưởng: .........................................................................................................................<br>
+            - Kỷ luật: .................................................................................................................................
         </div>
 
         <!-- LỜI CAM ĐOAN -->

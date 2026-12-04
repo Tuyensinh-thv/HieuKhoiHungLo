@@ -69,7 +69,10 @@ include __DIR__ . '/../layouts/admin.php';
                         'file_bang_dai_hoc' => 'Bằng tốt nghiệp Đại học',
                         'file_bang_diem_dh' => 'Bảng điểm ĐH toàn khóa',
                         'file_chung_chi_nn' => 'Chứng chỉ Ngoại ngữ',
+                        'file_cccd' => 'Bản chụp CCCD',
+                        'file_anh_3x4' => 'Ảnh thẻ 3x4',
                         'file_giay_uu_tien' => 'Giấy xác nhận ưu tiên',
+                        'file_don_bskt' => 'Đơn học BSKT / QĐ cử đi học',
                         'file_quyet_dinh_cu_di_hoc' => 'Quyết định cử đi học',
                     ];
                     foreach ($files as $fKey => $fLabel):
@@ -105,6 +108,54 @@ include __DIR__ . '/../layouts/admin.php';
                             <option value="ChoDuyet" <?= $hoSo['trang_thai'] === 'ChoDuyet' ? 'selected' : '' ?>>Chờ thẩm định bổ sung</option>
                             <option value="TuChoi" <?= $hoSo['trang_thai'] === 'TuChoi' ? 'selected' : '' ?>>Từ chối hồ sơ (Không hợp lệ)</option>
                         </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 mb-1 font-medium">Phân loại ngành ĐH & Bổ sung kiến thức (BSKT):</label>
+                        <select name="loai_nganh_tot_nghiep" class="w-full px-3 py-2 border border-gray-300 rounded text-xs text-gray-900 mb-2">
+                            <option value="nganh_dung" <?= ($hoSo['loai_nganh_tot_nghiep'] ?? 'nganh_dung') === 'nganh_dung' ? 'selected' : '' ?>>Ngành đúng (Không cần BSKT)</option>
+                            <option value="nganh_gan" <?= ($hoSo['loai_nganh_tot_nghiep'] ?? '') === 'nganh_gan' ? 'selected' : '' ?>>Ngành gần (Học BSKT)</option>
+                            <option value="nganh_khac" <?= ($hoSo['loai_nganh_tot_nghiep'] ?? '') === 'nganh_khac' ? 'selected' : '' ?>>Ngành khác (Học BSKT)</option>
+                        </select>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" min="0" name="so_tin_chi_bo_sung" value="<?= intval($hoSo['so_tin_chi_bo_sung'] ?? 0) ?>"
+                                   placeholder="Số TC BSKT (vd: 21)" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs">
+                            <input type="text" name="mon_hoc_bo_sung" value="<?= htmlspecialchars($hoSo['mon_hoc_bo_sung'] ?? '') ?>"
+                                   placeholder="Môn BSKT..." class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs">
+                        </div>
+                    </div>
+
+                    <?php
+                    $checklistData = is_string($hoSo['checklist_ho_so'] ?? null)
+                        ? (json_decode($hoSo['checklist_ho_so'], true) ?: [])
+                        : ($hoSo['checklist_ho_so'] ?? []);
+                    $checklistItems = [
+                        'phieu_dkdt' => 'Phiếu ĐK dự thi',
+                        'so_yeu_ly_lich' => 'Sơ yếu lí lịch',
+                        'bang_dh_cc' => 'Bằng ĐH CC',
+                        'bang_diem_cc' => 'Bảng điểm ĐH CC',
+                        'cccd' => 'CCCD',
+                        'ngoai_ngu_cdv' => 'Ngoại ngữ CĐV',
+                        'don_bskt' => 'Đơn học BSKT',
+                        'phieu_dgnl_b1' => 'Phiếu ĐGNL TA B1',
+                        'anh_3x4' => 'Ảnh (3x4)',
+                        'qd_tuyen_dung' => 'QĐ Tuyển dụng/Cử đi học',
+                        'giay_uu_tien' => 'Giấy Ưu tiên (UT)',
+                        'du_ho_so' => 'Đủ hồ sơ bản cứng',
+                    ];
+                    ?>
+                    <div>
+                        <label class="block text-gray-700 mb-1.5 font-medium">Checklist hồ sơ bản cứng (12 đầu mục):</label>
+                        <div class="grid grid-cols-2 gap-1.5 p-2.5 bg-gray-50 border border-gray-200 rounded">
+                            <?php foreach ($checklistItems as $cKey => $cLabel): ?>
+                                <label class="flex items-center gap-1.5 text-[11px] text-gray-700 cursor-pointer">
+                                    <input type="checkbox" name="checklist[<?= $cKey ?>]" value="1"
+                                           <?= !empty($checklistData[$cKey]) ? 'checked' : '' ?>
+                                           class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                    <span><?= $cLabel ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
 
                     <div>

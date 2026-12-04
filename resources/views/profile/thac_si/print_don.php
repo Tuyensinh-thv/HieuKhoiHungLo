@@ -183,17 +183,23 @@ $title = "Đơn đăng ký dự tuyển Thạc sĩ - " . ($user['ho_va_ten'] ?? 
 
         <div class="content-line">
             <strong>2. Ngày sinh:</strong> <span class="data-val"><?= !empty($user['ngay_sinh']) ? date('d/m/Y', strtotime($user['ngay_sinh'])) : '........................' ?></span>
-            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Dân tộc:</strong> <span class="data-val"><?= htmlspecialchars($user['dan_toc'] ?? 'Kinh') ?></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Nơi sinh:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['noi_sinh'] ?? '........................') ?></span>
+        </div>
+
+        <div class="content-line">
+            <strong>Dân tộc:</strong> <span class="data-val"><?= htmlspecialchars($user['dan_toc'] ?? 'Kinh') ?></span>
             &nbsp;&nbsp;&nbsp;&nbsp;<strong>Tôn giáo:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['ton_giao'] ?? 'Không') ?></span>
         </div>
 
         <div class="content-line">
             <strong>3. Số CCCD:</strong> <span class="data-val" style="font-family: monospace; font-size: 13pt;"><?= htmlspecialchars($user['so_cccd'] ?? '') ?></span>
-            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Điện thoại:</strong> <span class="data-val"><?= htmlspecialchars($user['dien_thoai'] ?? '') ?></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Ngày cấp:</strong> <span class="data-val"><?= !empty($hoSo['ngay_cap_cccd']) ? date('d/m/Y', strtotime($hoSo['ngay_cap_cccd'])) : '................' ?></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Nơi cấp:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['noi_cap_cccd'] ?? 'Cục CS QLHC về TTXH') ?></span>
         </div>
 
         <div class="content-line">
-            <strong>4. Email:</strong> <span class="data-val"><?= htmlspecialchars($user['email'] ?? '') ?></span>
+            <strong>4. Điện thoại:</strong> <span class="data-val"><?= htmlspecialchars($user['dien_thoai'] ?? '') ?></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Email:</strong> <span class="data-val"><?= htmlspecialchars($user['email'] ?? '') ?></span>
         </div>
 
         <div class="content-line">
@@ -201,13 +207,17 @@ $title = "Đơn đăng ký dự tuyển Thạc sĩ - " . ($user['ho_va_ten'] ?? 
         </div>
 
         <div class="content-line">
-            <strong>6. Chỗ ở hiện nay:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['cho_o_bo'] ?? $user['dia_chi_thuong_tru'] ?? '') ?></span>
+            <strong>6. Chỗ ở hiện nay:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['cho_o_hien_nay'] ?? $user['dia_chi_thuong_tru'] ?? '') ?></span>
+        </div>
+
+        <div class="content-line">
+            <strong>Địa chỉ liên hệ:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['dia_chi_lien_he'] ?? $hoSo['cho_o_hien_nay'] ?? $user['dia_chi_thuong_tru'] ?? '') ?></span>
         </div>
 
         <!-- 2. Cơ quan công tác -->
         <div class="content-line">
             <strong>7. Đối tượng dự thi:</strong>
-            <?php if (($hoSo['doi_tuong_du_thi'] ?? '') === 'co_quan_cu'): ?>
+            <?php if (($hoSo['doi_tuong_du_thi'] ?? '') === 'cu_di_hoc'): ?>
                 [X] Cán bộ, công chức, viên chức được cơ quan cử đi học &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] Thí sinh tự do
             <?php else: ?>
                 [ &nbsp; ] Cán bộ, công chức, viên chức được cơ quan cử đi học &nbsp;&nbsp;&nbsp;&nbsp; [X] Thí sinh tự do
@@ -216,11 +226,17 @@ $title = "Đơn đăng ký dự tuyển Thạc sĩ - " . ($user['ho_va_ten'] ?? 
 
         <div class="content-line">
             <strong>8. Cơ quan công tác:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['co_quan_cong_tac'] ?? 'Không có') ?></span>
+            <?php if (!empty($hoSo['phong_ban'])): ?>
+                &nbsp;&nbsp;&nbsp;&nbsp;<strong>Phòng/ban:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['phong_ban']) ?></span>
+            <?php endif; ?>
             &nbsp;&nbsp;&nbsp;&nbsp;<strong>Chức vụ:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['chuc_vu'] ?? 'Không có') ?></span>
         </div>
 
         <div class="content-line">
             <strong>9. Thâm niên công tác:</strong> <span class="data-val"><?= intval($hoSo['tham_nien_nam'] ?? 0) ?></span> năm
+            <?php if (!empty($hoSo['thoi_gian_bat_dau_cong_tac'])): ?>
+                (Bắt đầu từ: <span class="data-val"><?= htmlspecialchars($hoSo['thoi_gian_bat_dau_cong_tac']) ?></span>)
+            <?php endif; ?>
             &nbsp;&nbsp;&nbsp;&nbsp;<strong>Điện thoại cơ quan:</strong> <span class="data-val"><?= htmlspecialchars($hoSo['dien_thoai_co_quan'] ?? 'Không') ?></span>
         </div>
 
@@ -233,7 +249,10 @@ $title = "Đơn đăng ký dự tuyển Thạc sĩ - " . ($user['ho_va_ten'] ?? 
                 &nbsp;&nbsp;&nbsp;&nbsp;- Hệ đào tạo: <span class="data-val"><?= htmlspecialchars($hoSo['he_dao_tao_dh'] ?? 'Chính quy') ?></span><br>
                 - Năm tốt nghiệp: <span class="data-val"><?= htmlspecialchars($hoSo['nam_tot_nghiep'] ?? '') ?></span>
                 &nbsp;&nbsp;&nbsp;&nbsp;- Xếp loại: <span class="data-val"><?= htmlspecialchars($hoSo['loai_tot_nghiep'] ?? '') ?></span>
-                &nbsp;&nbsp;&nbsp;&nbsp;- Điểm TB toàn khóa: <span class="data-val"><?= number_format($hoSo['diem_tb_toan_khoa'] ?? 0, 2) ?></span>/10
+                &nbsp;&nbsp;&nbsp;&nbsp;- Điểm TB: <span class="data-val"><?= number_format($hoSo['diem_tb_toan_khoa'] ?? 0, 2) ?>/10</span>
+                <?php if (!empty($hoSo['diem_tb_thang_4'])): ?>
+                    (Thang 4: <span class="data-val"><?= number_format($hoSo['diem_tb_thang_4'], 2) ?>/4</span>)
+                <?php endif; ?>
             </div>
         </div>
 
@@ -241,11 +260,13 @@ $title = "Đơn đăng ký dự tuyển Thạc sĩ - " . ($user['ho_va_ten'] ?? 
         <div class="content-line">
             <strong>11. Trình độ Ngoại ngữ:</strong>
             <?php if (!empty($hoSo['dien_mien_ngoai_ngu'])): ?>
-                <span class="data-val">Thuộc diện miễn kiểm tra ngoại ngữ (Có bằng ĐH ngoại ngữ / văn bằng nước ngoài).</span>
+                <span class="data-val">Thuộc diện miễn kiểm tra ngoại ngữ<?= !empty($hoSo['ly_do_mien_ngoai_ngu']) ? ' (' . htmlspecialchars($hoSo['ly_do_mien_ngoai_ngu']) . ')' : '' ?>.</span>
             <?php elseif (!empty($hoSo['loai_chung_chi_nn'])): ?>
                 Chứng chỉ: <span class="data-val"><?= htmlspecialchars($hoSo['loai_chung_chi_nn']) ?></span>
                 &nbsp;&nbsp;Điểm/Bậc: <span class="data-val"><?= htmlspecialchars($hoSo['diem_chung_chi_nn'] ?? '') ?></span>
                 &nbsp;&nbsp;Điểm quy đổi: <span class="data-val"><?= number_format($hoSo['diem_nn_quy_doi'] ?? 0, 2) ?></span>/10
+            <?php elseif (!empty($hoSo['dang_ky_thi_b1'])): ?>
+                <span class="data-val">Đăng ký dự thi ĐGNL Tiếng Anh bậc B1 tại Trường Đại học Hùng Vương</span>
             <?php else: ?>
                 <span class="data-val">Chưa có chứng chỉ quốc tế / Dự kiến kiểm tra chuẩn đầu vào B1</span>
             <?php endif; ?>
@@ -297,7 +318,7 @@ $title = "Đơn đăng ký dự tuyển Thạc sĩ - " . ($user['ho_va_ten'] ?? 
         <table class="sign-table">
             <tr>
                 <td>
-                    <?php if (($hoSo['doi_tuong_du_thi'] ?? '') === 'co_quan_cu'): ?>
+                    <?php if (($hoSo['doi_tuong_du_thi'] ?? '') === 'cu_di_hoc'): ?>
                         <strong>XÁC NHẬN CỦA THỦ TRƯỞNG CƠ QUAN</strong><br>
                         <em>(Ký, ghi rõ họ tên và đóng dấu)</em>
                         <div style="height: 70px;"></div>

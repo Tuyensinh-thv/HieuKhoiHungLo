@@ -61,12 +61,12 @@ $currentStep = 4;
                                 <p class="text-xs text-gray-500">Bản sao công chứng hoặc bản gốc chụp rõ số hiệu bằng</p>
                             </div>
                         </div>
-                        <input type="file" name="file_bang_dh" accept="image/*,application/pdf"
+                        <input type="file" name="file_bang_dai_hoc" accept="image/*,application/pdf"
                                class="w-full text-xs text-gray-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-hvu-red hover:file:bg-red-100 transition">
-                        <?php if (!empty($hoSo['file_bang_dh'])): ?>
+                        <?php if (!empty($hoSo['file_bang_dai_hoc'])): ?>
                             <div class="mt-3 text-xs text-emerald-700 font-medium flex items-center">
                                 <i class="fas fa-check-circle mr-1.5"></i> Đã tải lên: 
-                                <a href="<?= url('/' . $hoSo['file_bang_dh']) ?>" target="_blank" class="ml-1 underline text-hvu-red">Xem tệp</a>
+                                <a href="<?= url('/' . $hoSo['file_bang_dai_hoc']) ?>" target="_blank" class="ml-1 underline text-hvu-red">Xem tệp</a>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -109,42 +109,44 @@ $currentStep = 4;
                         <?php endif; ?>
                     </div>
 
-                    <!-- File 5: Giấy khám sức khỏe -->
-                    <div class="border-2 border-dashed border-gray-200 hover:border-hvu-red rounded-2xl p-6 bg-gray-50/50 transition">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-red-100 text-hvu-red flex items-center justify-center font-bold text-base">5</div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-sm">Giấy khám sức khỏe</h4>
-                                <p class="text-xs text-gray-500">Của bệnh viện đa khoa cấp huyện trở lên (trong vòng 6 tháng)</p>
-                            </div>
+                    <!-- File 5: CCCD & Ảnh 3x4 -->
+                    <div class="border-2 border-dashed border-gray-200 hover:border-hvu-red rounded-2xl p-6 bg-gray-50/50 transition space-y-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">5. Bản chụp CCCD (2 mặt)</h4>
+                            <input type="file" name="file_cccd" accept="image/*,application/pdf"
+                                   class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-hvu-red hover:file:bg-red-100 transition">
+                            <?php if (!empty($hoSo['file_cccd'])): ?>
+                                <div class="mt-1.5 text-xs text-emerald-700 font-medium"><a href="<?= url('/' . $hoSo['file_cccd']) ?>" target="_blank" class="underline text-hvu-red">Xem CCCD đã tải</a></div>
+                            <?php endif; ?>
                         </div>
-                        <input type="file" name="file_giay_kham_sk" accept="image/*,application/pdf"
-                               class="w-full text-xs text-gray-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-hvu-red hover:file:bg-red-100 transition">
-                        <?php if (!empty($hoSo['file_giay_kham_sk'])): ?>
-                            <div class="mt-3 text-xs text-emerald-700 font-medium flex items-center">
-                                <i class="fas fa-check-circle mr-1.5"></i> Đã tải lên: 
-                                <a href="<?= url('/' . $hoSo['file_giay_kham_sk']) ?>" target="_blank" class="ml-1 underline text-hvu-red">Xem tệp</a>
-                            </div>
-                        <?php endif; ?>
+                        <div class="pt-3 border-t border-gray-200">
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">Ảnh thẻ 3x4</h4>
+                            <input type="file" name="file_anh_3x4" accept="image/*"
+                                   class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-hvu-red hover:file:bg-red-100 transition">
+                            <?php if (!empty($hoSo['file_anh_3x4'])): ?>
+                                <div class="mt-1.5 text-xs text-emerald-700 font-medium"><a href="<?= url('/' . $hoSo['file_anh_3x4']) ?>" target="_blank" class="underline text-hvu-red">Xem ảnh 3x4 đã tải</a></div>
+                            <?php endif; ?>
+                        </div>
                     </div>
 
-                    <!-- File 6: Minh chứng ưu tiên -->
-                    <div class="border-2 border-dashed border-gray-200 hover:border-hvu-red rounded-2xl p-6 bg-gray-50/50 transition">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-red-100 text-hvu-red flex items-center justify-center font-bold text-base">6</div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-sm">Minh chứng đối tượng ưu tiên (nếu có)</h4>
-                                <p class="text-xs text-gray-500">Quyết định công tác vùng ĐKKPXH, giấy chứng nhận thương binh...</p>
-                            </div>
+                    <!-- File 6: Minh chứng ưu tiên & QĐ cử đi học / Đơn BSKT -->
+                    <div class="border-2 border-dashed border-gray-200 hover:border-hvu-red rounded-2xl p-6 bg-gray-50/50 transition space-y-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">6. Minh chứng ưu tiên / QĐ cử đi học</h4>
+                            <input type="file" name="file_giay_uu_tien" accept="image/*,application/pdf"
+                                   class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-hvu-red hover:file:bg-red-100 transition">
+                            <?php if (!empty($hoSo['file_giay_uu_tien'])): ?>
+                                <div class="mt-1.5 text-xs text-emerald-700 font-medium"><a href="<?= url('/' . $hoSo['file_giay_uu_tien']) ?>" target="_blank" class="underline text-hvu-red">Xem giấy ưu tiên</a></div>
+                            <?php endif; ?>
                         </div>
-                        <input type="file" name="file_minh_chung_uu_tien" accept="image/*,application/pdf"
-                               class="w-full text-xs text-gray-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-hvu-red hover:file:bg-red-100 transition">
-                        <?php if (!empty($hoSo['file_minh_chung_uu_tien'])): ?>
-                            <div class="mt-3 text-xs text-emerald-700 font-medium flex items-center">
-                                <i class="fas fa-check-circle mr-1.5"></i> Đã tải lên: 
-                                <a href="<?= url('/' . $hoSo['file_minh_chung_uu_tien']) ?>" target="_blank" class="ml-1 underline text-hvu-red">Xem tệp</a>
-                            </div>
-                        <?php endif; ?>
+                        <div class="pt-3 border-t border-gray-200">
+                            <h4 class="font-bold text-gray-900 text-sm mb-1">Đơn học BSKT / QĐ cử đi học (nếu có)</h4>
+                            <input type="file" name="file_don_bskt" accept="image/*,application/pdf"
+                                   class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-hvu-red hover:file:bg-red-100 transition">
+                            <?php if (!empty($hoSo['file_don_bskt'])): ?>
+                                <div class="mt-1.5 text-xs text-emerald-700 font-medium"><a href="<?= url('/' . $hoSo['file_don_bskt']) ?>" target="_blank" class="underline text-hvu-red">Xem tệp BSKT</a></div>
+                            <?php endif; ?>
+                        </div>
                     </div>
 
                 </div>

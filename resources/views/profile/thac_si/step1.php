@@ -79,14 +79,14 @@ $currentStep = 1;
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nơi sinh (Tỉnh/Thành phố)</label>
-                            <input type="text" name="noi_sinh" value="<?= htmlspecialchars($user['noi_sinh'] ?? '') ?>"
+                            <input type="text" name="noi_sinh" value="<?= htmlspecialchars($hoSo['noi_sinh'] ?? ($user['noi_sinh'] ?? '')) ?>"
                                    placeholder="Tỉnh/Thành phố nơi sinh"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Quê quán</label>
-                            <input type="text" name="que_quan" value="<?= htmlspecialchars($hoSo['que_quan'] ?? '') ?>"
-                                   placeholder="Xã/Huyện/Tỉnh quê quán"
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nguyên quán</label>
+                            <input type="text" name="nguyen_quan" value="<?= htmlspecialchars($hoSo['nguyen_quan'] ?? '') ?>"
+                                   placeholder="Xã/Phường, Tỉnh/TP nguyên quán"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                     </div>
@@ -109,12 +109,12 @@ $currentStep = 1;
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ngày cấp CCCD</label>
-                            <input type="date" name="ngay_cap_cccd" value="<?= htmlspecialchars($user['ngay_cap_cccd'] ?? '') ?>"
+                            <input type="date" name="ngay_cap_cccd" value="<?= htmlspecialchars($hoSo['ngay_cap_cccd'] ?? ($user['ngay_cap_cccd'] ?? '')) ?>"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nơi cấp CCCD</label>
-                            <input type="text" name="noi_cap_cccd" value="<?= htmlspecialchars($user['noi_cap_cccd'] ?? 'Cục Cảnh sát QLHC về TTXH') ?>"
+                            <input type="text" name="noi_cap_cccd" value="<?= htmlspecialchars($hoSo['noi_cap_cccd'] ?? ($user['noi_cap_cccd'] ?? 'Cục Cảnh sát QLHC về TTXH')) ?>"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                     </div>
@@ -122,7 +122,7 @@ $currentStep = 1;
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Số điện thoại liên hệ <span class="text-hvu-red">*</span></label>
-                            <input type="tel" name="phone" required value="<?= htmlspecialchars($user['so_dien_thoai'] ?? '') ?>"
+                            <input type="tel" name="phone" required value="<?= htmlspecialchars($user['dien_thoai'] ?? '') ?>"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
@@ -132,16 +132,24 @@ $currentStep = 1;
                         </div>
                     </div>
 
-                    <div class="mt-6">
-                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Hộ khẩu thường trú</label>
-                        <input type="text" name="ho_khau_thuong_tru" value="<?= htmlspecialchars($hoSo['ho_khau_thuong_tru'] ?? ($user['dia_chi_thuong_tru'] ?? '')) ?>"
-                               placeholder="Số nhà, đường/thôn, xã/phường, quận/huyện, tỉnh/thành phố"
-                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Hộ khẩu thường trú</label>
+                            <input type="text" name="dia_chi_thuong_tru" value="<?= htmlspecialchars($user['dia_chi_thuong_tru'] ?? '') ?>"
+                                   placeholder="Số nhà, đường/thôn, xã/phường, tỉnh/thành phố"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Chỗ ở hiện nay</label>
+                            <input type="text" name="cho_o_hien_nay" value="<?= htmlspecialchars($hoSo['cho_o_hien_nay'] ?? ($user['dia_chi_thuong_tru'] ?? '')) ?>"
+                                   placeholder="Để trống nếu giống hộ khẩu thường trú"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
                     </div>
 
                     <div class="mt-6">
                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Địa chỉ liên hệ / Gửi giấy báo trúng tuyển <span class="text-hvu-red">*</span></label>
-                        <input type="text" name="dia_chi_lien_he" required value="<?= htmlspecialchars($hoSo['dia_chi_lien_he'] ?? ($user['dia_chi_nhan_giay_bao'] ?? '')) ?>"
+                        <input type="text" name="dia_chi_lien_he" required value="<?= htmlspecialchars($hoSo['dia_chi_lien_he'] ?? ($user['dia_chi_thuong_tru'] ?? '')) ?>"
                                placeholder="Địa chỉ chính xác để Nhà trường chuyển phát nhanh giấy báo nhập học"
                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                     </div>
@@ -156,31 +164,67 @@ $currentStep = 1;
                         <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Cơ quan & Quá trình công tác hiện tại</h3>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Đối tượng dự thi</label>
+                            <select name="doi_tuong_du_thi" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <option value="tu_do" <?= ($hoSo['doi_tuong_du_thi'] ?? 'tu_do') === 'tu_do' ? 'selected' : '' ?>>Thí sinh tự do</option>
+                                <option value="cu_di_hoc" <?= ($hoSo['doi_tuong_du_thi'] ?? '') === 'cu_di_hoc' ? 'selected' : '' ?>>Cán bộ, công chức, viên chức được cử đi học</option>
+                            </select>
+                        </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Cơ quan / Đơn vị công tác</label>
                             <input type="text" name="co_quan_cong_tac" value="<?= htmlspecialchars($hoSo['co_quan_cong_tac'] ?? '') ?>"
-                                   placeholder="Tên trường học, công ty, bệnh viện, cơ quan nhà nước..."
+                                   placeholder="Tên trường học, công ty, cơ quan..."
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Phòng / Ban công tác</label>
+                            <input type="text" name="phong_ban" value="<?= htmlspecialchars($hoSo['phong_ban'] ?? '') ?>"
+                                   placeholder="VD: Phòng Đào tạo, Tổ Toán..."
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nghề nghiệp</label>
+                            <input type="text" name="nghe_nghiep" value="<?= htmlspecialchars($hoSo['nghe_nghiep'] ?? '') ?>"
+                                   placeholder="VD: Giáo viên, Kỹ sư..."
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Chức vụ hiện nay</label>
-                            <input type="text" name="chuc_vu_hien_nay" value="<?= htmlspecialchars($hoSo['chuc_vu_hien_nay'] ?? '') ?>"
-                                   placeholder="VD: Giáo viên, Chuyên viên, Kỹ sư, Cán bộ..."
+                            <input type="text" name="chuc_vu" value="<?= htmlspecialchars($hoSo['chuc_vu'] ?? '') ?>"
+                                   placeholder="VD: Chuyên viên, Nhân viên..."
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Thời gian bắt đầu công tác</label>
+                            <input type="text" name="thoi_gian_bat_dau_cong_tac" value="<?= htmlspecialchars($hoSo['thoi_gian_bat_dau_cong_tac'] ?? '') ?>"
+                                   placeholder="VD: 09/2020"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Thâm niên (Số năm)</label>
+                            <input type="number" min="0" name="tham_nien_nam" value="<?= htmlspecialchars($hoSo['tham_nien_nam'] ?? '0') ?>"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Thâm niên công tác (Số năm)</label>
-                            <input type="number" step="0.5" min="0" name="tham_nien_cong_tac" value="<?= htmlspecialchars($hoSo['tham_nien_cong_tac'] ?? '0') ?>"
-                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Thuộc diện cán bộ</label>
+                            <select name="dien_can_bo" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <option value="tu_do" <?= ($hoSo['dien_can_bo'] ?? 'tu_do') === 'tu_do' ? 'selected' : '' ?>>Tự do / Không thuộc biên chế</option>
+                                <option value="bien_che" <?= ($hoSo['dien_can_bo'] ?? '') === 'bien_che' ? 'selected' : '' ?>>Biên chế</option>
+                                <option value="hop_dong" <?= ($hoSo['dien_can_bo'] ?? '') === 'hop_dong' ? 'selected' : '' ?>>Hợp đồng</option>
+                            </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Địa chỉ cơ quan</label>
-                            <input type="text" name="dia_chi_co_quan" value="<?= htmlspecialchars($hoSo['dia_chi_co_quan'] ?? '') ?>"
-                                   placeholder="Số nhà, đường, huyện/tỉnh nơi công tác"
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Điện thoại cơ quan</label>
+                            <input type="text" name="dien_thoai_co_quan" value="<?= htmlspecialchars($hoSo['dien_thoai_co_quan'] ?? '') ?>"
+                                   placeholder="Số điện thoại đơn vị công tác (nếu có)"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                     </div>
