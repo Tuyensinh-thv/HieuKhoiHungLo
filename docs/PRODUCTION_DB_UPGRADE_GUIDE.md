@@ -57,6 +57,10 @@ Tất cả các tệp migration SQL đều được viết theo chuẩn **idempo
   - Ngoại ngữ & Minh chứng: `ly_do_mien_ngoai_ngu`, `dang_ky_thi_b1`, `file_cccd`, `file_anh_3x4`, `file_don_bskt`.
   - Quản lý duyệt hồ sơ: `checklist_ho_so JSONB` (12 đầu mục hồ sơ bản cứng).
 
+### Bước 5: Nạp Danh mục 6 Chuyên ngành Thạc sĩ theo Thông tư 74/2026/TT-BGDĐT (`v38`)
+- **Tệp SQL:** [`migrations/v38_seed_chuyen_nganh_thac_si.sql`](../migrations/v38_seed_chuyen_nganh_thac_si.sql)
+- **Nội dung thay đổi:** Tắt kích hoạt các mã ngành cũ và upsert 6 chuyên ngành Thạc sĩ mới (`140101`, `140110`, `220130`, `310110`, `420101`, `620110`) kèm chỉ tiêu vào `dm_chuyen_nganh_thac_si`, đồng thời ánh xạ các hồ sơ đang dùng mã 7 số cũ sang mã 6 số mới.
+
 ---
 
 ## 2. LỆNH CHẠY NHANH TOÀN BỘ MIGRATION SQL TRÊN SERVER CHÍNH THỨC
@@ -68,6 +72,7 @@ cd /var/www/tuyensinh
 psql -U tuyensinh_app -h 127.0.0.1 -d tuyensinh_thv -f migrations/v35_create_api_clients_and_logs.sql
 psql -U tuyensinh_app -h 127.0.0.1 -d tuyensinh_thv -f migrations/v36_multi_tier_admission.sql
 psql -U tuyensinh_app -h 127.0.0.1 -d tuyensinh_thv -f migrations/v37_upgrade_ho_so_thac_si.sql
+psql -U tuyensinh_app -h 127.0.0.1 -d tuyensinh_thv -f migrations/v38_seed_chuyen_nganh_thac_si.sql
 
 # Chạy đồng bộ danh mục 2027 (bao gồm v36_upgrade_master_locations_2027.sql + dữ liệu Excel)
 php scripts/import_locations_2027.php --dry-run
