@@ -50,12 +50,12 @@ class ProfileLienThongController extends Controller
             // Cập nhật thông tin thí sinh
             $updateData = [
                 'ho_va_ten' => trim($_POST['fullname'] ?? ''),
-                'ngay_sinh' => $_POST['dob'] ?? null,
-                'gioi_tinh' => $_POST['gender'] ?? 'Nam',
+                'ngay_sinh' => $_POST['ngay_sinh'] ?? $_POST['dob'] ?? null,
+                'gioi_tinh' => $_POST['gioi_tinh'] ?? $_POST['gender'] ?? 'Nam',
                 'dien_thoai' => trim($_POST['phone'] ?? ''),
                 'email' => trim($_POST['email'] ?? ''),
                 'dan_toc' => trim($_POST['dan_toc'] ?? 'Kinh'),
-                'dia_chi_thuong_tru' => trim($_POST['address'] ?? ''),
+                'dia_chi_thuong_tru' => trim($_POST['ho_khau_thuong_tru'] ?? $_POST['address'] ?? ''),
                 'ma_tinh_thuong_tru' => $_POST['ma_tinh_thuong_tru'] ?? null,
             ];
 
@@ -97,9 +97,9 @@ class ProfileLienThongController extends Controller
                 'bac_tot_nghiep' => $_POST['bac_tot_nghiep'] ?? 'cao_dang',
                 'truong_tot_nghiep' => trim($_POST['truong_tot_nghiep'] ?? ''),
                 'nganh_tot_nghiep' => trim($_POST['nganh_tot_nghiep'] ?? ''),
-                'he_dao_tao_cu' => trim($_POST['he_dao_tao_cu'] ?? 'Chính quy'),
+                'he_dao_tao_cu' => trim($_POST['he_dao_tao_cu'] ?? $_POST['he_dao_tao'] ?? 'Chính quy'),
                 'nam_tot_nghiep' => intval($_POST['nam_tot_nghiep'] ?? date('Y')),
-                'loai_tot_nghiep' => $_POST['loai_tot_nghiep'] ?? 'Khá',
+                'loai_tot_nghiep' => $_POST['loai_tot_nghiep'] ?? $_POST['xep_loai_tot_nghiep'] ?? 'Khá',
                 'diem_tbcht' => $diemTbcht,
                 'doi_tuong_uu_tien' => $doiTuong,
                 'diem_uu_tien' => $diemUt,
@@ -140,14 +140,15 @@ class ProfileLienThongController extends Controller
 
             $fileFields = ['file_bang_tot_nghiep', 'file_bang_diem', 'file_cccd', 'file_giay_uu_tien'];
             foreach ($fileFields as $field) {
-                if (isset($_FILES[$field]) && $_FILES[$field]['error'] === UPLOAD_ERR_OK) {
-                    $ext = strtolower(pathinfo($_FILES[$field]['name'], PATHINFO_EXTENSION));
+                $fileInput = $_FILES[$field] ?? ($field === 'file_giay_uu_tien' ? ($_FILES['file_minh_chung_uu_tien'] ?? null) : null);
+                if ($fileInput && $fileInput['error'] === UPLOAD_ERR_OK) {
+                    $ext = strtolower(pathinfo($fileInput['name'], PATHINFO_EXTENSION));
                     $filename = $field . '_' . time() . '.' . $ext;
                     $targetPath = ROOT_PATH . '/public/uploads/lien_thong/' . $this->user['so_cccd'] . '/' . $filename;
                     if (!is_dir(dirname($targetPath))) {
                         mkdir(dirname($targetPath), 0777, true);
                     }
-                    if (move_uploaded_file($_FILES[$field]['tmp_name'], $targetPath)) {
+                    if (move_uploaded_file($fileInput['tmp_name'], $targetPath)) {
                         $filesUpdate[$field] = '/uploads/lien_thong/' . $this->user['so_cccd'] . '/' . $filename;
                     }
                 }
@@ -182,7 +183,7 @@ class ProfileLienThongController extends Controller
         $majors = $stmt->fetchAll();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $maNganh = trim($_POST['ma_nganh_dang_ky'] ?? '');
+            $maNganh = trim($_POST['ma_nganh_dang_ky'] ?? $_POST['ma_nganh'] ?? '');
 
             if ($hoSo && !empty($maNganh)) {
                 $hoSo['ma_nganh_dang_ky'] = $maNganh;

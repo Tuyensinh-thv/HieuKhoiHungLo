@@ -254,4 +254,160 @@ class ThacSiController extends Controller
             'selectedCn' => $selectedCn,
         ]);
     }
+
+    /**
+     * Xuất / In Danh sách thí sinh học Bổ sung kiến thức (BSKT) theo mẫu 111.jpg
+     */
+    public function exportBskt()
+    {
+        $selectedCn = $_GET['chuyen_nganh'] ?? '';
+        $dotId = !empty($_GET['dot_id']) ? intval($_GET['dot_id']) : null;
+        $db = Database::getInstance()->getConnection();
+
+        $where = ["(hs.can_hoc_bo_sung IS TRUE OR hs.loai_nganh_tot_nghiep IN ('nganh_gan', 'nganh_khac'))"];
+        $params = [];
+        if (!empty($selectedCn)) {
+            $where[] = "hs.chuyen_nganh_dang_ky = :cn";
+            $params[':cn'] = $selectedCn;
+        }
+        if ($dotId) {
+            $where[] = "hs.dot_tuyen_sinh_id = :dot_id";
+            $params[':dot_id'] = $dotId;
+        }
+
+        $stmt = $db->prepare("
+            SELECT hs.*, ts.ho_va_ten, ts.ngay_sinh, ts.gioi_tinh, ts.dien_thoai,
+                   cn.ten_chuyen_nganh, dts.ten_dot
+            FROM ho_so_thac_si hs
+            JOIN thi_sinh ts ON hs.so_cccd = ts.so_cccd
+            LEFT JOIN dm_chuyen_nganh_thac_si cn ON hs.chuyen_nganh_dang_ky = cn.ma_chuyen_nganh
+            LEFT JOIN dot_tuyen_sinh dts ON hs.dot_tuyen_sinh_id = dts.id
+            WHERE " . implode(' AND ', $where) . "
+            ORDER BY hs.chuyen_nganh_dang_ky ASC, ts.ho_va_ten ASC
+        ");
+        $stmt->execute($params);
+        $list = $stmt->fetchAll();
+
+        $tenChuyenNganh = 'TẤT CẢ CHUYÊN NGÀNH';
+        if (!empty($selectedCn)) {
+            $cn = (new ChuyenNganhThacSi())->findByMa($selectedCn);
+            if ($cn) $tenChuyenNganh = mb_strtoupper($cn['ten_chuyen_nganh'], 'UTF-8');
+        }
+
+        $this->view('admin/thac_si/export_bskt', [
+            'list' => $list,
+            'selectedCn' => $selectedCn,
+            'tenChuyenNganh' => $tenChuyenNganh,
+        ]);
+    }
+
+    /**
+     * Xuất Excel (CSV UTF-8 BOM) Bảng tổng hợp hồ sơ & Checklist 12 đầu mục (mẫu 1111.jpg)
+     */
+    public function exportSummary()
+    {
+        $selectedCn = $_GET['chuyen_nganh'] ?? '';
+        $dotId = !empty($_GET['dot_id']) ? intval($_GET['dot_id']) : null;
+        $status = $_GET['status'] ?? '';
+        $db = Database::getInstance()->getConnection();
+
+        $where = ["1=1"];
+        $params = [];
+        if (!empty($selectedCn)) {
+            $where[] = "hs.chuyen_nganh_dang_ky = :cn";
+            $params[':cn'] = $selectedCn;
+        }
+        if ($dotId) {
+            $where[] = "hs.dot_tuyen_sinh_id = :dot_id";
+            $params[':dot_id'] = $dotId;
+        }
+        if (!empty($status)) {
+            $where[] = "hs.trang_thai = :status";
+            $params[':status'] = $status;
+        }
+
+        $stmt = $db->prepare("
+            SELECT hs.*, ts.ho_va_ten, ts.ngay_sinh, ts.gioi_tinh, ts.dan_toc, ts.dien_thoai, ts.email, ts.dia_chi_thuong_tru,
+                   cn.ten_chuyen_nganh
+            FROM ho_so_thac_si hs
+            JOIN thi_sinh ts ON hs.so_cccd = ts.so_cccd
+            LEFT JOIN dm_chuyen_nganh_thac_si cn ON hs.chuyen_nganh_dang_ky = cn.ma_chuyen_nganh
+            WHERE " . implode(' AND ', $where) . "
+            ORDER BY hs.chuyen_nganh_dang_ky ASC, hs.created_at DESC
+        ");
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="tong_hop_ho_so_thac_si_' . date('Ymd_His') . '.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");
+
+        fputcsv($out, [
+            'STT', 'Họ và tên', 'Giới tính', 'Dân tộc', 'Tôn giáo', 'Ngày sinh', 'Nơi sinh',
+            'CCCD', 'Ngày cấp CCCD', 'Nơi cấp CCCD', 'Số ĐT', 'Email',
+            'Đơn vị công tác', 'Phòng/ban', 'Chức vụ', 'Thời gian bắt đầu CT',
+            'Hộ khẩu thường trú', 'Chỗ ở hiện nay', 'Địa chỉ liên hệ',
+            'Tốt nghiệp ĐH ngành', 'Phân loại ngành', 'Xếp loại TN', 'Năm TN ĐH', 'Hệ ĐT ĐH', 'Trường cấp bằng',
+            'TBC Thang 4', 'TBC Thang 10', 'Số TC BSKT',
+            'Mã CN ĐK', 'Chuyên ngành ĐK', 'Hệ ĐK (CQ/VLVH)', 'Chương trình (UD/NC)',
+            'Phiếu ĐKDT', 'SYLL', 'Bằng ĐH CC', 'Bảng điểm CC', 'CCCD (bản cứng)',
+            'Ngoại ngữ CĐV', 'Đơn BSKT', 'Phiếu ĐGNL B1', 'Ảnh 3x4', 'QĐ TD', 'Giấy ƯT', 'Đủ hồ sơ',
+            'Trạng thái', 'Ghi chú duyệt'
+        ]);
+
+        $checklistKeys = [
+            'phieu_dkdt', 'so_yeu_ly_lich', 'bang_dh_cc', 'bang_diem_cc',
+            'cccd', 'ngoai_ngu_cdv', 'don_bskt', 'phieu_dgnl_b1',
+            'anh_3x4', 'qd_tuyen_dung', 'giay_uu_tien', 'du_ho_so'
+        ];
+
+        foreach ($rows as $idx => $r) {
+            $cl = is_string($r['checklist_ho_so'] ?? null)
+                ? (json_decode($r['checklist_ho_so'], true) ?: [])
+                : ($r['checklist_ho_so'] ?? []);
+            $clCols = array_map(fn($k) => !empty($cl[$k]) ? 'X' : '', $checklistKeys);
+
+            fputcsv($out, array_merge([
+                $idx + 1,
+                $r['ho_va_ten'] ?? '',
+                $r['gioi_tinh'] ?? '',
+                $r['dan_toc'] ?? '',
+                $r['ton_giao'] ?? '',
+                !empty($r['ngay_sinh']) ? date('d/m/Y', strtotime($r['ngay_sinh'])) : '',
+                $r['noi_sinh'] ?? '',
+                "'" . ($r['so_cccd'] ?? ''),
+                !empty($r['ngay_cap_cccd']) ? date('d/m/Y', strtotime($r['ngay_cap_cccd'])) : '',
+                $r['noi_cap_cccd'] ?? '',
+                "'" . ($r['dien_thoai'] ?? ''),
+                $r['email'] ?? '',
+                $r['co_quan_cong_tac'] ?? '',
+                $r['phong_ban'] ?? '',
+                $r['chuc_vu'] ?? '',
+                $r['thoi_gian_bat_dau_cong_tac'] ?? '',
+                $r['dia_chi_thuong_tru'] ?? '',
+                $r['cho_o_hien_nay'] ?? '',
+                $r['dia_chi_lien_he'] ?? '',
+                $r['nganh_tot_nghiep'] ?? '',
+                $r['loai_nganh_tot_nghiep'] ?? 'nganh_dung',
+                $r['loai_tot_nghiep'] ?? '',
+                $r['nam_tot_nghiep'] ?? '',
+                $r['he_dao_tao_dh'] ?? '',
+                $r['truong_tot_nghiep'] ?? '',
+                $r['diem_tb_thang_4'] ?? '',
+                $r['diem_tb_toan_khoa'] ?? '',
+                $r['so_tin_chi_bo_sung'] ?? 0,
+                $r['chuyen_nganh_dang_ky'] ?? '',
+                $r['ten_chuyen_nganh'] ?? '',
+                ($r['he_dao_tao_dang_ky'] ?? '') === 'vlvh' ? 'VLVH' : 'CQ',
+                ($r['chuong_trinh_dao_tao'] ?? '') === 'nghien_cuu' ? 'NC' : 'UD',
+            ], $clCols, [
+                $r['trang_thai'] ?? '',
+                $r['ghi_chu_duyet'] ?? '',
+            ]));
+        }
+
+        fclose($out);
+        exit;
+    }
 }

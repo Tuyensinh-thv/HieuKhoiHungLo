@@ -94,7 +94,7 @@ $currentStep = 1;
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Số điện thoại liên hệ <span class="text-hvu-red">*</span></label>
-                            <input type="tel" name="phone" required value="<?= htmlspecialchars($user['so_dien_thoai'] ?? '') ?>"
+                            <input type="tel" name="phone" required value="<?= htmlspecialchars($user['dien_thoai'] ?? '') ?>"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>

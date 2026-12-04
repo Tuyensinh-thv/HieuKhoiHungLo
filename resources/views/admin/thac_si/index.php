@@ -16,7 +16,21 @@ include __DIR__ . '/../layouts/admin.php';
                 <i class="fas fa-user-graduate text-indigo-600 mr-2.5"></i> Hồ sơ xét tuyển trình độ Thạc sĩ
             </h1>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+            <?php
+            $qs = http_build_query(array_filter([
+                'chuyen_nganh' => $filters['chuyen_nganh'] ?? '',
+                'dot_id' => $filters['dot_id'] ?? '',
+                'status' => $filters['status'] ?? '',
+            ]));
+            $qsSuffix = $qs ? '?' . $qs : '';
+            ?>
+            <a href="<?= url('/admin/thac-si/export-bskt' . $qsSuffix) ?>" target="_blank" class="inline-flex items-center px-3 py-2 bg-amber-600 text-white rounded-md text-xs font-semibold hover:bg-amber-700 transition shadow-sm">
+                <i class="fas fa-book-open mr-1.5"></i> DS học BSKT
+            </a>
+            <a href="<?= url('/admin/thac-si/export-summary' . $qsSuffix) ?>" class="inline-flex items-center px-3 py-2 bg-emerald-600 text-white rounded-md text-xs font-semibold hover:bg-emerald-700 transition shadow-sm">
+                <i class="fas fa-file-excel mr-1.5"></i> Xuất Tổng hợp (12 mục)
+            </a>
             <a href="<?= url('/admin/thac-si/admission-run') ?>" class="inline-flex items-center px-3.5 py-2 bg-indigo-700 text-white rounded-md text-xs font-semibold hover:bg-indigo-800 transition shadow-sm">
                 <i class="fas fa-calculator mr-1.5"></i> Hội đồng xét tuyển & Lọc ảo
             </a>
