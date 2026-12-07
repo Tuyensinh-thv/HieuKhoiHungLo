@@ -131,6 +131,47 @@
     </div>
 
     <div x-show="activeTab === 'overview'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" class="space-y-8">
+        <!-- Multi-Tier Quick Summary (Liên thông & Thạc sĩ) -->
+        <?php if (isset($multiTierStats)): ?>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="<?= url('/admin/lien-thong') ?>" class="bg-white border border-emerald-200 hover:border-emerald-400 rounded-2xl p-4 shadow-sm flex items-center justify-between transition group">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg border border-emerald-100">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Đại học Liên thông (VLVH)</p>
+                        <p class="text-sm font-black text-slate-800 mt-0.5">
+                            <?= number_format($multiTierStats['lien_thong']['total'] ?? 0) ?> hồ sơ
+                            <span class="text-xs font-medium text-slate-500 ml-1">
+                                (Chờ duyệt: <strong class="text-amber-600"><?= $multiTierStats['lien_thong']['pending'] ?? 0 ?></strong> · Đã duyệt: <strong class="text-emerald-600"><?= $multiTierStats['lien_thong']['approved'] ?? 0 ?></strong>)
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-700 group-hover:translate-x-1 transition">Quản lý <i class="fas fa-arrow-right ml-1"></i></span>
+            </a>
+
+            <a href="<?= url('/admin/thac-si') ?>" class="bg-white border border-indigo-200 hover:border-indigo-400 rounded-2xl p-4 shadow-sm flex items-center justify-between transition group">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg border border-indigo-100">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Sau đại học (Thạc sĩ)</p>
+                        <p class="text-sm font-black text-slate-800 mt-0.5">
+                            <?= number_format($multiTierStats['thac_si']['total'] ?? 0) ?> hồ sơ
+                            <span class="text-xs font-medium text-slate-500 ml-1">
+                                (Chờ duyệt: <strong class="text-amber-600"><?= $multiTierStats['thac_si']['pending'] ?? 0 ?></strong> · Đã duyệt: <strong class="text-indigo-600"><?= $multiTierStats['thac_si']['approved'] ?? 0 ?></strong>)
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-indigo-700 group-hover:translate-x-1 transition">Quản lý <i class="fas fa-arrow-right ml-1"></i></span>
+            </a>
+        </div>
+        <?php endif; ?>
+
         <!-- Unified Stats Cards - Branded HVU Blue -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
             <!-- Primary Card: Total (HVU Brand Blue) -->

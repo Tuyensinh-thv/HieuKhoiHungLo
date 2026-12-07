@@ -872,17 +872,44 @@ class AdminController extends Controller
         // Cộng dồn lịch sử
         $emailStats['total_sent'] += $clearedTotal;
 
+        $multiTierStats = [
+            'lien_thong' => ['total' => 0, 'pending' => 0, 'approved' => 0],
+            'thac_si' => ['total' => 0, 'pending' => 0, 'approved' => 0],
+        ];
+        try {
+            $dbConn = \App\Core\Database::getInstance()->getConnection();
+            $ltRow = $dbConn->query("
+                SELECT COUNT(*) AS total,
+                       COUNT(*) FILTER (WHERE trang_thai = 'ChoDuyet') AS pending,
+                       COUNT(*) FILTER (WHERE trang_thai IN ('DaDuyet', 'TrungTuyen')) AS approved
+                FROM ho_so_lien_thong
+            ")->fetch(\PDO::FETCH_ASSOC);
+            if ($ltRow) {
+                $multiTierStats['lien_thong'] = array_map('intval', $ltRow);
+            }
+            $tsRow = $dbConn->query("
+                SELECT COUNT(*) AS total,
+                       COUNT(*) FILTER (WHERE trang_thai = 'ChoDuyet') AS pending,
+                       COUNT(*) FILTER (WHERE trang_thai IN ('DaDuyet', 'TrungTuyen')) AS approved
+                FROM ho_so_thac_si
+            ")->fetch(\PDO::FETCH_ASSOC);
+            if ($tsRow) {
+                $multiTierStats['thac_si'] = array_map('intval', $tsRow);
+            }
+        } catch (\Throwable $e) {}
+
         $this->view('admin/dashboard', [
-            'startDate'       => $startDate,
-            'endDate'         => $endDate,
-            'sessions'        => $sessions,
-            'years'           => $years,
-            'selectedYear'    => $selectedYear,
+            'startDate'        => $startDate,
+            'endDate'          => $endDate,
+            'sessions'         => $sessions,
+            'years'            => $years,
+            'selectedYear'     => $selectedYear,
             'currentSessionId' => $sessionId,
-            'stats'           => ['total' => 0, 'pending' => 0, 'approved' => 0, 'require_edit' => 0, 'ghost' => 0],
-            'user'            => $this->currentUser,
-            'visitStats'      => $visitStats,
-            'emailStats'      => $emailStats
+            'stats'            => ['total' => 0, 'pending' => 0, 'approved' => 0, 'require_edit' => 0, 'ghost' => 0],
+            'multiTierStats'   => $multiTierStats,
+            'user'             => $this->currentUser,
+            'visitStats'       => $visitStats,
+            'emailStats'       => $emailStats
         ]);
     }
 
