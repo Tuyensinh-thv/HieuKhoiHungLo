@@ -39,10 +39,21 @@ class SessionController extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
             $id = $_POST['id'] ?? '';
+            $nam = (int)($_POST['nam_tuyen_sinh'] ?? date('Y'));
+
+            // Ensure target admission year exists in dm_nam_tuyen_sinh before FK insert/update
+            $db = \App\Core\Database::getInstance()->getConnection();
+            $stmtYear = $db->prepare("
+                INSERT INTO dm_nam_tuyen_sinh (nam, mo_ta, trang_thai)
+                VALUES (?, ?, 'Active')
+                ON CONFLICT (nam) DO NOTHING
+            ");
+            $stmtYear->execute([$nam, 'Tuyển sinh Đại học ' . $nam]);
+
             $data = [
                 'ten_dot' => $_POST['ten_dot'],
-                'nam_tuyen_sinh' => (int)$_POST['nam_tuyen_sinh'],
-                'dm_nam_tuyen_sinh_nam' => (int)$_POST['nam_tuyen_sinh'], // Ensure FK is updated
+                'nam_tuyen_sinh' => $nam,
+                'dm_nam_tuyen_sinh_nam' => $nam, // Ensure FK is updated
                 'ngay_bat_dau' => $_POST['ngay_bat_dau'],
                 'ngay_ket_thuc' => $_POST['ngay_ket_thuc'],
                 'kich_hoat' => isset($_POST['kich_hoat']) ? 'true' : 'false',
@@ -58,6 +69,7 @@ class SessionController extends Controller {
                 $this->masterData->create('dot_tuyen_sinh', $data);
             }
             Cache::forget('active_session');
+            Cache::forget('all_sessions');
             $this->redirect(url('/admin/master-data/sessions'));
         }
     }
