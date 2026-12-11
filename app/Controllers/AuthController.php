@@ -24,9 +24,16 @@ class AuthController extends Controller
 
     public function login(): void
     {
-        $redirectUrl = !empty($_REQUEST['redirect']) ? $_REQUEST['redirect'] : url('/application/results');
+        $intendedTier = $_REQUEST['he_dao_tao'] ?? ($_SESSION['intended_he_dao_tao'] ?? '');
+        $defaultRedirect = match ($intendedTier) {
+            'thac_si' => url('/profile/thac-si/step1'),
+            'lien_thong' => url('/profile/lien-thong/step1'),
+            default => url('/application/results'),
+        };
+        $redirectUrl = !empty($_REQUEST['redirect']) ? $_REQUEST['redirect'] : $defaultRedirect;
 
         if (!empty($_SESSION['user_id'])) {
+            unset($_SESSION['intended_he_dao_tao']);
             $this->redirect($redirectUrl);
             return;
         }
@@ -103,6 +110,7 @@ class AuthController extends Controller
                 // Log successful login
                 $this->auditService->logLogin($cccd, true);
 
+                unset($_SESSION['intended_he_dao_tao']);
                 $this->redirect($redirectUrl);
             } else {
                 // Record failed attempt in session
@@ -274,7 +282,13 @@ class AuthController extends Controller
                     error_log("Failed to send registration email: " . $e->getMessage());
                 }
 
-                $this->redirect(url('/login?registered=1'));
+                $heDaoTao = trim($_POST['he_dao_tao'] ?? '');
+                if (in_array($heDaoTao, ['thac_si', 'lien_thong'], true)) {
+                    $_SESSION['intended_he_dao_tao'] = $heDaoTao;
+                    $this->redirect(url('/login?registered=1&he_dao_tao=' . urlencode($heDaoTao)));
+                } else {
+                    $this->redirect(url('/login?registered=1'));
+                }
             } else {
                 $this->view('auth/register', ['error' => 'Lỗi hệ thống. Vui lòng thử lại.']);
             }

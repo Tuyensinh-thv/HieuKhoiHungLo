@@ -40,14 +40,14 @@ $currentStep = 2;
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Trường tốt nghiệp đại học <span class="text-hvu-red">*</span></label>
-                            <input type="text" name="truong_tot_nghiep" required value="<?= htmlspecialchars($hoSo['truong_tot_nghiep'] ?? '') ?>"
-                                   placeholder="VD: Trường Đại học Hùng Vương, ĐH Bách Khoa..."
+                            <label for="truong_tot_nghiep" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Trường tốt nghiệp đại học <span class="text-hvu-red" aria-hidden="true">*</span></label>
+                            <input id="truong_tot_nghiep" type="text" name="truong_tot_nghiep" autocomplete="organization" enterkeyhint="next" required value="<?= htmlspecialchars($hoSo['truong_tot_nghiep'] ?? '') ?>"
+                                   placeholder="Nhập tên trường Đại học tốt nghiệp (VD: Trường Đại học Hùng Vương...)"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ngành tốt nghiệp đại học <span class="text-hvu-red">*</span></label>
-                            <input type="text" name="nganh_tot_nghiep" required value="<?= htmlspecialchars($hoSo['nganh_tot_nghiep'] ?? '') ?>"
+                            <label for="nganh_tot_nghiep" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ngành tốt nghiệp đại học <span class="text-hvu-red" aria-hidden="true">*</span></label>
+                            <input id="nganh_tot_nghiep" type="text" name="nganh_tot_nghiep" enterkeyhint="next" required value="<?= htmlspecialchars($hoSo['nganh_tot_nghiep'] ?? '') ?>"
                                    placeholder="VD: Công nghệ thông tin, Sư phạm Toán, Quản trị kinh doanh..."
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>

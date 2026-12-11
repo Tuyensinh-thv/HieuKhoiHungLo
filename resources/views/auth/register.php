@@ -1,4 +1,8 @@
-<?php $title = 'Đăng ký - Tuyển sinh HVU'; include __DIR__ . '/../layouts/header.php'; ?>
+<?php
+$title = 'Đăng ký - Tuyển sinh HVU';
+$heDaoTao = $_GET['he_dao_tao'] ?? ($old['he_dao_tao'] ?? '');
+include __DIR__ . '/../layouts/header.php';
+?>
 
 <div class="flex items-center justify-center py-6 px-4 sm:py-12">
     <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
@@ -12,33 +16,34 @@
 
         <form method="POST" action="<?= url('/register') ?>">
             <?= csrf_field() ?>
+            <input type="hidden" name="he_dao_tao" value="<?= htmlspecialchars($heDaoTao) ?>">
             
             <div class="mb-5">
-                <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
-                    <i class="fas fa-id-card text-hvu-red mr-2"></i> Số CCCD/CMND <span class="text-red-500 ml-1">*</span>
+                <label for="reg-cccd" class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
+                    <i class="fas fa-id-card text-hvu-red mr-2" aria-hidden="true"></i> Số CCCD/CMND <span class="text-red-500 ml-1" aria-hidden="true">*</span>
                 </label>
-                <input type="text" name="cccd" value="<?= htmlspecialchars($old['cccd'] ?? '') ?>" required class="hvu-input" placeholder="Nhập số định danh cá nhân">
+                <input id="reg-cccd" type="text" name="cccd" inputmode="numeric" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" value="<?= htmlspecialchars($old['cccd'] ?? '') ?>" required class="hvu-input" placeholder="Nhập số định danh cá nhân">
             </div>
 
             <div class="mb-5">
-                <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
-                    <i class="fas fa-user text-hvu-red mr-2"></i> Họ và tên <span class="text-red-500 ml-1">*</span>
+                <label for="reg-fullname" class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
+                    <i class="fas fa-user text-hvu-red mr-2" aria-hidden="true"></i> Họ và tên <span class="text-red-500 ml-1" aria-hidden="true">*</span>
                 </label>
-                <input type="text" name="fullname" value="<?= htmlspecialchars($old['fullname'] ?? '') ?>" required class="hvu-input uppercase" placeholder="Nhập họ và tên đầy đủ" oninput="this.value = this.value.toUpperCase();">
+                <input id="reg-fullname" type="text" name="fullname" autocomplete="name" enterkeyhint="next" value="<?= htmlspecialchars($old['fullname'] ?? '') ?>" required class="hvu-input uppercase" placeholder="Nhập họ và tên đầy đủ" oninput="this.value = this.value.toUpperCase();">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 <div>
-                    <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
-                        <i class="fas fa-phone text-hvu-red mr-2"></i> SĐT
+                    <label for="reg-phone" class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
+                        <i class="fas fa-phone text-hvu-red mr-2" aria-hidden="true"></i> SĐT
                     </label>
-                    <input type="text" name="phone" value="<?= htmlspecialchars($old['phone'] ?? '') ?>" class="hvu-input" placeholder="09xxx...">
+                    <input id="reg-phone" type="tel" name="phone" autocomplete="tel" enterkeyhint="next" value="<?= htmlspecialchars($old['phone'] ?? '') ?>" class="hvu-input" placeholder="09xxx...">
                 </div>
                 <div>
-                    <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
-                        <i class="fas fa-envelope text-hvu-red mr-2"></i> Email
+                    <label for="reg-email" class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
+                        <i class="fas fa-envelope text-hvu-red mr-2" aria-hidden="true"></i> Email
                     </label>
-                    <input type="email" name="email" value="<?= htmlspecialchars($old['email'] ?? '') ?>" class="hvu-input" placeholder="example@...">
+                    <input id="reg-email" type="email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" value="<?= htmlspecialchars($old['email'] ?? '') ?>" class="hvu-input" placeholder="example@...">
                 </div>
             </div>
 
