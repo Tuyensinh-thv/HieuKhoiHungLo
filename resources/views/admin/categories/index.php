@@ -65,7 +65,7 @@ ob_start();
 
         <!-- Table Column (Right 8/12) -->
         <div class="lg:col-span-8">
-            <div class="overflow-hidden rounded-xl border border-gray-200 shadow-sm">
+            <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-gray-100 border-b border-gray-200">
                         <tr>

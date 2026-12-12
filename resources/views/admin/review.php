@@ -272,24 +272,24 @@
     </div>
 
     <!-- Submit -->
-    <div class="flex items-center gap-2 lg:gap-3 flex-wrap justify-center">
-        <button type="button" onclick="openReviewModal()" class="px-8 py-3.5 bg-emerald-600 text-white font-medium rounded-xl shadow-xl hover:bg-emerald-700 hover:-translate-y-0.5 transition-all flex items-center text-sm whitespace-nowrap ring-4 ring-emerald-500/10">
+    <div class="flex items-center gap-2 lg:gap-3 flex-wrap justify-center w-full sm:w-auto">
+        <button type="button" onclick="openReviewModal()" class="px-4 sm:px-6 py-2.5 sm:py-3 bg-emerald-600 text-white font-medium rounded-xl shadow-xl hover:bg-emerald-700 hover:-translate-y-0.5 transition-all flex items-center text-xs sm:text-sm whitespace-nowrap ring-4 ring-emerald-500/10">
             Duyệt hồ sơ
         </button>
-        <button type="button" onclick="openEmailModal()" class="px-8 py-3.5 bg-[#0066FF] text-white font-medium rounded-xl shadow-lg hover:bg-blue-700 hover:-translate-y-0.5 transition-all flex items-center text-sm whitespace-nowrap">
+        <button type="button" onclick="openEmailModal()" class="px-4 sm:px-6 py-2.5 sm:py-3 bg-[#0066FF] text-white font-medium rounded-xl shadow-lg hover:bg-blue-700 hover:-translate-y-0.5 transition-all flex items-center text-xs sm:text-sm whitespace-nowrap">
             Gửi email
         </button>
-        <button type="button" onclick="confirmResetReviewStatus()" class="px-8 py-3.5 bg-[#0066FF] text-white font-medium rounded-xl shadow-lg hover:bg-blue-700 hover:-translate-y-0.5 transition-all flex items-center text-sm whitespace-nowrap">
+        <button type="button" onclick="confirmResetReviewStatus()" class="px-4 sm:px-6 py-2.5 sm:py-3 bg-[#0066FF] text-white font-medium rounded-xl shadow-lg hover:bg-blue-700 hover:-translate-y-0.5 transition-all flex items-center text-xs sm:text-sm whitespace-nowrap">
             Hủy duyệt
         </button>
-        <button type="button" onclick="openNoteModal()" class="px-8 py-3.5 bg-amber-500 text-white font-medium rounded-xl shadow-lg hover:bg-amber-600 hover:-translate-y-0.5 transition-all flex items-center text-sm whitespace-nowrap">
+        <button type="button" onclick="openNoteModal()" class="px-4 sm:px-6 py-2.5 sm:py-3 bg-amber-500 text-white font-medium rounded-xl shadow-lg hover:bg-amber-600 hover:-translate-y-0.5 transition-all flex items-center text-xs sm:text-sm whitespace-nowrap">
             Ghi chú
         </button>
 
         <!-- Quick Search CCCD (Refined Outline Style) -->
         <input type="text" placeholder="Tìm CCCD..." 
                id="quickSearchCccdInput"
-               class="py-3.5 bg-white border-2 border-[#0066FF] text-slate-800 placeholder-black font-medium rounded-xl shadow-sm focus:ring-4 focus:ring-blue-500/10 transition-all outline-none text-sm w-32 text-center"
+               class="py-2.5 sm:py-3 bg-white border-2 border-[#0066FF] text-slate-800 placeholder-black font-medium rounded-xl shadow-sm focus:ring-4 focus:ring-blue-500/10 transition-all outline-none text-xs sm:text-sm w-full sm:w-32 text-center"
                onkeydown="if(event.key === 'Enter') { event.preventDefault(); searchCandidateByCCCD(this.value); }">
 
         <!-- Zalo Button -->

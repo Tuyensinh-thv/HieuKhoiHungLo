@@ -76,8 +76,12 @@
         <div class="container mx-auto px-4 py-3">
             <div class="flex justify-between items-center">
                 <!-- Logo -->
-                <a href="<?= url('/') ?>" class="flex items-center space-x-3">
-                    <img loading="lazy" src="<?= url('/assets/img/Logo.png') ?>" alt="Logo HVU" class="h-10 md:h-12">
+                <a href="<?= url('/') ?>" class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                    <img loading="lazy" src="<?= url('/assets/img/Logo.png') ?>" alt="Logo HVU" class="h-9 sm:h-10 md:h-12 flex-shrink-0">
+                    <div class="md:hidden min-w-0">
+                        <p class="text-xs font-bold text-hvu-red uppercase leading-tight truncate">Đại học Hùng Vương</p>
+                        <p class="text-[10px] text-gray-500 leading-tight truncate">Cổng Tuyển sinh THV</p>
+                    </div>
                     <div class="hidden md:block">
                         <h1 class="text-lg md:text-xl font-bold text-hvu-red uppercase leading-tight">Trường Đại học Hùng Vương - Mã trường THV</h1>
                         <p class="text-xs md:text-sm text-gray-600">Cổng Thông tin tuyển sinh</p>
@@ -118,7 +122,7 @@
                                 <span id="notification-badge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
                             </button>
                             <!-- Dropdown -->
-                            <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-100 z-50 max-h-96 overflow-hidden">
+                            <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-sm bg-white rounded-xl shadow-xl border border-gray-100 z-50 max-h-96 overflow-hidden">
                                 <div class="px-4 py-3 bg-white border-b">
                                     <div class="flex justify-between items-center mb-3">
                                         <span class="text-xl font-bold text-gray-900 tracking-tight">Thông báo</span>

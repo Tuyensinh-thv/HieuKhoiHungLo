@@ -35,7 +35,7 @@ ob_start();
                 </button>
             </div>
             
-            <div class="p-0">
+            <div class="p-0 overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">

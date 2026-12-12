@@ -76,7 +76,7 @@
     </form>
 
     <!-- Logs Table -->
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-x-auto">
         <table class="w-full text-left">
             <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>

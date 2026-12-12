@@ -84,24 +84,24 @@ if (isset($stepStatus)) {
         <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-red-950 rounded-full blur-3xl opacity-30"></div>
 
         <!-- Tier Tabs Navigation -->
-        <div class="container mx-auto px-4 pt-6 md:pt-8 relative z-20">
+        <div class="container mx-auto px-4 pt-5 md:pt-8 relative z-20">
             <div class="flex flex-wrap gap-2 md:gap-3">
                 <button @click="activeTab = 'dh'"
-                    :class="activeTab === 'dh' ? 'bg-white text-red-800 shadow-xl shadow-black/20 scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
-                    class="flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2.5 md:py-3 rounded-xl font-bold text-xs md:text-sm transition-all duration-300 transform">
-                    <i class="fas fa-university text-sm md:text-base"></i>
+                    :class="activeTab === 'dh' ? 'bg-white text-red-800 shadow-xl shadow-black/20 md:scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
+                    class="flex items-center gap-1.5 md:gap-3 px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all duration-300 transform">
+                    <i class="fas fa-university text-xs md:text-base"></i>
                     <span>ĐẠI HỌC CHÍNH QUY</span>
                 </button>
                 <button @click="activeTab = 'lt'"
-                    :class="activeTab === 'lt' ? 'bg-white text-emerald-700 shadow-xl shadow-black/20 scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
-                    class="flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2.5 md:py-3 rounded-xl font-bold text-xs md:text-sm transition-all duration-300 transform">
-                    <i class="fas fa-exchange-alt text-sm md:text-base"></i>
+                    :class="activeTab === 'lt' ? 'bg-white text-emerald-700 shadow-xl shadow-black/20 md:scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
+                    class="flex items-center gap-1.5 md:gap-3 px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all duration-300 transform">
+                    <i class="fas fa-exchange-alt text-xs md:text-base"></i>
                     <span>LIÊN THÔNG VLVH</span>
                 </button>
                 <button @click="activeTab = 'ts'"
-                    :class="activeTab === 'ts' ? 'bg-white text-blue-700 shadow-xl shadow-black/20 scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
-                    class="flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2.5 md:py-3 rounded-xl font-bold text-xs md:text-sm transition-all duration-300 transform">
-                    <i class="fas fa-user-graduate text-sm md:text-base"></i>
+                    :class="activeTab === 'ts' ? 'bg-white text-blue-700 shadow-xl shadow-black/20 md:scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
+                    class="flex items-center gap-1.5 md:gap-3 px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all duration-300 transform">
+                    <i class="fas fa-user-graduate text-xs md:text-base"></i>
                     <span>THẠC SĨ <?= date('Y') ?></span>
                 </button>
             </div>
@@ -243,9 +243,9 @@ if (isset($stepStatus)) {
     </div>
 
     <!-- Mobile Video Section -->
-    <div class="md:hidden relative bg-gradient-to-b from-red-800 to-gray-50 px-4 pt-2 pb-10">
+    <div class="md:hidden relative bg-gradient-to-b from-red-800 to-gray-50 px-4 pt-2 pb-12 overflow-hidden">
         <div class="relative z-10">
-            <div class="relative bg-white/10 backdrop-blur-xl border border-white/20 p-2 rounded-[1.5rem] shadow-2xl transform rotate-2 active:rotate-0 transition duration-500">
+            <div class="relative bg-white/10 backdrop-blur-xl border border-white/20 p-2 rounded-[1.5rem] shadow-2xl transform sm:rotate-2 active:rotate-0 transition duration-500">
                 <div class="relative w-full rounded-[1.5rem] overflow-hidden" style="aspect-ratio: 16/9;">
                     <iframe
                         class="absolute top-0 left-0 w-full h-full"
@@ -257,7 +257,7 @@ if (isset($stepStatus)) {
                     </iframe>
                 </div>
             </div>
-            <div class="absolute -bottom-5 left-2 bg-white p-3 rounded-xl shadow-xl flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+            <div class="absolute -bottom-5 left-2 right-2 sm:right-auto bg-white p-3 rounded-xl shadow-xl flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
                 <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: #BE1E2D; color: #ffd700; font-size: 1rem;">
                     <i class="fas fa-bullhorn"></i>
                 </div>

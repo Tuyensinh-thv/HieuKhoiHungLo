@@ -32,7 +32,7 @@ include __DIR__ . '/../layouts/header.php';
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-hvu-red bg-red-50 px-2 py-0.5 rounded">Hệ Chính quy</span>
-                            <h3 class="text-sm sm:text-base font-black text-gray-900 leading-tight whitespace-nowrap">Đại học chính quy</h3>
+                            <h3 class="text-sm sm:text-base font-black text-gray-900 leading-tight md:whitespace-nowrap">Đại học chính quy</h3>
                         </div>
                     </div>
                     <p class="text-xs text-gray-500 mb-2.5 sm:mb-3 leading-relaxed">
@@ -45,7 +45,7 @@ include __DIR__ . '/../layouts/header.php';
                     </ul>
                 </div>
                 <a href="<?= url('/profile/step1') ?>" 
-                   class="inline-flex items-center justify-center w-full px-3 py-2.5 bg-hvu-red text-white rounded-xl text-xs sm:text-[13px] font-bold uppercase tracking-wide whitespace-nowrap hover:bg-red-700 shadow-md shadow-red-200 transition">
+                   class="inline-flex items-center justify-center w-full px-3 py-2.5 bg-hvu-red text-white rounded-xl text-xs sm:text-[13px] font-bold uppercase tracking-wide md:whitespace-nowrap hover:bg-red-700 shadow-md shadow-red-200 transition">
                     Tiếp tục hồ sơ ĐH <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
                 </a>
             </div>
@@ -62,7 +62,7 @@ include __DIR__ . '/../layouts/header.php';
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Hệ VLVH</span>
-                            <h3 class="text-sm sm:text-base font-black text-gray-900 leading-tight whitespace-nowrap">Đại học Liên thông</h3>
+                            <h3 class="text-sm sm:text-base font-black text-gray-900 leading-tight md:whitespace-nowrap">Đại học Liên thông</h3>
                         </div>
                     </div>
                     <p class="text-xs text-gray-500 mb-2.5 sm:mb-3 leading-relaxed">
@@ -75,7 +75,7 @@ include __DIR__ . '/../layouts/header.php';
                     </ul>
                 </div>
                 <a href="<?= url('/profile/lien-thong/step1') ?>" 
-                   class="inline-flex items-center justify-center w-full px-3 py-2.5 bg-emerald-600 text-white rounded-xl text-xs sm:text-[13px] font-bold uppercase tracking-wide whitespace-nowrap hover:bg-emerald-700 shadow-md shadow-emerald-200 transition">
+                   class="inline-flex items-center justify-center w-full px-3 py-2.5 bg-emerald-600 text-white rounded-xl text-xs sm:text-[13px] font-bold uppercase tracking-wide md:whitespace-nowrap hover:bg-emerald-700 shadow-md shadow-emerald-200 transition">
                     Đăng ký Liên thông <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
                 </a>
             </div>
@@ -92,7 +92,7 @@ include __DIR__ . '/../layouts/header.php';
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Sau đại học</span>
-                            <h3 class="text-sm sm:text-base font-black text-gray-900 leading-tight whitespace-nowrap">Tuyển sinh Thạc sĩ</h3>
+                            <h3 class="text-sm sm:text-base font-black text-gray-900 leading-tight md:whitespace-nowrap">Tuyển sinh Thạc sĩ</h3>
                         </div>
                     </div>
                     <p class="text-xs text-gray-500 mb-2.5 sm:mb-3 leading-relaxed">
@@ -105,7 +105,7 @@ include __DIR__ . '/../layouts/header.php';
                     </ul>
                 </div>
                 <a href="<?= url('/profile/thac-si/step1') ?>" 
-                   class="inline-flex items-center justify-center w-full px-3 py-2.5 bg-blue-600 text-white rounded-xl text-xs sm:text-[13px] font-bold uppercase tracking-wide whitespace-nowrap hover:bg-blue-700 shadow-md shadow-blue-200 transition">
+                   class="inline-flex items-center justify-center w-full px-3 py-2.5 bg-blue-600 text-white rounded-xl text-xs sm:text-[13px] font-bold uppercase tracking-wide md:whitespace-nowrap hover:bg-blue-700 shadow-md shadow-blue-200 transition">
                     Đăng ký Thạc sĩ <i class="fas fa-arrow-right ml-1.5 text-xs"></i>
                 </a>
             </div>

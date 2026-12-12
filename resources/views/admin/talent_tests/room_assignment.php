@@ -128,7 +128,7 @@
                 <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
             </div>
 
-            <div class="overflow-y-auto flex-1 p-0">
+            <div class="overflow-auto flex-1 p-0">
                 <table class="w-full text-left text-sm">
                     <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 z-10 shadow-sm">
                         <tr>
