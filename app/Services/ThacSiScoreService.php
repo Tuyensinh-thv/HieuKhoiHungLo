@@ -45,4 +45,15 @@ class ThacSiScoreService
             'diem_xet_tuyen' => $total,
         ];
     }
+
+    /**
+     * Quy đổi tham chiếu điểm TBC toàn khóa từ Thang 4 sang Thang 10
+     */
+    public static function convertGpa4To10(float $gpa4): float
+    {
+        if ($gpa4 <= 0) {
+            return 0.0;
+        }
+        return min(10.0, round($gpa4 * 2.5, 2));
+    }
 }

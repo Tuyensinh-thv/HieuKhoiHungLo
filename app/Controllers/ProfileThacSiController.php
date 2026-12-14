@@ -125,14 +125,20 @@ class ProfileThacSiController extends Controller
             if (!in_array($loaiNganh, ['nganh_dung', 'nganh_gan', 'nganh_khac'])) {
                 $loaiNganh = 'nganh_dung';
             }
+            $diemThang4 = isset($_POST['diem_tb_thang_4']) && $_POST['diem_tb_thang_4'] !== '' ? floatval($_POST['diem_tb_thang_4']) : null;
+            $diemThang10 = floatval($_POST['diem_tb_toan_khoa'] ?? 0);
+            if ($diemThang10 <= 0 && $diemThang4 !== null && $diemThang4 > 0) {
+                $diemThang10 = ThacSiScoreService::convertGpa4To10($diemThang4);
+            }
+
             $saveData = array_merge($hoSo ?: ['so_cccd' => $this->user['so_cccd']], [
                 'truong_tot_nghiep' => trim($_POST['truong_tot_nghiep'] ?? ''),
                 'nganh_tot_nghiep' => trim($_POST['nganh_tot_nghiep'] ?? ''),
                 'he_dao_tao_dh' => trim($_POST['he_dao_tao_dh'] ?? 'Chính quy'),
                 'nam_tot_nghiep' => intval($_POST['nam_tot_nghiep'] ?? date('Y')),
                 'loai_tot_nghiep' => $_POST['loai_tot_nghiep'] ?? 'Khá',
-                'diem_tb_toan_khoa' => floatval($_POST['diem_tb_toan_khoa'] ?? 0),
-                'diem_tb_thang_4' => isset($_POST['diem_tb_thang_4']) && $_POST['diem_tb_thang_4'] !== '' ? floatval($_POST['diem_tb_thang_4']) : null,
+                'diem_tb_toan_khoa' => $diemThang10,
+                'diem_tb_thang_4' => $diemThang4,
                 'loai_nganh_tot_nghiep' => $loaiNganh,
                 'can_hoc_bo_sung' => ($loaiNganh !== 'nganh_dung') || ($hoSo['can_hoc_bo_sung'] ?? false),
             ]);

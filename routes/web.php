@@ -187,6 +187,10 @@ $router->group(['middleware' => 'auth'], function ($router) {
     $router->get('/admin/thac-si/export-decision', 'Admin\ThacSiController@exportDecision');
     $router->get('/admin/thac-si/export-bskt', 'Admin\ThacSiController@exportBskt');
     $router->get('/admin/thac-si/export-summary', 'Admin\ThacSiController@exportSummary');
+    $router->get('/admin/thac-si/b1-exam', 'Admin\ThacSiController@b1Exam');
+    $router->post('/admin/thac-si/b1-exam/save', 'Admin\ThacSiController@saveB1Scores');
+    $router->post('/admin/thac-si/b1-exam/import', 'Admin\ThacSiController@importB1Scores');
+    $router->get('/admin/thac-si/b1-exam/template', 'Admin\ThacSiController@downloadB1Template');
     $router->get('/admin/master-data/chuyen-nganh-thac-si', 'Admin\ChuyenNganhThacSiController@index');
     $router->post('/admin/master-data/chuyen-nganh-thac-si', 'Admin\ChuyenNganhThacSiController@index');
     $router->get('/admin/candidate-management', 'CandidateController@index');

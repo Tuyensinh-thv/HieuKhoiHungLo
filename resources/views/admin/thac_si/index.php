@@ -25,6 +25,9 @@ include __DIR__ . '/../layouts/admin.php';
             ]));
             $qsSuffix = $qs ? '?' . $qs : '';
             ?>
+            <a href="<?= url('/admin/thac-si/b1-exam' . $qsSuffix) ?>" class="inline-flex items-center px-3 py-2 bg-blue-600 text-white rounded-md text-xs font-semibold hover:bg-blue-700 transition shadow-sm">
+                <i class="fas fa-language mr-1.5"></i> Thi ĐGNL B1
+            </a>
             <a href="<?= url('/admin/thac-si/export-bskt' . $qsSuffix) ?>" target="_blank" class="inline-flex items-center px-3 py-2 bg-amber-600 text-white rounded-md text-xs font-semibold hover:bg-amber-700 transition shadow-sm">
                 <i class="fas fa-book-open mr-1.5"></i> DS học BSKT
             </a>

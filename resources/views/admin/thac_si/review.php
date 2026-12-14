@@ -50,8 +50,22 @@ include __DIR__ . '/../layouts/admin.php';
                     <div><span class="text-gray-500">Ngành tốt nghiệp:</span> <strong class="text-gray-900"><?= htmlspecialchars($hoSo['nganh_tot_nghiep']) ?></strong></div>
                     <div><span class="text-gray-500">Hệ đào tạo:</span> <span class="text-gray-900"><?= htmlspecialchars($hoSo['he_dao_tao_dh']) ?></span></div>
                     <div><span class="text-gray-500">Xếp loại:</span> <span class="text-gray-900"><?= htmlspecialchars($hoSo['loai_tot_nghiep']) ?></span> (Năm <?= $hoSo['nam_tot_nghiep'] ?>)</div>
-                    <div><span class="text-gray-500">Điểm ĐH toàn khóa:</span> <strong class="text-indigo-700 text-sm"><?= number_format($hoSo['diem_tb_toan_khoa'], 2) ?></strong></div>
-                    <div><span class="text-gray-500">Điểm NN quy đổi:</span> <strong class="text-indigo-700 text-sm"><?= number_format($hoSo['diem_nn_quy_doi'], 2) ?></strong></div>
+                    <div>
+                        <span class="text-gray-500">Điểm ĐH toàn khóa:</span>
+                        <strong class="text-indigo-700 text-sm"><?= number_format($hoSo['diem_tb_toan_khoa'], 2) ?>/10</strong>
+                        <?php if (!empty($hoSo['diem_tb_thang_4'])): ?>
+                            <span class="text-gray-500 ml-1">(Thang 4: <strong><?= number_format($hoSo['diem_tb_thang_4'], 2) ?></strong>)</span>
+                        <?php endif; ?>
+                    </div>
+                    <div>
+                        <span class="text-gray-500">Điểm NN quy đổi:</span>
+                        <strong class="text-indigo-700 text-sm"><?= number_format($hoSo['diem_nn_quy_doi'], 2) ?></strong>
+                        <?php if (!empty($hoSo['dang_ky_thi_b1'])): ?>
+                            <span class="ml-1 inline-flex px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-semibold">ĐK thi B1 HVU</span>
+                        <?php elseif (!empty($hoSo['loai_chung_chi_nn'])): ?>
+                            <span class="text-gray-500 ml-1">(<?= htmlspecialchars($hoSo['loai_chung_chi_nn']) ?>: <?= htmlspecialchars($hoSo['diem_chung_chi_nn'] ?? '') ?>)</span>
+                        <?php endif; ?>
+                    </div>
                     <div><span class="text-gray-500">Điểm ưu tiên:</span> <strong class="text-indigo-700 text-sm">+<?= number_format($hoSo['diem_uu_tien'], 2) ?></strong></div>
                     <div><span class="text-gray-500">Tổng điểm xét tuyển ThS:</span> <strong class="text-rose-600 text-base"><?= number_format($hoSo['diem_xet_tuyen'], 2) ?></strong></div>
                 </div>

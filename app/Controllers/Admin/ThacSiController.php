@@ -410,4 +410,254 @@ class ThacSiController extends Controller
         fclose($out);
         exit;
     }
+
+    /**
+     * Màn hình Quản lý Danh sách thi ĐGNL Tiếng Anh B1 & Nhập điểm hàng loạt
+     */
+    public function b1Exam()
+    {
+        $selectedCn = $_GET['chuyen_nganh'] ?? '';
+        $dotId = !empty($_GET['dot_id']) ? intval($_GET['dot_id']) : null;
+        $scope = $_GET['scope'] ?? 'registered'; // registered | all_non_exempt
+        $keyword = trim($_GET['keyword'] ?? '');
+
+        $db = Database::getInstance()->getConnection();
+        $where = ["COALESCE(hs.dien_mien_ngoai_ngu, FALSE) = FALSE"];
+        $params = [];
+
+        if ($scope === 'registered') {
+            $where[] = "(hs.dang_ky_thi_b1 IS TRUE OR hs.loai_chung_chi_nn = 'ĐGNL B1 HVU')";
+        }
+        if (!empty($selectedCn)) {
+            $where[] = "hs.chuyen_nganh_dang_ky = :cn";
+            $params[':cn'] = $selectedCn;
+        }
+        if ($dotId) {
+            $where[] = "hs.dot_tuyen_sinh_id = :dot_id";
+            $params[':dot_id'] = $dotId;
+        }
+        if (!empty($keyword)) {
+            $where[] = "(ts.ho_va_ten ILIKE :kw OR hs.so_cccd ILIKE :kw)";
+            $params[':kw'] = '%' . $keyword . '%';
+        }
+
+        $stmt = $db->prepare("
+            SELECT hs.*, ts.ho_va_ten, ts.ngay_sinh, ts.dien_thoai, ts.email, cn.ten_chuyen_nganh
+            FROM ho_so_thac_si hs
+            JOIN thi_sinh ts ON hs.so_cccd = ts.so_cccd
+            LEFT JOIN dm_chuyen_nganh_thac_si cn ON hs.chuyen_nganh_dang_ky = cn.ma_chuyen_nganh
+            WHERE " . implode(' AND ', $where) . "
+            ORDER BY hs.chuyen_nganh_dang_ky ASC, ts.ho_va_ten ASC
+        ");
+        $stmt->execute($params);
+        $candidates = $stmt->fetchAll();
+
+        $chuyenNganhs = (new ChuyenNganhThacSi())->getAllActive();
+        $sessions = $db->query("SELECT id, ten_dot FROM dot_tuyen_sinh ORDER BY id DESC")->fetchAll();
+
+        $this->view('admin/thac_si/b1_exam', [
+            'candidates' => $candidates,
+            'chuyenNganhs' => $chuyenNganhs,
+            'sessions' => $sessions,
+            'filters' => [
+                'chuyen_nganh' => $selectedCn,
+                'dot_id' => $dotId,
+                'scope' => $scope,
+                'keyword' => $keyword,
+            ],
+        ]);
+    }
+
+    /**
+     * Lưu điểm thi ĐGNL B1 nhập trực tiếp và tự động tính lại Điểm xét tuyển
+     */
+    public function saveB1Scores()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect(url('/admin/thac-si/b1-exam'));
+            return;
+        }
+        $this->validateCsrf();
+
+        $scores = $_POST['scores'] ?? [];
+        $examDate = !empty($_POST['ngay_thi']) ? $_POST['ngay_thi'] : date('Y-m-d');
+        $db = Database::getInstance()->getConnection();
+
+        $stmtFetch = $db->prepare("SELECT id, diem_tb_toan_khoa, diem_uu_tien FROM ho_so_thac_si WHERE id = ?");
+        $stmtUpdate = $db->prepare("
+            UPDATE ho_so_thac_si SET
+                loai_chung_chi_nn = 'ĐGNL B1 HVU',
+                diem_chung_chi_nn = :raw_score,
+                ngay_cap_chung_chi = :exam_date,
+                diem_nn_quy_doi = :nn_score,
+                diem_xet_tuyen = :dxt,
+                updated_at = NOW()
+            WHERE id = :id
+        ");
+
+        $updated = 0;
+        $db->beginTransaction();
+        try {
+            foreach ($scores as $id => $row) {
+                $rawScore = trim((string)($row['raw'] ?? ''));
+                $customConverted = trim((string)($row['converted'] ?? ''));
+                if ($rawScore === '' && $customConverted === '') {
+                    continue;
+                }
+
+                $id = intval($id);
+                $stmtFetch->execute([$id]);
+                $hs = $stmtFetch->fetch();
+                if (!$hs) {
+                    continue;
+                }
+
+                $nnScore = ($customConverted !== '')
+                    ? min(10.0, max(0.0, round(floatval(str_replace(',', '.', $customConverted)), 2)))
+                    : \App\Services\NgoaiNguConverterService::convertToScore('ĐGNL B1 HVU', $rawScore);
+
+                $calc = \App\Services\ThacSiScoreService::calculateScore(
+                    floatval($hs['diem_tb_toan_khoa'] ?? 0),
+                    $nnScore,
+                    floatval($hs['diem_uu_tien'] ?? 0)
+                );
+
+                $stmtUpdate->execute([
+                    ':id' => $id,
+                    ':raw_score' => $rawScore !== '' ? $rawScore : (string)$nnScore,
+                    ':exam_date' => $examDate,
+                    ':nn_score' => $nnScore,
+                    ':dxt' => $calc['diem_xet_tuyen'],
+                ]);
+                $updated++;
+            }
+            $db->commit();
+            $_SESSION['flash_message'] = "Đã cập nhật điểm ĐGNL B1 & tính lại điểm xét tuyển cho {$updated} học viên.";
+        } catch (\Throwable $e) {
+            $db->rollBack();
+            $_SESSION['flash_error'] = 'Lỗi khi lưu điểm B1: ' . $e->getMessage();
+        }
+
+        $this->redirect(url('/admin/thac-si/b1-exam'));
+    }
+
+    /**
+     * Tải mẫu CSV danh sách thí sinh đăng ký thi B1 để nhập điểm
+     */
+    public function downloadB1Template()
+    {
+        $db = Database::getInstance()->getConnection();
+        $rows = $db->query("
+            SELECT hs.so_cccd, ts.ho_va_ten, hs.chuyen_nganh_dang_ky, cn.ten_chuyen_nganh,
+                   hs.diem_chung_chi_nn, hs.diem_nn_quy_doi
+            FROM ho_so_thac_si hs
+            JOIN thi_sinh ts ON hs.so_cccd = ts.so_cccd
+            LEFT JOIN dm_chuyen_nganh_thac_si cn ON hs.chuyen_nganh_dang_ky = cn.ma_chuyen_nganh
+            WHERE COALESCE(hs.dien_mien_ngoai_ngu, FALSE) = FALSE
+              AND (hs.dang_ky_thi_b1 IS TRUE OR hs.loai_chung_chi_nn = 'ĐGNL B1 HVU')
+            ORDER BY hs.chuyen_nganh_dang_ky ASC, ts.ho_va_ten ASC
+        ")->fetchAll();
+
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="mau_nhap_diem_b1_thac_si_' . date('Ymd') . '.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['STT', 'Số CCCD', 'Họ và tên', 'Mã chuyên ngành', 'Tên chuyên ngành', 'Điểm thi B1 (0-10 hoặc Đạt/Không đạt)', 'Điểm quy đổi (tùy chọn)']);
+        foreach ($rows as $i => $r) {
+            fputcsv($out, [
+                $i + 1,
+                "'" . $r['so_cccd'],
+                $r['ho_va_ten'],
+                $r['chuyen_nganh_dang_ky'],
+                $r['ten_chuyen_nganh'] ?? '',
+                $r['diem_chung_chi_nn'] ?? '',
+                $r['diem_nn_quy_doi'] ?? '',
+            ]);
+        }
+        fclose($out);
+        exit;
+    }
+
+    /**
+     * Import điểm thi B1 hàng loạt từ Excel (.xlsx/.xls) hoặc CSV
+     */
+    public function importB1Scores()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_FILES['b1_file']['tmp_name'])) {
+            $_SESSION['flash_error'] = 'Vui lòng chọn tệp Excel hoặc CSV hợp lệ.';
+            $this->redirect(url('/admin/thac-si/b1-exam'));
+            return;
+        }
+        $this->validateCsrf();
+
+        $examDate = !empty($_POST['ngay_thi']) ? $_POST['ngay_thi'] : date('Y-m-d');
+        $db = Database::getInstance()->getConnection();
+
+        try {
+            $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($_FILES['b1_file']['tmp_name']);
+            $rows = $spreadsheet->getActiveSheet()->toArray();
+
+            $stmtFind = $db->prepare("SELECT id, diem_tb_toan_khoa, diem_uu_tien FROM ho_so_thac_si WHERE so_cccd = ? ORDER BY id DESC LIMIT 1");
+            $stmtUpdate = $db->prepare("
+                UPDATE ho_so_thac_si SET
+                    loai_chung_chi_nn = 'ĐGNL B1 HVU',
+                    diem_chung_chi_nn = :raw_score,
+                    ngay_cap_chung_chi = :exam_date,
+                    diem_nn_quy_doi = :nn_score,
+                    diem_xet_tuyen = :dxt,
+                    updated_at = NOW()
+                WHERE id = :id
+            ");
+
+            $updated = 0;
+            $skipped = 0;
+            $db->beginTransaction();
+
+            for ($i = 1; $i < count($rows); $i++) {
+                $cccd = ltrim(trim((string)($rows[$i][1] ?? '')), "'");
+                $rawScore = trim((string)($rows[$i][5] ?? ''));
+                $customConverted = trim((string)($rows[$i][6] ?? ''));
+
+                if ($cccd === '' || ($rawScore === '' && $customConverted === '')) {
+                    continue;
+                }
+
+                $stmtFind->execute([$cccd]);
+                $hs = $stmtFind->fetch();
+                if (!$hs) {
+                    $skipped++;
+                    continue;
+                }
+
+                $nnScore = ($customConverted !== '')
+                    ? min(10.0, max(0.0, round(floatval(str_replace(',', '.', $customConverted)), 2)))
+                    : \App\Services\NgoaiNguConverterService::convertToScore('ĐGNL B1 HVU', $rawScore);
+
+                $calc = \App\Services\ThacSiScoreService::calculateScore(
+                    floatval($hs['diem_tb_toan_khoa'] ?? 0),
+                    $nnScore,
+                    floatval($hs['diem_uu_tien'] ?? 0)
+                );
+
+                $stmtUpdate->execute([
+                    ':id' => $hs['id'],
+                    ':raw_score' => $rawScore !== '' ? $rawScore : (string)$nnScore,
+                    ':exam_date' => $examDate,
+                    ':nn_score' => $nnScore,
+                    ':dxt' => $calc['diem_xet_tuyen'],
+                ]);
+                $updated++;
+            }
+
+            $db->commit();
+            $_SESSION['flash_message'] = "Import thành công {$updated} thí sinh (bỏ qua {$skipped} CCCD không khớp).";
+        } catch (\Throwable $e) {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+            $_SESSION['flash_error'] = 'Lỗi đọc tệp Import: ' . $e->getMessage();
+        }
+
+        $this->redirect(url('/admin/thac-si/b1-exam'));
+    }
 }

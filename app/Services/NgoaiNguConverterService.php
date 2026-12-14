@@ -49,6 +49,7 @@ class NgoaiNguConverterService
                 return 4.0;
 
             case 'TOEFL_IBT':
+            case 'TOEFL IBT':
                 $tScore = intval($val);
                 if ($tScore >= 95) return 10.0;
                 if ($tScore >= 80) return 9.0;
@@ -56,6 +57,14 @@ class NgoaiNguConverterService
                 if ($tScore >= 60) return 7.0;
                 if ($tScore >= 45) return 5.0;
                 return 4.0;
+
+            case 'ĐGNL B1 HVU':
+            case 'DGNL B1 HVU':
+            case 'B1 HVU':
+                if (stripos($val, 'không đạt') !== false || stripos($val, 'khong dat') !== false) return 0.0;
+                if (stripos($val, 'đạt') !== false || stripos($val, 'dat') !== false) return 5.0;
+                $num = floatval(str_replace(',', '.', $val));
+                return ($num >= 0 && $num <= 10) ? round($num, 2) : 5.0;
 
             default:
                 // Nếu thí sinh tốt nghiệp ĐH ngành ngôn ngữ hoặc có văn bằng 2 ngôn ngữ
