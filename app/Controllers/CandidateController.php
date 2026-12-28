@@ -778,12 +778,11 @@ class CandidateController extends Controller
                 // Send Email Notification
                 if (!empty($candidate['email'])) {
                     $mailer = new \App\Services\MailerService();
-                    $subject = "Thông báo thay đổi mật khẩu - Hệ thống Tuyển sinh";
-                    $body = "Chào bạn <b>{$candidate['ho_va_ten']}</b>,<br><br>
-                            Người quản trị đã thay đổi mật khẩu đăng nhập của bạn trên hệ thống Tuyển sinh.<br>
-                            Mật khẩu mới của bạn là: <b style='color: #0066FF; font-size: 1.2em;'>{$newPassword}</b><br><br>
-                            Vui lòng sử dụng mật khẩu này để đăng nhập và đổi lại mật khẩu cá nhân sau khi truy cập.<br>
-                            Trân trọng!";
+                    $subject = "[HVU] Thông báo cấp lại mật khẩu tài khoản Tuyển sinh";
+                    $body = $this->buildAdminResetPasswordEmailHtml(
+                        (string)($candidate['ho_va_ten'] ?? ''),
+                        (string)$newPassword
+                    );
                     
                     $mailer->enqueue($candidate['email'], $subject, $body, true, 'system');
                 }
@@ -1676,12 +1675,11 @@ class CandidateController extends Controller
             // Send Email
             if (!empty($candidate['email'])) {
                 $mailer = new \App\Services\MailerService();
-                $subject = "ThÃ´ng bÃ¡o thay Ä‘á»•i máº­t kháº©u - Há»‡ thá»‘ng Tuyá»ƒn sinh";
-                $body = "ChÃ o báº¡n <b>{$candidate['ho_va_ten']}</b>,<br><br>
-                        NgÆ°á»i quáº£n trá»‹ Ä‘Ã£ thay Ä‘á»•i máº­t kháº©u Ä‘Äƒng nháº­p cá»§a báº¡n trÃªn há»‡ thá»‘ng Tuyá»ƒn sinh.<br>
-                        Máº­t kháº©u má»›i cá»§a báº¡n lÃ : <b style='color: #0066FF; font-size: 1.2em;'>{$newPassword}</b><br><br>
-                        Vui lÃ²ng sá»­ dá»¥ng máº­t kháº©u nÃ y Ä‘á»ƒ Ä‘Äƒng nháº­p vÃ  Ä‘á»•i láº¡i máº­t kháº©u cÃ¡ nhÃ¢n sau khi truy cáº­p.<br>
-                        TrÃ¢n trá»ng!";
+                $subject = "[HVU] Thông báo cấp lại mật khẩu tài khoản Tuyển sinh";
+                $body = $this->buildAdminResetPasswordEmailHtml(
+                    (string)($candidate['ho_va_ten'] ?? ''),
+                    (string)$newPassword
+                );
                 
                 $mailer->enqueue($candidate['email'], $subject, $body, true, 'system');
             }
@@ -3073,5 +3071,40 @@ class CandidateController extends Controller
             }
             $this->redirect($redirectTo . '?error=' . urlencode($e->getMessage()));
         }
+    }
+
+    /**
+     * Build responsive HTML email body when an administrator resets a candidate password.
+     */
+    private function buildAdminResetPasswordEmailHtml(string $hoTen, string $newPassword): string {
+        $safeName = htmlspecialchars($hoTen !== '' ? $hoTen : 'Thí sinh', ENT_QUOTES, 'UTF-8');
+        $safePass = htmlspecialchars($newPassword, ENT_QUOTES, 'UTF-8');
+        $loginUrl = htmlspecialchars(url('/login', true), ENT_QUOTES, 'UTF-8');
+        $year = max((int)date('Y'), 2027);
+
+        return '<div style="margin:0;padding:16px;background-color:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.6;">'
+            . '<div style="max-width:600px;margin:0 auto;background-color:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">'
+            . '<div style="background-color:#b91c1c;padding:24px 20px;text-align:center;">'
+            . '<p style="margin:0 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#fecaca;font-weight:bold;">Cổng Thông Tin Tuyển Sinh • Năm ' . $year . '</p>'
+            . '<h1 style="margin:0;font-size:20px;line-height:1.3;color:#ffffff;">Cấp Lại Mật Khẩu Đăng Nhập</h1>'
+            . '</div>'
+            . '<div style="padding:24px 20px;">'
+            . '<p style="margin:0 0 14px;font-size:15px;">Xin chào <strong>' . $safeName . '</strong>,</p>'
+            . '<p style="margin:0 0 16px;font-size:14px;color:#374151;">Quản trị viên Hệ thống Tuyển sinh Trường Đại học Hùng Vương đã cấp lại mật khẩu đăng nhập cho tài khoản của bạn.</p>'
+            . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;margin:16px 0;">'
+            . '<tr><td style="padding:16px;text-align:center;">'
+            . '<div style="font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Mật khẩu đăng nhập mới</div>'
+            . '<div style="font-size:22px;font-weight:bold;color:#b91c1c;font-family:Consolas,Monaco,monospace;letter-spacing:2px;">' . $safePass . '</div>'
+            . '</td></tr></table>'
+            . '<p style="margin:0 0 18px;font-size:14px;color:#374151;">Vui lòng sử dụng mật khẩu trên để đăng nhập và <strong>đổi lại mật khẩu cá nhân</strong> ngay sau khi truy cập để bảo mật tài khoản.</p>'
+            . '<div style="text-align:center;margin:22px 0;">'
+            . '<a href="' . $loginUrl . '" style="display:inline-block;background-color:#b91c1c;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 26px;border-radius:8px;">Đăng nhập Cổng Tuyển sinh</a>'
+            . '</div>'
+            . '<p style="margin:0;font-size:13px;color:#6b7280;">Nếu bạn cần hỗ trợ, vui lòng liên hệ Hotline <strong>0866 993 468</strong> hoặc email <strong>tuyensinh@hvu.edu.vn</strong>.</p>'
+            . '</div>'
+            . '<div style="background-color:#f9fafb;padding:16px 20px;border-top:1px solid #e5e7eb;text-align:center;font-size:12px;color:#6b7280;">'
+            . '<div><strong>Trường Đại học Hùng Vương</strong> • Mã trường: THV</div>'
+            . '<div style="margin-top:4px;">Phường Nông Trang, tỉnh Phú Thọ • https://tuyensinh.hvu.edu.vn</div>'
+            . '</div></div></div>';
     }
 }

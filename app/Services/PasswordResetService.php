@@ -149,8 +149,9 @@ class PasswordResetService {
                 </p>
             </div>
             
-            <div style="text-align: center; color: #999; font-size: 12px;">
-                <p>© ' . date('Y') . ' Đại học Hùng Vương - Phú Thọ</p>
+            <div style="text-align: center; color: #6b7280; font-size: 12px; border-top: 1px solid #e5e7eb; padding-top: 14px;">
+                <p style="margin: 0 0 4px 0;">Hotline hỗ trợ: <strong>0866 993 468</strong> &bull; Email: tuyensinh@hvu.edu.vn</p>
+                <p style="margin: 0;">&copy; ' . max((int)date('Y'), 2027) . ' Trường Đại học Hùng Vương &ndash; Phường Nông Trang, tỉnh Phú Thọ</p>
             </div>
         </div>';
     }
