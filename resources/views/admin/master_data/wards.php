@@ -17,11 +17,11 @@ function sortUrl($field, $currentSort, $currentDir, $filters) {
 
 function sortIcon($field, $currentSort, $currentDir) {
     if ($currentSort !== $field) {
-        return '<i class="fas fa-sort text-gray-400 ml-1"></i>';
+        return '<i class="fas fa-sort hv-sort-icon"></i>';
     }
-    return $currentDir === 'ASC' 
-        ? '<i class="fas fa-sort-up text-blue-700 ml-1"></i>' 
-        : '<i class="fas fa-sort-down text-blue-700 ml-1"></i>';
+    return $currentDir === 'ASC'
+        ? '<i class="fas fa-sort-up hv-sort-icon is-active"></i>'
+        : '<i class="fas fa-sort-down hv-sort-icon is-active"></i>';
 }
 
 function pageUrl($page, $filters) {
@@ -84,46 +84,8 @@ function pageUrl($page, $filters) {
         </div>
     <?php endif; ?>
 
-    <!-- Bộ lọc tìm kiếm -->
-    <div class="bg-white border border-gray-200 rounded-lg p-4 mb-5 shadow-sm">
-        <form method="GET" action="<?= url('/admin/master-data/wards') ?>" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-4">
-                <label class="block text-xs font-medium text-gray-700 mb-1">Tỉnh / Thành phố</label>
-                <select name="ma_tinh" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
-                    <option value="">-- Tất cả các Tỉnh / TP --</option>
-                    <?php foreach ($provinces as $p): ?>
-                        <option value="<?= $p['ma_tinh'] ?>" <?= ($filters['ma_tinh'] ?? '') === $p['ma_tinh'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($p['ma_tinh']) ?> - <?= htmlspecialchars($p['ten_tinh']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            
-            <div class="sm:col-span-6">
-                <label class="block text-xs font-medium text-gray-700 mb-1">Từ khóa tìm kiếm</label>
-                <div class="relative">
-                    <input type="text" name="search" value="<?= htmlspecialchars($filters['search'] ?? '') ?>" placeholder="Tìm kiếm theo tên hoặc mã xã/phường..." 
-                           class="w-full pl-8 pr-3 py-2 bg-white border border-gray-300 rounded-md text-xs text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
-                    <div class="absolute left-2.5 top-2.5 text-gray-400">
-                        <i class="fas fa-search text-xs"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sm:col-span-2 flex items-center gap-2">
-                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-medium rounded-md shadow-sm transition">
-                    <i class="fas fa-filter text-[11px]"></i>
-                    <span>Lọc</span>
-                </button>
-                <a href="<?= url('/admin/master-data/wards') ?>" class="px-3 py-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-medium rounded-md transition shadow-sm">
-                    Đặt lại
-                </a>
-            </div>
-        </form>
-    </div>
-
     <!-- Data Table Container -->
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden hv-grid-wrapper">
         <form action="<?= url('/admin/master-data/wards/actions') ?>" method="POST" id="bulk-delete-form">
             <input type="hidden" name="csrf_token" value="<?= (string) $this->csrfToken() ?>">
             <input type="hidden" name="action" value="bulk_delete">
@@ -137,66 +99,128 @@ function pageUrl($page, $filters) {
                 </button>
             </div>
 
-            <div class="overflow-x-auto max-h-[calc(100vh-320px)]">
-                <table class="w-full text-left border-collapse text-sm text-gray-900">
-                    <thead class="sticky top-0 z-10 bg-gray-50">
-                        <tr class="border-b border-gray-200 text-xs font-medium text-gray-700">
-                            <th class="py-3 px-3.5 w-10 text-center">
-                                <input type="checkbox" id="select-all" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+            <div class="overflow-x-auto max-h-[calc(100vh-290px)] hv-grid-scroll">
+                <table class="hv-grid-table" data-grid-key="wards" data-grid-mode="server" data-reset-url="<?= url('/admin/master-data/wards') ?>">
+                    <thead class="hv-grid-sticky">
+                        <tr class="hv-grid-head-titles">
+                            <th class="hv-col-ctrl" data-col-locked="true">
+                                <button type="button" class="hv-refresh-btn" title="Làm mới"><i class="fas fa-sync-alt"></i></button>
                             </th>
-                            <th class="py-3 px-4 w-28">
-                                <a href="<?= sortUrl('ma_tinh', $filters['sort'], $filters['dir'], $filters) ?>" class="inline-flex items-center text-gray-700 hover:text-blue-700">
-                                    Mã Tỉnh <?= sortIcon('ma_tinh', $filters['sort'], $filters['dir']) ?>
+                            <th class="hv-col-tt" data-col-locked="true">TT</th>
+                            <th data-col-key="ma_tinh" data-col-label="Mã Tỉnh" data-sort-dir="<?= $filters['sort'] === 'ma_tinh' ? strtolower($filters['dir']) : 'none' ?>">
+                                <a href="<?= sortUrl('ma_tinh', $filters['sort'], $filters['dir'], $filters) ?>" class="hv-sort-link">
+                                    <span>Mã Tỉnh</span><?= sortIcon('ma_tinh', $filters['sort'], $filters['dir']) ?>
                                 </a>
                             </th>
-                            <th class="py-3 px-4 w-60">
-                                <a href="<?= sortUrl('ten_tinh', $filters['sort'], $filters['dir'], $filters) ?>" class="inline-flex items-center text-gray-700 hover:text-blue-700">
-                                    Tên Tỉnh / Thành phố <?= sortIcon('ten_tinh', $filters['sort'], $filters['dir']) ?>
+                            <th data-col-key="ten_tinh" data-col-label="Tên Tỉnh / Thành phố" data-sort-dir="<?= $filters['sort'] === 'ten_tinh' ? strtolower($filters['dir']) : 'none' ?>">
+                                <a href="<?= sortUrl('ten_tinh', $filters['sort'], $filters['dir'], $filters) ?>" class="hv-sort-link">
+                                    <span>Tên Tỉnh / Thành phố</span><?= sortIcon('ten_tinh', $filters['sort'], $filters['dir']) ?>
                                 </a>
                             </th>
-                            <th class="py-3 px-4 w-32">
-                                <a href="<?= sortUrl('ma_xa', $filters['sort'], $filters['dir'], $filters) ?>" class="inline-flex items-center text-gray-700 hover:text-blue-700">
-                                    Mã Xã <?= sortIcon('ma_xa', $filters['sort'], $filters['dir']) ?>
+                            <th data-col-key="ma_xa" data-col-label="Mã Xã" data-sort-dir="<?= $filters['sort'] === 'ma_xa' ? strtolower($filters['dir']) : 'none' ?>">
+                                <a href="<?= sortUrl('ma_xa', $filters['sort'], $filters['dir'], $filters) ?>" class="hv-sort-link">
+                                    <span>Mã Xã</span><?= sortIcon('ma_xa', $filters['sort'], $filters['dir']) ?>
                                 </a>
                             </th>
-                            <th class="py-3 px-4">
-                                <a href="<?= sortUrl('ten_xa', $filters['sort'], $filters['dir'], $filters) ?>" class="inline-flex items-center text-gray-700 hover:text-blue-700">
-                                    Tên Xã / Phường <?= sortIcon('ten_xa', $filters['sort'], $filters['dir']) ?>
+                            <th data-col-key="ten_xa" data-col-label="Tên Xã / Phường" data-sort-dir="<?= $filters['sort'] === 'ten_xa' ? strtolower($filters['dir']) : 'none' ?>">
+                                <a href="<?= sortUrl('ten_xa', $filters['sort'], $filters['dir'], $filters) ?>" class="hv-sort-link">
+                                    <span>Tên Xã / Phường</span><?= sortIcon('ten_xa', $filters['sort'], $filters['dir']) ?>
                                 </a>
                             </th>
-                            <th class="py-3 px-4 text-center w-28">Thao tác</th>
+                            <th data-col-key="is_active" data-col-label="Trạng thái" data-sort-dir="<?= $filters['sort'] === 'is_active' ? strtolower($filters['dir']) : 'none' ?>">
+                                <a href="<?= sortUrl('is_active', $filters['sort'], $filters['dir'], $filters) ?>" class="hv-sort-link is-centered">
+                                    <span>Trạng thái</span><?= sortIcon('is_active', $filters['sort'], $filters['dir']) ?>
+                                </a>
+                            </th>
+                            <th class="hv-col-actions" data-col-locked="true">Chức năng</th>
+                        </tr>
+                        <tr class="hv-grid-head-filters">
+                            <th class="hv-col-ctrl">
+                                <input type="checkbox" id="select-all" class="hv-select-all" title="Chọn tất cả">
+                            </th>
+                            <th class="hv-col-tt">
+                                <button type="button" class="hv-clear-filters" data-reset-url="<?= url('/admin/master-data/wards') ?>" title="Xóa bộ lọc"><i class="fas fa-th-large"></i></button>
+                            </th>
+                            <th data-col-key="ma_tinh">
+                                <select class="hv-filter-select" data-filter-key="ma_tinh">
+                                    <option value="">Tất cả Tỉnh / TP</option>
+                                    <?php foreach ($provinces as $p): ?>
+                                        <option value="<?= htmlspecialchars($p['ma_tinh']) ?>" <?= ($filters['ma_tinh'] ?? '') === $p['ma_tinh'] ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($p['ma_tinh']) ?> - <?= htmlspecialchars($p['ten_tinh']) ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </th>
+                            <th data-col-key="ten_tinh">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="ten_tinh" value="<?= htmlspecialchars($filters['ten_tinh'] ?? '') ?>" placeholder="Tên Tỉnh / TP">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="ma_xa">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="ma_xa" value="<?= htmlspecialchars($filters['ma_xa'] ?? '') ?>" placeholder="Mã Xã">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="ten_xa">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="ten_xa" value="<?= htmlspecialchars($filters['ten_xa'] ?? ($filters['search'] ?? '')) ?>" placeholder="Tên Xã / Phường">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="is_active">
+                                <select class="hv-filter-select" data-filter-key="is_active">
+                                    <option value="">Tất cả</option>
+                                    <option value="1" <?= ($filters['is_active'] ?? '') === '1' ? 'selected' : '' ?>>Áp dụng</option>
+                                    <option value="0" <?= ($filters['is_active'] ?? '') === '0' ? 'selected' : '' ?>>Tạm ẩn</option>
+                                </select>
+                            </th>
+                            <?php include __DIR__ . '/partials/grid_column_config.php'; ?>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200">
+                    <tbody>
                         <?php if (empty($wards)): ?>
-                            <tr>
-                                <td colspan="6" class="py-12 px-4 text-center text-gray-500">
-                                    <i class="fas fa-map-marker-alt text-3xl text-gray-300 mb-2 block"></i>
-                                    <span>Chưa có dữ liệu xã/phường phù hợp.</span>
+                            <tr class="hv-empty-row">
+                                <td data-hv-empty-cell colspan="8">
+                                    Chưa có dữ liệu xã/phường phù hợp.
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($wards as $w): ?>
-                                <tr class="hover:bg-gray-50/80 transition">
-                                    <td class="py-3 px-3.5 text-center">
-                                        <input type="checkbox" name="ids[]" value="<?= $w['ma_xa'] ?>" class="item-checkbox rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                            <?php foreach ($wards as $idx => $w): ?>
+                                <?php $isActive = (!array_key_exists('is_active', $w) || $w['is_active'] === null || $w['is_active'] === true || $w['is_active'] === 't' || $w['is_active'] === '1' || $w['is_active'] === 1); ?>
+                                <tr>
+                                    <td class="hv-col-ctrl">
+                                        <input type="checkbox" name="ids[]" value="<?= htmlspecialchars($w['ma_xa']) ?>" class="hv-row-checkbox">
                                     </td>
-                                    <td class="py-3 px-4 font-mono text-xs font-medium text-gray-600">
+                                    <td class="hv-col-tt hv-cell-tt">
+                                        <?= (($currentPage ?? 1) - 1) * ($limit ?? ($filters['limit'] ?? 50)) + $idx + 1 ?>
+                                    </td>
+                                    <td data-col-key="ma_tinh">
                                         <?= htmlspecialchars($w['ma_tinh']) ?>
                                     </td>
-                                    <td class="py-3 px-4 text-xs text-gray-700 font-normal">
+                                    <td data-col-key="ten_tinh">
                                         <?= htmlspecialchars($w['ten_tinh'] ?? 'Chưa xác định') ?>
                                     </td>
-                                    <td class="py-3 px-4 font-mono text-xs font-medium text-blue-800">
+                                    <td data-col-key="ma_xa">
                                         <?= htmlspecialchars($w['ma_xa']) ?>
                                     </td>
-                                    <td class="py-3 px-4 font-normal text-gray-900">
+                                    <td data-col-key="ten_xa">
                                         <?= htmlspecialchars($w['ten_xa']) ?>
                                     </td>
-                                    <td class="py-3 px-4 text-center">
-                                        <button type="button" onclick='editWard(<?= json_encode($w) ?>)' class="px-2.5 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa xã/phường">
-                                            Sửa
-                                        </button>
+                                    <td data-col-key="is_active" class="text-center">
+                                        <?php if ($isActive): ?>
+                                            <span class="hv-grid-badge hv-grid-badge-success">Áp dụng</span>
+                                        <?php else: ?>
+                                            <span class="hv-grid-badge">Tạm ẩn</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td class="hv-col-actions">
+                                        <div class="hv-action-group">
+                                            <button type="button" onclick='editWard(<?= json_encode($w) ?>)' class="hv-action-icon hv-action-edit" title="Chỉnh sửa xã/phường">
+                                                <i class="fas fa-pen"></i>
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -384,34 +408,6 @@ function pageUrl($page, $filters) {
         document.getElementById('import-modal').classList.remove('flex');
         document.getElementById('import-modal').classList.add('hidden');
     }
-
-    const selectAll = document.getElementById('select-all');
-    const checkboxes = document.querySelectorAll('.item-checkbox');
-    const bulkActions = document.getElementById('bulk-actions');
-    const selectedCount = document.getElementById('selected-count');
-
-    function updateBulkActions() {
-        const checked = document.querySelectorAll('.item-checkbox:checked');
-        if (checked.length > 0) {
-            selectedCount.innerText = checked.length;
-            bulkActions.classList.remove('hidden');
-        } else {
-            bulkActions.classList.add('hidden');
-        }
-    }
-
-    if (selectAll) {
-        selectAll.addEventListener('change', function() {
-            checkboxes.forEach(cb => {
-                cb.checked = selectAll.checked;
-            });
-            updateBulkActions();
-        });
-    }
-
-    checkboxes.forEach(cb => {
-        cb.addEventListener('change', updateBulkActions);
-    });
 </script>
 
 <?php 

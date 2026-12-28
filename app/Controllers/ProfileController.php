@@ -51,8 +51,14 @@ class ProfileController extends Controller
         $this->redirect(url('/profile/step1'));
     }
 
+    public function selectProgram()
+    {
+        $this->view('profile/select_program');
+    }
+
     public function step1()
     {
+        $this->guardTierRegistration('dai_hoc');
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
 
@@ -231,6 +237,7 @@ class ProfileController extends Controller
 
     public function step2()
     {
+        $this->guardTierRegistration('dai_hoc');
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
         $isScoreLocked = $appStatus['isScoreLocked'] ?? false;
@@ -382,6 +389,7 @@ class ProfileController extends Controller
 
     public function step3()
     {
+        $this->guardTierRegistration('dai_hoc');
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
 
@@ -467,6 +475,7 @@ class ProfileController extends Controller
 
     public function step4()
     {
+        $this->guardTierRegistration('dai_hoc');
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
         $isScoreLocked = $appStatus['isScoreLocked'] ?? false;

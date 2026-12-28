@@ -6,6 +6,26 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
+# Block direct HTTP execution of standalone debug/migration PHP scripts in public/ (allow only index.php)
+<FilesMatch "\.(php|phtml|phar)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+<Files "index.php">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</Files>
+
 <IfModule mod_php.c>
     php_value upload_max_filesize 256M
     php_value post_max_size 256M

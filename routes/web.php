@@ -38,13 +38,7 @@ $router->group(['middleware' => 'rate_limit:30,1'], function ($router) {
 $router->get('/logout', 'AuthController@logout');
 
 // Multi-tier Admission: Selection of Academic Program (Đại học / Liên thông / Thạc sĩ)
-$router->get('/profile/select-program', function() {
-    if (!isset($_SESSION['user_id'])) {
-        header('Location: ' . url('/login'));
-        exit;
-    }
-    include __DIR__ . '/../resources/views/profile/select_program.php';
-});
+$router->get('/profile/select-program', 'ProfileController@selectProgram');
 
 // Profile Routes for Đại học Liên thông
 $router->get('/profile/lien-thong', 'ProfileLienThongController@index');
@@ -314,6 +308,7 @@ $router->group(['middleware' => 'auth'], function ($router) {
 
     $router->get('/admin/master-data/language-rules', 'SettingController@languageRules');
     $router->post('/admin/master-data/language-rules', 'SettingController@saveLanguageRule');
+    $router->post('/admin/master-data/language-rules/delete', 'SettingController@deleteLanguageRule');
     $router->get('/admin/master-data/language-rules/delete', 'SettingController@deleteLanguageRule');
 
     $router->get('/admin/master-data/zones', 'ZoneController@index');

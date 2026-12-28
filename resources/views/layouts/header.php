@@ -10,8 +10,8 @@
 
     <!-- SEO & Social Media Metadata (Open Graph / Zalo / Facebook) -->
     <?php
-    $pageTitle = isset($title) ? $title : 'Tuyển sinh Đại học Hùng Vương 2026 - Khởi đầu vững chắc';
-    $pageDesc = $description ?? 'Cổng thông tin tuyển sinh chính thức của Trường Đại học Hùng Vương năm 2026. Đăng ký xét tuyển trực tuyến nhanh chóng, chính xác.';
+    $pageTitle = isset($title) ? $title : 'Tuyển sinh Đại học Hùng Vương 2027 - Khởi đầu vững chắc';
+    $pageDesc = $description ?? 'Cổng thông tin tuyển sinh chính thức của Trường Đại học Hùng Vương năm 2027. Đăng ký xét tuyển trực tuyến nhanh chóng, chính xác.';
     $pageUrl = url($_SERVER['REQUEST_URI']);
     $pageImage = url('/assets/img/Logo.png'); // Official Logo
     ?>

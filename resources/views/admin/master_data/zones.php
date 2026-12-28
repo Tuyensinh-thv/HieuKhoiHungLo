@@ -33,59 +33,88 @@
         </div>
     </div>
 
+    <?php
+    $zoneProvinceOptions = [];
+    foreach (($zones ?? []) as $zItem) {
+        $pLabel = $zItem['ten_tinh'] ?? $zItem['ma_tinh'] ?? '';
+        if ($pLabel !== '') {
+            $zoneProvinceOptions[$pLabel] = $pLabel;
+        }
+    }
+    ksort($zoneProvinceOptions);
+    ?>
     <!-- Data Table Container -->
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-            <span class="text-xs font-medium text-gray-700 uppercase tracking-wider">Danh mục quy định vùng tuyển sinh (<?= count($zones ?? []) ?>)</span>
-            <span class="text-xs text-gray-500">Áp dụng trực tiếp tại bước đăng ký nguyện vọng</span>
-        </div>
-
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm text-gray-900">
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden hv-grid-wrapper">
+        <div class="overflow-x-auto hv-grid-scroll">
+            <table class="hv-grid-table" data-grid-key="zones" data-grid-mode="client">
                 <thead>
-                    <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
-                        <th class="py-3 px-4 w-12 text-center">STT</th>
-                        <th class="py-3 px-4">Mã tiền tố ngành (Prefix)</th>
-                        <th class="py-3 px-4">Tỉnh / Thành phố được phép đăng ký</th>
-                        <th class="py-3 px-4 text-center w-28">Thao tác</th>
+                    <tr class="hv-grid-head-titles">
+                        <th class="hv-col-ctrl" data-col-locked="true">
+                            <button type="button" class="hv-refresh-btn" title="Làm mới"><i class="fas fa-sync-alt"></i></button>
+                        </th>
+                        <th class="hv-col-tt" data-col-locked="true">TT</th>
+                        <th data-col-key="ma_nganh_prefix" data-col-label="Mã tiền tố ngành (Prefix)" data-sort-key="ma_nganh_prefix">
+                            <button type="button" class="hv-sort-btn"><span>Mã tiền tố ngành (Prefix)</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="ten_tinh" data-col-label="Tỉnh / Thành phố được phép đăng ký" data-sort-key="ten_tinh">
+                            <button type="button" class="hv-sort-btn"><span>Tỉnh / Thành phố được phép đăng ký</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th class="hv-col-actions" data-col-locked="true">Chức năng</th>
+                    </tr>
+                    <tr class="hv-grid-head-filters">
+                        <th class="hv-col-ctrl">
+                            <button type="button" class="hv-clear-filters" title="Xóa bộ lọc"><i class="fas fa-th-large"></i></button>
+                        </th>
+                        <th class="hv-col-tt">#</th>
+                        <th data-col-key="ma_nganh_prefix">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="ma_nganh_prefix" placeholder="Mã tiền tố ngành">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="ten_tinh">
+                            <select class="hv-filter-select" data-filter-key="ten_tinh">
+                                <option value="">Tất cả Tỉnh / Thành phố</option>
+                                <?php foreach ($zoneProvinceOptions as $pLabel): ?>
+                                    <option value="<?= htmlspecialchars($pLabel) ?>"><?= htmlspecialchars($pLabel) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </th>
+                        <?php include __DIR__ . '/partials/grid_column_config.php'; ?>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-200">
+                <tbody>
                     <?php if (empty($zones)): ?>
-                        <tr>
-                            <td colspan="4" class="py-12 px-4 text-center text-gray-500">
-                                <i class="fas fa-map-marked-alt text-3xl text-gray-300 mb-2 block"></i>
-                                <span>Chưa có quy định giới hạn vùng tuyển sinh nào.</span>
+                        <tr class="hv-empty-row">
+                            <td data-hv-empty-cell colspan="5">
+                                Chưa có quy định giới hạn vùng tuyển sinh nào.
                             </td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($zones as $idx => $zone): ?>
-                            <tr class="hover:bg-gray-50/80 transition">
-                                <td class="py-3 px-4 text-center text-gray-500 text-xs font-normal">
-                                    <?= $idx + 1 ?>
+                            <?php $zoneProvince = $zone['ten_tinh'] ?? $zone['ma_tinh']; ?>
+                            <tr>
+                                <td class="hv-col-ctrl text-center text-gray-400">—</td>
+                                <td class="hv-col-tt hv-cell-tt"><?= $idx + 1 ?></td>
+                                <td data-col-key="ma_nganh_prefix" data-sort-value="<?= htmlspecialchars($zone['ma_nganh_prefix']) ?>" data-filter-value="<?= htmlspecialchars($zone['ma_nganh_prefix'] . '*') ?>">
+                                    <span class="hv-grid-badge"><?= htmlspecialchars($zone['ma_nganh_prefix']) ?>*</span>
+                                    <?php if (in_array($zone['ma_nganh_prefix'], ['7140', '1402'], true)): ?>
+                                        <span class="text-xs text-gray-500 ml-2">(Nhóm ngành Sư phạm / Đào tạo giáo viên)</span>
+                                    <?php endif; ?>
                                 </td>
-                                <td class="py-3 px-4">
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-mono font-medium bg-blue-50 text-blue-800 border border-blue-200">
-                                        <?= htmlspecialchars($zone['ma_nganh_prefix']) ?>*
-                                    </span>
-                                    <span class="text-xs text-gray-500 ml-2">
-                                        <?= $zone['ma_nganh_prefix'] === '7140' ? '(Nhóm ngành Sư phạm / Đào tạo giáo viên)' : '' ?>
-                                    </span>
+                                <td data-col-key="ten_tinh" data-sort-value="<?= htmlspecialchars($zoneProvince) ?>" data-filter-value="<?= htmlspecialchars($zoneProvince) ?>">
+                                    <?= htmlspecialchars($zoneProvince) ?>
                                 </td>
-                                <td class="py-3 px-4 font-normal text-gray-900">
-                                    <div class="flex items-center gap-1.5">
-                                        <i class="fas fa-map-marker-alt text-gray-400 text-xs"></i>
-                                        <span class="font-medium text-gray-900"><?= htmlspecialchars($zone['ten_tinh'] ?? $zone['ma_tinh']) ?></span>
+                                <td class="hv-col-actions">
+                                    <div class="hv-action-group">
+                                        <form action="<?= url('/admin/master-data/zones/delete') ?>" method="POST" onsubmit="return confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa quy định vùng này?')" class="inline-block">
+                                            <input type="hidden" name="csrf_token" value="<?= (string) $this->csrfToken() ?>">
+                                            <input type="hidden" name="id" value="<?= $zone['id'] ?>">
+                                            <button type="submit" class="hv-action-icon hv-action-delete" title="Xóa quy định">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
                                     </div>
-                                </td>
-                                <td class="py-3 px-4 text-center">
-                                    <form action="<?= url('/admin/master-data/zones/delete') ?>" method="POST" onsubmit="return confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa quy định vùng này?')" class="inline-block">
-                                        <input type="hidden" name="csrf_token" value="<?= (string) $this->csrfToken() ?>">
-                                        <input type="hidden" name="id" value="<?= $zone['id'] ?>">
-                                        <button type="submit" class="px-2.5 py-1 text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition" title="Xóa quy định">
-                                            Xóa
-                                        </button>
-                                    </form>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -124,9 +153,9 @@
                     <label for="ma_nganh_prefix" class="block text-sm font-medium text-gray-900 mb-1">
                         Mã tiền tố ngành (Prefix) <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="ma_nganh_prefix" id="ma_nganh_prefix" required value="7140" placeholder="VD: 7140" 
+                    <input type="text" name="ma_nganh_prefix" id="ma_nganh_prefix" required value="1402" placeholder="VD: 1402 hoặc 7140" 
                            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
-                    <p class="text-xs text-gray-500 mt-1">Nhập 4 ký tự đầu của mã ngành. Ví dụ: <code class="bg-gray-100 px-1 py-0.5 rounded text-gray-700">7140</code> là nhóm ngành Sư phạm.</p>
+                    <p class="text-xs text-gray-500 mt-1">Nhập 4 ký tự đầu của mã ngành. Ví dụ: <code class="bg-gray-100 px-1 py-0.5 rounded text-gray-700">1402</code> (mã 2027) hoặc <code class="bg-gray-100 px-1 py-0.5 rounded text-gray-700">7140</code> là nhóm ngành Sư phạm.</p>
                 </div>
                 
                 <div>

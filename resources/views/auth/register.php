@@ -1,11 +1,18 @@
 <?php
 $title = 'Đăng ký - Tuyển sinh HVU';
-$heDaoTao = $_GET['he_dao_tao'] ?? ($old['he_dao_tao'] ?? '');
+$heDaoTao = $heDaoTao ?? ($_GET['he_dao_tao'] ?? ($old['he_dao_tao'] ?? 'dai_hoc'));
+$tiersCfg = $admissionTiers ?? [];
+$tierBadgeLabel = $tiersCfg[$heDaoTao]['label'] ?? 'Đại học Chính quy';
 include __DIR__ . '/../layouts/header.php';
 ?>
 
 <div class="flex items-center justify-center py-6 px-4 sm:py-12">
     <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
+        <div class="text-center mb-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-hvu-red border border-red-100">
+                <i class="fas fa-graduation-cap mr-1.5"></i> Hệ: <?= htmlspecialchars($tierBadgeLabel) ?>
+            </span>
+        </div>
         <h2 class="text-2xl font-bold text-center text-hvu-red mb-6">Đăng ký Hồ sơ</h2>
         
         <?php if (isset($error)): ?>

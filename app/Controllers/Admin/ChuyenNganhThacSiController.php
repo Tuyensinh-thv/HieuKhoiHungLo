@@ -14,6 +14,16 @@ class ChuyenNganhThacSiController extends Controller
         if (empty($_SESSION['admin_id'])) {
             $this->redirect(url('/admin/login'));
         }
+        $adminModel = new \App\Models\QuanTriVien();
+        $currentUser = $adminModel->find($_SESSION['admin_id']);
+        if (!$currentUser || !$currentUser['is_active']) {
+            session_destroy();
+            $this->redirect(url('/admin/login'));
+        }
+        if (!\App\Models\QuanTriVien::hasPermission($currentUser, 'master_data')) {
+            echo "Bạn không có quyền truy cập chức năng này.";
+            exit;
+        }
         $this->model = new ChuyenNganhThacSi();
     }
 
@@ -22,6 +32,7 @@ class ChuyenNganhThacSiController extends Controller
         $majors = $this->model->getAllActive();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $data = [
                 'id' => !empty($_POST['id']) ? intval($_POST['id']) : null,
                 'ma_chuyen_nganh' => trim($_POST['ma_chuyen_nganh'] ?? ''),

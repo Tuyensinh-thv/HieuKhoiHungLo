@@ -64,10 +64,12 @@ class TalentTestController extends Controller
         // Lưu các môn thi (ngành)
         if (isset($_POST['majors']) && is_array($_POST['majors'])) {
             $majorNames = [
-                '7140201' => 'Giáo dục mầm non',
-                '7140206' => 'Giáo dục thể chất',
-                '7140221' => 'Sư phạm Âm nhạc',
-                '7140222' => 'Sư phạm Mỹ thuật'
+                '140201' => 'Giáo dục mầm non',
+                '810302' => 'Huấn luyện thể thao',
+                '7140201' => 'Giáo dục mầm non (2026)',
+                '7140206' => 'Giáo dục thể chất (Cử tuyển)',
+                '7140221' => 'Sư phạm Âm nhạc (Cử tuyển)',
+                '7140222' => 'Sư phạm Mỹ thuật (Cử tuyển)'
             ];
 
             foreach ($_POST['majors'] as $code) {

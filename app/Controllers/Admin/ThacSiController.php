@@ -69,6 +69,7 @@ class ThacSiController extends Controller
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $status = $_POST['status'] ?? 'DaDuyet';
             $note = trim($_POST['note'] ?? '');
             $adminId = $_SESSION['admin_id'];
@@ -198,13 +199,16 @@ class ThacSiController extends Controller
 
         // Xử lý POST chốt trúng tuyển
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['confirm_admission'])) {
-            $selectedIds = $_POST['admitted_ids'] ?? [];
+            $this->validateCsrf();
+            $selectedIds = array_values(array_filter(array_map('intval', $_POST['admitted_ids'] ?? []), fn($v) => $v > 0));
             if (!empty($selectedIds)) {
-                $inQuery = implode(',', array_map('intval', $selectedIds));
-                $db->exec("UPDATE ho_so_thac_si SET trang_thai = 'TrungTuyen', ngay_duyet = NOW(), nguoi_duyet_id = " . intval($_SESSION['admin_id']) . " WHERE id IN ($inQuery)");
-                
+                $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
+                $stmtAdmit = $db->prepare("UPDATE ho_so_thac_si SET trang_thai = 'TrungTuyen', ngay_duyet = NOW(), nguoi_duyet_id = ? WHERE id IN ($placeholders)");
+                $stmtAdmit->execute(array_merge([intval($_SESSION['admin_id'])], $selectedIds));
+
                 // Những bạn còn lại trong chuyên ngành này đánh dấu KhongTrungTuyen nếu điểm dưới sàn
-                $db->prepare("UPDATE ho_so_thac_si SET trang_thai = 'KhongTrungTuyen' WHERE chuyen_nganh_dang_ky = :cn AND id NOT IN ($inQuery)")->execute([':cn' => $selectedCn]);
+                $stmtReject = $db->prepare("UPDATE ho_so_thac_si SET trang_thai = 'KhongTrungTuyen' WHERE chuyen_nganh_dang_ky = ? AND id NOT IN ($placeholders)");
+                $stmtReject->execute(array_merge([$selectedCn], $selectedIds));
 
                 $_SESSION['flash_message'] = 'Đã phê duyệt công nhận trúng tuyển cho ' . count($selectedIds) . ' học viên Thạc sĩ!';
                 $this->redirect(url('/admin/thac-si/admission-run?chuyen_nganh=' . urlencode($selectedCn)));

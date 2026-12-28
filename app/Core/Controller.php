@@ -20,8 +20,40 @@ class Controller
             $data['totalStepsCount'] = $data['enableTHPTSetting'] ? 5 : 4;
         }
 
+        if (!isset($data['admissionTiers'])) {
+            $data['admissionTiers'] = $this->getAdmissionTiers();
+        }
+
         extract($data);
         require_once __DIR__ . "/../../resources/views/$view.php";
+    }
+
+    /**
+     * Get cached visibility and registration flags for all 3 admission tiers.
+     */
+    protected function getAdmissionTiers(): array
+    {
+        $repo = new \App\Repositories\MasterDataRepository();
+        return $repo->getAdmissionTiersConfig();
+    }
+
+    /**
+     * Enforce controller-level lock when registration for a given tier is disabled.
+     */
+    protected function guardTierRegistration(string $tier): void
+    {
+        $tiers = $this->getAdmissionTiers();
+        if (!isset($tiers[$tier])) {
+            return;
+        }
+        if (!$tiers[$tier]['allow_register']) {
+            http_response_code(403);
+            $label = $tiers[$tier]['label'];
+            $this->view('application/error', [
+                'error' => "Cổng đăng ký hệ {$label} hiện đang tạm đóng hoặc chưa đến thời gian tiếp nhận hồ sơ. Vui lòng liên hệ Phòng Tuyển sinh để biết thêm chi tiết."
+            ]);
+            exit;
+        }
     }
 
     public function redirect($url)

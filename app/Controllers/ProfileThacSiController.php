@@ -38,6 +38,7 @@ class ProfileThacSiController extends Controller
 
     public function index()
     {
+        $this->guardTierRegistration('thac_si');
         $this->redirect(url('/profile/thac-si/step1'));
     }
 
@@ -46,11 +47,13 @@ class ProfileThacSiController extends Controller
      */
     public function step1()
     {
+        $this->guardTierRegistration('thac_si');
         $masterData = new \App\Models\MasterData();
         $provinces = $masterData->getProvinces();
         $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             // Cập nhật thông tin thí sinh
             $updateUser = [
                 'ho_va_ten' => trim($_POST['fullname'] ?? ''),
@@ -118,9 +121,11 @@ class ProfileThacSiController extends Controller
      */
     public function step2()
     {
+        $this->guardTierRegistration('thac_si');
         $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $loaiNganh = $_POST['loai_nganh_tot_nghiep'] ?? 'nganh_dung';
             if (!in_array($loaiNganh, ['nganh_dung', 'nganh_gan', 'nganh_khac'])) {
                 $loaiNganh = 'nganh_dung';
@@ -160,9 +165,11 @@ class ProfileThacSiController extends Controller
      */
     public function step3()
     {
+        $this->guardTierRegistration('thac_si');
         $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $mienNn = isset($_POST['dien_mien_ngoai_ngu']) && $_POST['dien_mien_ngoai_ngu'] == '1';
             $loaiCc = trim($_POST['loai_chung_chi_nn'] ?? '');
             $diemCc = trim($_POST['diem_chung_chi_nn'] ?? '');
@@ -212,9 +219,20 @@ class ProfileThacSiController extends Controller
      */
     public function step4()
     {
+        $this->guardTierRegistration('thac_si');
         $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
+            $uploader = new FileUploader(ROOT_PATH . '/public/uploads/thac_si/' . $this->user['so_cccd']);
+            $uploader->setAllowedMimes([
+                'jpg' => 'image/jpeg',
+                'jpeg' => 'image/jpeg',
+                'png' => 'image/png',
+                'pdf' => 'application/pdf',
+            ]);
+            $uploader->setMaxSize(10 * 1024 * 1024);
+
             $filesUpdate = [];
             $fileFields = [
                 'file_so_yeu_ly_lich', 'file_bang_dai_hoc', 'file_bang_diem_dh',
@@ -224,14 +242,9 @@ class ProfileThacSiController extends Controller
 
             foreach ($fileFields as $field) {
                 if (isset($_FILES[$field]) && $_FILES[$field]['error'] === UPLOAD_ERR_OK) {
-                    $ext = strtolower(pathinfo($_FILES[$field]['name'], PATHINFO_EXTENSION));
-                    $filename = $field . '_' . time() . '.' . $ext;
-                    $targetPath = ROOT_PATH . '/public/uploads/thac_si/' . $this->user['so_cccd'] . '/' . $filename;
-                    if (!is_dir(dirname($targetPath))) {
-                        mkdir(dirname($targetPath), 0777, true);
-                    }
-                    if (move_uploaded_file($_FILES[$field]['tmp_name'], $targetPath)) {
-                        $filesUpdate[$field] = '/uploads/thac_si/' . $this->user['so_cccd'] . '/' . $filename;
+                    $uploadedName = $uploader->upload($_FILES[$field], $field . '_' . time());
+                    if ($uploadedName !== false) {
+                        $filesUpdate[$field] = '/uploads/thac_si/' . $this->user['so_cccd'] . '/' . $uploadedName;
                     }
                 }
             }
@@ -257,17 +270,19 @@ class ProfileThacSiController extends Controller
      */
     public function step5()
     {
+        $this->guardTierRegistration('thac_si');
         $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
         $chuyenNganhs = $this->chuyenNganhModel->getAllActive();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $maCn = trim($_POST['chuyen_nganh_dang_ky'] ?? '');
             $ctDaoTao = $_POST['chuong_trinh_dao_tao'] ?? 'ung_dung';
             $heDaoTao = $_POST['he_dao_tao_dang_ky'] ?? 'chinh_quy';
 
             // Tìm đợt tuyển sinh Thạc sĩ đang mở
             $db = \App\Core\Database::getInstance()->getConnection();
-            $stmt = $db->query("SELECT id FROM dot_tuyen_sinh WHERE (he_dao_tao = 'thac_si' OR he_dao_tao = 'dai_hoc') AND kich_hoat IS TRUE ORDER BY id DESC LIMIT 1");
+            $stmt = $db->query("SELECT id FROM dot_tuyen_sinh WHERE (he_dao_tao = 'thac_si' OR he_dao_tao = 'dai_hoc') AND kich_hoat IS TRUE ORDER BY CASE WHEN he_dao_tao = 'thac_si' THEN 0 ELSE 1 END, id DESC LIMIT 1");
             $dotId = $stmt->fetchColumn() ?: null;
 
             if ($hoSo && !empty($maCn)) {

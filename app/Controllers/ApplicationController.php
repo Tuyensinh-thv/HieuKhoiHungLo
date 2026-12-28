@@ -117,6 +117,7 @@ class ApplicationController extends Controller
     // Register for a specific session
     public function register(): void
     {
+        $this->guardTierRegistration('dai_hoc');
         // Fix: Router calls call_user_func($callback) with no args
         $sessionId = $_GET['id'] ?? null;
 
@@ -153,6 +154,7 @@ class ApplicationController extends Controller
     // Manage choices for an application (Step 5 of Registration)
     public function step5(): void
     {
+        $this->guardTierRegistration('dai_hoc');
         $applicationId = $_GET['id'] ?? null;
         $activeSession = null;
 
@@ -363,7 +365,7 @@ class ApplicationController extends Controller
                         }
                     }
 
-                    if (strpos($item['ma_nganh'], '7140') === 0) {
+                    if (strpos((string)$item['ma_nganh'], '7140') === 0 || strpos((string)$item['ma_nganh'], '1402') === 0) {
                         // Check if candidate province is allowed
                         // Use MasterDataRepository
                         if (!$this->masterDataRepo->isPedagogyProvinceAllowed($item['ma_nganh'], $candidateProvince)) {

@@ -71,65 +71,102 @@
                 </button>
             </div>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm text-gray-900">
+            <div class="overflow-x-auto hv-grid-scroll">
+                <table class="hv-grid-table" data-grid-key="subjects" data-grid-mode="client">
                     <thead>
-                        <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
-                            <th class="py-3 px-3.5 w-10 text-center">
-                                <input type="checkbox" id="select-all" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                        <tr class="hv-grid-head-titles">
+                            <th class="hv-col-ctrl" data-col-locked="true">
+                                <button type="button" class="hv-refresh-btn" title="Làm mới"><i class="fas fa-sync-alt"></i></button>
                             </th>
-                            <th class="py-3 px-4 w-12 text-center">STT</th>
-                            <th class="py-3 px-4">Mã môn</th>
-                            <th class="py-3 px-4">Tên môn học</th>
-                            <th class="py-3 px-4">Phân loại môn</th>
-                            <th class="py-3 px-4">Trường dữ liệu DB</th>
-                            <th class="py-3 px-4 text-center w-28">Thao tác</th>
+                            <th class="hv-col-tt" data-col-locked="true">TT</th>
+                            <th data-col-key="ma_mon" data-col-label="Mã môn" data-sort-key="ma_mon">
+                                <button type="button" class="hv-sort-btn"><span>Mã môn</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="ten_mon" data-col-label="Tên môn học" data-sort-key="ten_mon">
+                                <button type="button" class="hv-sort-btn"><span>Tên môn học</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="loai_mon" data-col-label="Phân loại môn" data-sort-key="loai_mon">
+                                <button type="button" class="hv-sort-btn"><span>Phân loại môn</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="cot_diem" data-col-label="Trường dữ liệu DB" data-sort-key="cot_diem">
+                                <button type="button" class="hv-sort-btn"><span>Trường dữ liệu DB</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th class="hv-col-actions" data-col-locked="true">Chức năng</th>
+                        </tr>
+                        <tr class="hv-grid-head-filters">
+                            <th class="hv-col-ctrl">
+                                <input type="checkbox" id="select-all" class="hv-select-all" title="Chọn tất cả">
+                            </th>
+                            <th class="hv-col-tt">
+                                <button type="button" class="hv-clear-filters" title="Xóa bộ lọc"><i class="fas fa-th-large"></i></button>
+                            </th>
+                            <th data-col-key="ma_mon">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="ma_mon" placeholder="Mã môn">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="ten_mon">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="ten_mon" placeholder="Tên môn học">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="loai_mon">
+                                <select class="hv-filter-select" data-filter-key="loai_mon">
+                                    <option value="">Tất cả loại</option>
+                                    <option value="van_hoa">Văn hóa</option>
+                                    <option value="nang_khieu">Năng khiếu</option>
+                                </select>
+                            </th>
+                            <th data-col-key="cot_diem">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="cot_diem" placeholder="Trường dữ liệu DB">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <?php include __DIR__ . '/partials/grid_column_config.php'; ?>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200">
+                    <tbody>
                         <?php if (empty($subjects)): ?>
-                            <tr>
-                                <td colspan="7" class="py-12 px-4 text-center text-gray-500">
-                                    <i class="fas fa-book-open text-3xl text-gray-300 mb-2 block"></i>
-                                    <span>Chưa có môn học nào trong danh mục.</span>
+                            <tr class="hv-empty-row">
+                                <td data-hv-empty-cell colspan="7">
+                                    Chưa có môn học nào trong danh mục.
                                 </td>
                             </tr>
                         <?php else: ?>
                             <?php foreach ($subjects as $idx => $sub): ?>
-                                <tr class="hover:bg-gray-50/80 transition">
-                                    <td class="py-3 px-3.5 text-center">
-                                        <input type="checkbox" name="ids[]" value="<?= $sub['id'] ?>" class="item-checkbox rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                                <tr>
+                                    <td class="hv-col-ctrl">
+                                        <input type="checkbox" name="ids[]" value="<?= (int)$sub['id'] ?>" class="hv-row-checkbox">
                                     </td>
-                                    <td class="py-3 px-4 text-center text-gray-500 text-xs font-normal">
-                                        <?= ($currentPage - 1) * 20 + $idx + 1 ?>
+                                    <td class="hv-col-tt hv-cell-tt">
+                                        <?= (($currentPage ?? 1) - 1) * 15 + $idx + 1 ?>
                                     </td>
-                                    <td class="py-3 px-4 font-mono text-sm font-medium text-blue-800">
+                                    <td data-col-key="ma_mon" data-sort-value="<?= htmlspecialchars($sub['ma_mon']) ?>" data-filter-value="<?= htmlspecialchars($sub['ma_mon']) ?>">
                                         <?= htmlspecialchars($sub['ma_mon']) ?>
                                     </td>
-                                    <td class="py-3 px-4 font-normal text-gray-900">
+                                    <td data-col-key="ten_mon" data-sort-value="<?= htmlspecialchars($sub['ten_mon']) ?>" data-filter-value="<?= htmlspecialchars($sub['ten_mon']) ?>">
                                         <?= htmlspecialchars($sub['ten_mon']) ?>
                                     </td>
-                                    <td class="py-3 px-4">
+                                    <td data-col-key="loai_mon" data-filter-value="<?= htmlspecialchars($sub['loai_mon']) ?>" data-sort-value="<?= $sub['loai_mon'] === 'nang_khieu' ? 'Năng khiếu' : 'Văn hóa' ?>">
                                         <?php if ($sub['loai_mon'] === 'nang_khieu'): ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-purple-50 text-purple-700 border border-purple-200">
-                                                Năng khiếu
-                                            </span>
+                                            <span class="hv-grid-badge hv-grid-badge-warning">Năng khiếu</span>
                                         <?php else: ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-gray-100 text-gray-700 border border-gray-200">
-                                                Văn hóa
-                                            </span>
+                                            <span class="hv-grid-badge">Văn hóa</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="py-3 px-4 font-mono text-xs text-gray-600">
-                                        <?= $sub['cot_diem'] ? htmlspecialchars($sub['cot_diem']) : '<span class="text-gray-400">--</span>' ?>
+                                    <td data-col-key="cot_diem" data-sort-value="<?= htmlspecialchars((string)($sub['cot_diem'] ?? '')) ?>" data-filter-value="<?= htmlspecialchars((string)($sub['cot_diem'] ?? '')) ?>">
+                                        <?= $sub['cot_diem'] ? htmlspecialchars($sub['cot_diem']) : '--' ?>
                                     </td>
-                                    <td class="py-3 px-4 text-center">
-                                        <div class="flex items-center justify-center gap-1.5">
-                                            <button type="button" onclick='editSubject(<?= json_encode($sub) ?>)' class="px-2 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa môn">
-                                                Sửa
+                                    <td class="hv-col-actions">
+                                        <div class="hv-action-group">
+                                            <button type="button" onclick='editSubject(<?= json_encode($sub) ?>)' class="hv-action-icon hv-action-edit" title="Chỉnh sửa môn">
+                                                <i class="fas fa-pen"></i>
                                             </button>
-                                            <button type="button" onclick="deleteSingle(<?= (int)$sub['id'] ?>)" class="px-2 py-1 text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition" title="Xóa môn">
-                                                Xóa
+                                            <button type="button" onclick="deleteSingle(<?= (int)$sub['id'] ?>)" class="hv-action-icon hv-action-delete" title="Xóa môn">
+                                                <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </div>
                                     </td>
@@ -142,7 +179,7 @@
         </form>
 
         <!-- Pagination UI -->
-        <?php if ($totalPages > 1): ?>
+        <?php if (($totalPages ?? 1) > 1): ?>
             <div class="px-6 py-3.5 bg-gray-50 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div class="text-xs text-gray-600">
                     Hiển thị <strong class="font-medium text-gray-900"><?= count($subjects) ?></strong> / <strong class="font-medium text-gray-900"><?= $totalRecords ?></strong> môn học
@@ -331,32 +368,6 @@
         document.getElementById('import-modal').classList.add('hidden');
         document.getElementById('import-modal').classList.remove('flex');
     }
-
-    const selectAll = document.getElementById('select-all');
-    const checkboxes = document.querySelectorAll('.item-checkbox');
-    const bulkActions = document.getElementById('bulk-actions');
-    const selectedCount = document.getElementById('selected-count');
-
-    function updateBulkActions() {
-        const checked = document.querySelectorAll('.item-checkbox:checked');
-        if (checked.length > 0) {
-            bulkActions.classList.remove('hidden');
-            selectedCount.innerText = checked.length;
-        } else {
-            bulkActions.classList.add('hidden');
-        }
-    }
-
-    if (selectAll) {
-        selectAll.addEventListener('change', function() {
-            checkboxes.forEach(cb => cb.checked = this.checked);
-            updateBulkActions();
-        });
-    }
-
-    checkboxes.forEach(cb => {
-        cb.addEventListener('change', updateBulkActions);
-    });
 
     function deleteSingle(id) {
         if (confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa môn học này?')) {

@@ -34,6 +34,7 @@ class ProfileLienThongController extends Controller
 
     public function index()
     {
+        $this->guardTierRegistration('lien_thong');
         $this->redirect(url('/profile/lien-thong/step1'));
     }
 
@@ -42,11 +43,13 @@ class ProfileLienThongController extends Controller
      */
     public function step1()
     {
+        $this->guardTierRegistration('lien_thong');
         $masterData = new \App\Models\MasterData();
         $provinces = $masterData->getProvinces();
         $hoSo = $this->hoSoLienThongModel->findByCccd($this->user['so_cccd']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             // Cập nhật thông tin thí sinh
             $updateData = [
                 'ho_va_ten' => trim($_POST['fullname'] ?? ''),
@@ -79,16 +82,18 @@ class ProfileLienThongController extends Controller
      */
     public function step2()
     {
+        $this->guardTierRegistration('lien_thong');
         $hoSo = $this->hoSoLienThongModel->findByCccd($this->user['so_cccd']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $diemTbcht = floatval($_POST['diem_tbcht'] ?? 0);
             $doiTuong = !empty($_POST['doi_tuong_uu_tien']) ? trim($_POST['doi_tuong_uu_tien']) : null;
             $diemUt = \App\Services\LienThongScoreService::getDiemUuTien($doiTuong);
 
             // Tìm đợt tuyển sinh Liên thông đang hoạt động
             $db = \App\Core\Database::getInstance()->getConnection();
-            $stmt = $db->query("SELECT id FROM dot_tuyen_sinh WHERE (he_dao_tao = 'lien_thong' OR he_dao_tao = 'dai_hoc') AND kich_hoat IS TRUE ORDER BY id DESC LIMIT 1");
+            $stmt = $db->query("SELECT id FROM dot_tuyen_sinh WHERE (he_dao_tao = 'lien_thong' OR he_dao_tao = 'dai_hoc') AND kich_hoat IS TRUE ORDER BY CASE WHEN he_dao_tao = 'lien_thong' THEN 0 ELSE 1 END, id DESC LIMIT 1");
             $dotId = $stmt->fetchColumn() ?: null;
 
             $saveData = [
@@ -125,9 +130,11 @@ class ProfileLienThongController extends Controller
      */
     public function step3()
     {
+        $this->guardTierRegistration('lien_thong');
         $hoSo = $this->hoSoLienThongModel->findByCccd($this->user['so_cccd']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $uploader = new FileUploader(ROOT_PATH . '/public/uploads/lien_thong/' . $this->user['so_cccd']);
             $uploader->setAllowedMimes([
                 'jpg' => 'image/jpeg',
@@ -135,6 +142,7 @@ class ProfileLienThongController extends Controller
                 'png' => 'image/png',
                 'pdf' => 'application/pdf'
             ]);
+            $uploader->setMaxSize(10 * 1024 * 1024);
 
             $filesUpdate = [];
 
@@ -142,14 +150,9 @@ class ProfileLienThongController extends Controller
             foreach ($fileFields as $field) {
                 $fileInput = $_FILES[$field] ?? ($field === 'file_giay_uu_tien' ? ($_FILES['file_minh_chung_uu_tien'] ?? null) : null);
                 if ($fileInput && $fileInput['error'] === UPLOAD_ERR_OK) {
-                    $ext = strtolower(pathinfo($fileInput['name'], PATHINFO_EXTENSION));
-                    $filename = $field . '_' . time() . '.' . $ext;
-                    $targetPath = ROOT_PATH . '/public/uploads/lien_thong/' . $this->user['so_cccd'] . '/' . $filename;
-                    if (!is_dir(dirname($targetPath))) {
-                        mkdir(dirname($targetPath), 0777, true);
-                    }
-                    if (move_uploaded_file($fileInput['tmp_name'], $targetPath)) {
-                        $filesUpdate[$field] = '/uploads/lien_thong/' . $this->user['so_cccd'] . '/' . $filename;
+                    $uploadedName = $uploader->upload($fileInput, $field . '_' . time());
+                    if ($uploadedName !== false) {
+                        $filesUpdate[$field] = '/uploads/lien_thong/' . $this->user['so_cccd'] . '/' . $uploadedName;
                     }
                 }
             }
@@ -175,6 +178,7 @@ class ProfileLienThongController extends Controller
      */
     public function step4()
     {
+        $this->guardTierRegistration('lien_thong');
         $hoSo = $this->hoSoLienThongModel->findByCccd($this->user['so_cccd']);
         $db = \App\Core\Database::getInstance()->getConnection();
 
@@ -183,6 +187,7 @@ class ProfileLienThongController extends Controller
         $majors = $stmt->fetchAll();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $maNganh = trim($_POST['ma_nganh_dang_ky'] ?? $_POST['ma_nganh'] ?? '');
 
             if ($hoSo && !empty($maNganh)) {

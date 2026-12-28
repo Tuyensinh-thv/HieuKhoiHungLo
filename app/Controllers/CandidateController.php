@@ -1173,15 +1173,13 @@ class CandidateController extends Controller
     public function update()
     {
         $this->checkPermission('candidate.edit');
-        // $this->validateCsrf();
+        $this->validateCsrf();
 
         $cccd = $_POST['cccd'] ?? '';
         $section = $_POST['section'] ?? '';
 
-        // error_log("DEBUG_UPDATE: CCCD=$cccd, Section=$section");
-
         if (!$cccd || !$section) {
-            $this->json(['success' => false, 'error' => 'Thiáº¿u dá»¯ liá»‡u CCCD hoáº·c Section. Debug: ' . print_r($_POST, true)]);
+            $this->json(['success' => false, 'error' => 'Thiếu dữ liệu CCCD hoặc phân mục cần cập nhật.']);
             return;
         }
 

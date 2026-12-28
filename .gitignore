@@ -58,6 +58,8 @@ database.sqlite
 scratch/
 storage/imports/*
 !storage/imports/.gitkeep
+/storage/exports/*
+!/storage/exports/.gitkeep
 /public/uploads/imports/*
 storage/backups/*
 /storage/*.lock

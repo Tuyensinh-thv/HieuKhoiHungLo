@@ -20,8 +20,9 @@ class AdmissionSession extends \App\Core\Model {
                 FROM dot_tuyen_sinh dt
                 LEFT JOIN dm_nam_tuyen_sinh nts ON dt.dm_nam_tuyen_sinh_nam = nts.nam
                 WHERE dt.kich_hoat = true 
+                AND COALESCE(dt.he_dao_tao, 'dai_hoc') = 'dai_hoc'
                 AND CURRENT_DATE BETWEEN dt.ngay_bat_dau AND dt.ngay_ket_thuc
-                ORDER BY dt.ngay_bat_dau DESC
+                ORDER BY dt.ngay_bat_dau DESC, dt.id DESC
                 LIMIT 1
             ";
             
@@ -40,6 +41,7 @@ class AdmissionSession extends \App\Core\Model {
             FROM dot_tuyen_sinh dt
             LEFT JOIN dm_nam_tuyen_sinh nts ON dt.dm_nam_tuyen_sinh_nam = nts.nam
             WHERE dt.kich_hoat = true
+            AND COALESCE(dt.he_dao_tao, 'dai_hoc') = 'dai_hoc'
             ORDER BY dt.id DESC
             LIMIT 1
         ";

@@ -1,5 +1,5 @@
 <?php
-$title = 'Cổng Tuyển sinh Đại học Hùng Vương 2026 - ĐH Chính quy | Liên thông | Thạc sĩ';
+$title = 'Cổng Tuyển sinh Đại học Hùng Vương 2027 - ĐH Chính quy | Liên thông | Thạc sĩ';
 $mainClass = 'flex-grow w-full';
 include __DIR__ . '/layouts/header.php';
 $homeSettings = $homeSettings ?? [];
@@ -73,122 +73,198 @@ if (isset($stepStatus)) {
 ?>
 
 <!-- ============================================================ -->
-<!-- HERO SECTION - 3-in-1 Admission Tiers (Guest Only)           -->
+<!-- HERO SECTION - Dynamic Multi-Tier Admission (Guest Only)     -->
 <!-- ============================================================ -->
 <?php if (!isset($_SESSION['user_id'])): ?>
-<div x-data="{ activeTab: 'dh' }" class="relative">
+<?php
+$tiersCfg = $admissionTiers ?? [];
+$yearNow = !empty($activeSession['nam_tuyen_sinh']) ? max((int)$activeSession['nam_tuyen_sinh'], 2027) : max((int)date('Y'), 2027);
+$tierCatalog = [
+    'dai_hoc' => [
+        'tab' => 'dh',
+        'tab_label' => 'ĐẠI HỌC CHÍNH QUY',
+        'tab_icon' => 'fa-university',
+        'tab_active_class' => 'bg-white text-red-800 shadow-xl shadow-black/20 md:scale-105',
+        'badge_bg' => 'bg-hvu-gold/20 border-hvu-gold/40',
+        'badge_dot' => 'bg-hvu-gold',
+        'badge_text_cls' => 'text-hvu-gold',
+        'badge_text' => "Tuyển sinh Đại học Chính quy {$yearNow}",
+        'title_top' => 'KHÁT VỌNG',
+        'title_highlight' => 'VƯƠN XA',
+        'title_grad' => 'from-yellow-300 to-yellow-500',
+        'hero_desc' => 'Đăng ký xét tuyển Đại học chính quy tại Trường Đại học Hùng Vương. Xét tuyển bằng Học bạ THPT, Điểm thi THPT, Chứng chỉ quốc tế.',
+        'cta_label' => 'ĐĂNG KÝ XÉT TUYỂN',
+        'cta_cls' => 'bg-hvu-gold text-red-900 shadow-yellow-500/30 hover:bg-white',
+        'reg_url' => url('/register?he_dao_tao=dai_hoc'),
+        'card_title' => 'Đại học Chính quy',
+        'card_border_hover' => 'hover:border-red-300',
+        'card_bar' => 'from-red-600 to-red-800',
+        'card_icon_wrap' => 'bg-red-50 text-hvu-red',
+        'card_desc' => 'Dành cho học sinh tốt nghiệp THPT. Xét tuyển bằng Học bạ, Điểm thi THPT, hoặc Chứng chỉ quốc tế (IELTS, SAT...).',
+        'card_bullets' => [
+            ($homeSettings['stats_majors'] ?? '27') . ' ngành đào tạo',
+            'Nhiều phương thức xét tuyển',
+            'Hỗ trợ học bổng lên đến 100%',
+        ],
+        'card_btn_cls' => 'bg-hvu-red text-white hover:bg-red-700 shadow-red-100',
+        'show' => $tiersCfg['dai_hoc']['show'] ?? true,
+        'allow_register' => $tiersCfg['dai_hoc']['allow_register'] ?? true,
+    ],
+    'lien_thong' => [
+        'tab' => 'lt',
+        'tab_label' => 'LIÊN THÔNG VLVH',
+        'tab_icon' => 'fa-exchange-alt',
+        'tab_active_class' => 'bg-white text-emerald-700 shadow-xl shadow-black/20 md:scale-105',
+        'badge_bg' => 'bg-emerald-400/20 border-emerald-300/40',
+        'badge_dot' => 'bg-emerald-400',
+        'badge_text_cls' => 'text-emerald-300',
+        'badge_text' => "Đại học Liên thông VLVH {$yearNow}",
+        'title_top' => 'NÂNG TẦM',
+        'title_highlight' => 'TRI THỨC',
+        'title_grad' => 'from-emerald-300 to-teal-400',
+        'hero_desc' => 'Chương trình liên thông từ Cao đẳng lên Đại học, vừa làm vừa học. Xét tuyển dựa trên bằng tốt nghiệp Cao đẳng và kết quả học tập.',
+        'cta_label' => 'ĐĂNG KÝ LIÊN THÔNG',
+        'cta_cls' => 'bg-emerald-500 text-white shadow-emerald-500/30 hover:bg-emerald-400',
+        'reg_url' => url('/register?he_dao_tao=lien_thong'),
+        'card_title' => 'Liên thông VLVH',
+        'card_border_hover' => 'hover:border-emerald-300',
+        'card_bar' => 'from-emerald-500 to-teal-600',
+        'card_icon_wrap' => 'bg-emerald-50 text-emerald-600',
+        'card_desc' => 'Dành cho người có bằng Cao đẳng/Trung cấp. Chương trình vừa làm vừa học, linh hoạt thời gian.',
+        'card_bullets' => [
+            'Xét tuyển hồ sơ, không thi',
+            'Học ngoài giờ hành chính',
+            'Bằng ĐH chính quy nhà nước',
+        ],
+        'card_btn_cls' => 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-100',
+        'show' => $tiersCfg['lien_thong']['show'] ?? true,
+        'allow_register' => $tiersCfg['lien_thong']['allow_register'] ?? true,
+    ],
+    'thac_si' => [
+        'tab' => 'ts',
+        'tab_label' => "THẠC SĨ {$yearNow}",
+        'tab_icon' => 'fa-user-graduate',
+        'tab_active_class' => 'bg-white text-blue-700 shadow-xl shadow-black/20 md:scale-105',
+        'badge_bg' => 'bg-blue-400/20 border-blue-300/40',
+        'badge_dot' => 'bg-blue-400',
+        'badge_text_cls' => 'text-blue-300',
+        'badge_text' => "Tuyển sinh Thạc sĩ {$yearNow}",
+        'title_top' => 'CHINH PHỤC',
+        'title_highlight' => 'ĐỈNH CAO',
+        'title_grad' => 'from-blue-300 to-cyan-400',
+        'hero_desc' => 'Chương trình đào tạo Thạc sĩ chất lượng cao. Xét tuyển hồ sơ dựa trên điểm tốt nghiệp ĐH và chứng chỉ ngoại ngữ.',
+        'cta_label' => 'ĐĂNG KÝ THẠC SĨ',
+        'cta_cls' => 'bg-blue-500 text-white shadow-blue-500/30 hover:bg-blue-400',
+        'reg_url' => url('/register?he_dao_tao=thac_si'),
+        'card_title' => 'Thạc sĩ (Sau đại học)',
+        'card_border_hover' => 'hover:border-blue-300',
+        'card_bar' => 'from-blue-500 to-blue-700',
+        'card_icon_wrap' => 'bg-blue-50 text-blue-600',
+        'card_desc' => 'Chương trình đào tạo Thạc sĩ dành cho người có bằng Đại học. Xét tuyển dựa trên hồ sơ năng lực.',
+        'card_bullets' => [
+            'Xét tuyển hồ sơ + ngoại ngữ',
+            'Nhiều chuyên ngành hot',
+            'Giảng viên trình độ cao',
+        ],
+        'card_btn_cls' => 'bg-blue-600 text-white hover:bg-blue-700 shadow-blue-100',
+        'show' => $tiersCfg['thac_si']['show'] ?? true,
+        'allow_register' => $tiersCfg['thac_si']['allow_register'] ?? true,
+    ],
+];
+$visibleTiers = array_values(array_filter($tierCatalog, fn($t) => !empty($t['show'])));
+$openRegisterTiers = array_values(array_filter($visibleTiers, fn($t) => !empty($t['allow_register'])));
+$firstVisibleTab = !empty($visibleTiers) ? $visibleTiers[0]['tab'] : 'none';
+$visibleCount = count($visibleTiers);
+$cardsGridClass = match ($visibleCount) {
+    1 => 'grid-cols-1 max-w-md mx-auto',
+    2 => 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto',
+    default => 'grid-cols-1 md:grid-cols-3',
+};
+$firstOpenRegUrl = !empty($openRegisterTiers) ? $openRegisterTiers[0]['reg_url'] : null;
+?>
+<div x-data="{ activeTab: '<?= htmlspecialchars($firstVisibleTab) ?>' }" class="relative">
     <!-- Hero Background -->
     <div class="relative bg-gradient-to-br from-red-900 via-hvu-red to-red-800 text-white overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-hvu-gold rounded-full blur-3xl opacity-15 animate-pulse"></div>
         <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-red-950 rounded-full blur-3xl opacity-30"></div>
 
-        <!-- Tier Tabs Navigation -->
+        <!-- Tier Tabs Navigation (Dynamic) -->
+        <?php if (!empty($visibleTiers)): ?>
         <div class="container mx-auto px-4 pt-5 md:pt-8 relative z-20">
             <div class="flex flex-wrap gap-2 md:gap-3">
-                <button @click="activeTab = 'dh'"
-                    :class="activeTab === 'dh' ? 'bg-white text-red-800 shadow-xl shadow-black/20 md:scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
+                <?php foreach ($visibleTiers as $tier): ?>
+                <button @click="activeTab = '<?= $tier['tab'] ?>'"
+                    :class="activeTab === '<?= $tier['tab'] ?>' ? '<?= $tier['tab_active_class'] ?>' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
                     class="flex items-center gap-1.5 md:gap-3 px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all duration-300 transform">
-                    <i class="fas fa-university text-xs md:text-base"></i>
-                    <span>ĐẠI HỌC CHÍNH QUY</span>
+                    <i class="fas <?= $tier['tab_icon'] ?> text-xs md:text-base"></i>
+                    <span><?= htmlspecialchars($tier['tab_label']) ?></span>
+                    <?php if (!$tier['allow_register']): ?>
+                        <span class="px-1.5 py-0.5 text-[9px] rounded bg-black/20 font-semibold uppercase">Chưa mở</span>
+                    <?php endif; ?>
                 </button>
-                <button @click="activeTab = 'lt'"
-                    :class="activeTab === 'lt' ? 'bg-white text-emerald-700 shadow-xl shadow-black/20 md:scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
-                    class="flex items-center gap-1.5 md:gap-3 px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all duration-300 transform">
-                    <i class="fas fa-exchange-alt text-xs md:text-base"></i>
-                    <span>LIÊN THÔNG VLVH</span>
-                </button>
-                <button @click="activeTab = 'ts'"
-                    :class="activeTab === 'ts' ? 'bg-white text-blue-700 shadow-xl shadow-black/20 md:scale-105' : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'"
-                    class="flex items-center gap-1.5 md:gap-3 px-3 sm:px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all duration-300 transform">
-                    <i class="fas fa-user-graduate text-xs md:text-base"></i>
-                    <span>THẠC SĨ <?= date('Y') ?></span>
-                </button>
+                <?php endforeach; ?>
             </div>
         </div>
+        <?php endif; ?>
 
         <!-- Hero Content Area -->
         <div class="container mx-auto px-4 py-8 md:py-12 relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
             <!-- Left: Dynamic Text Content -->
             <div class="md:w-1/2 space-y-5 text-center md:text-left">
 
-                <!-- Tab: ĐH Chính quy -->
-                <template x-if="activeTab === 'dh'">
-                    <div x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                <?php if (empty($visibleTiers)): ?>
+                    <div>
                         <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-hvu-gold/20 border border-hvu-gold/40 rounded-full mb-4">
                             <span class="w-2 h-2 bg-hvu-gold rounded-full animate-pulse"></span>
-                            <span class="text-hvu-gold text-xs font-bold uppercase tracking-wider">Tuyển sinh Đại học Chính quy <?= date('Y') ?></span>
+                            <span class="text-hvu-gold text-xs font-bold uppercase tracking-wider">Cổng Thông tin Tuyển sinh <?= $yearNow ?></span>
                         </div>
                         <h1 class="text-3xl md:text-6xl font-black font-heading leading-tight">
                             KHÁT VỌNG <br />
                             <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">VƯƠN XA</span>
                         </h1>
                         <p class="text-base md:text-lg text-red-100 font-medium max-w-lg mx-auto md:mx-0 leading-relaxed">
-                            Đăng ký xét tuyển Đại học chính quy tại Trường Đại học Hùng Vương.
-                            Xét tuyển bằng Học bạ THPT, Điểm thi THPT, Chứng chỉ quốc tế.
+                            Chào mừng đến với Cổng Thông tin Tuyển sinh Trường Đại học Hùng Vương. Hiện các đợt đăng ký mới đang được chuẩn bị.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-4">
-                            <a href="<?= url('/register') ?>" class="px-8 py-4 bg-hvu-gold text-red-900 font-black rounded-xl shadow-lg shadow-yellow-500/30 hover:bg-white hover:scale-105 transition transform text-center">
-                                ĐĂNG KÝ XÉT TUYỂN
-                            </a>
                             <a href="<?= url('/login') ?>" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition text-center">
-                                ĐĂNG NHẬP
+                                ĐĂNG NHẬP HỒ SƠ
                             </a>
                         </div>
                     </div>
-                </template>
-
-                <!-- Tab: Liên thông VLVH -->
-                <template x-if="activeTab === 'lt'">
-                    <div x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-400/20 border border-emerald-300/40 rounded-full mb-4">
-                            <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-                            <span class="text-emerald-300 text-xs font-bold uppercase tracking-wider">Đại học Liên thông VLVH <?= date('Y') ?></span>
+                <?php else: ?>
+                    <?php foreach ($visibleTiers as $tier): ?>
+                    <template x-if="activeTab === '<?= $tier['tab'] ?>'">
+                        <div x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 <?= $tier['badge_bg'] ?> border rounded-full mb-4">
+                                <span class="w-2 h-2 <?= $tier['badge_dot'] ?> rounded-full animate-pulse"></span>
+                                <span class="<?= $tier['badge_text_cls'] ?> text-xs font-bold uppercase tracking-wider"><?= htmlspecialchars($tier['badge_text']) ?></span>
+                            </div>
+                            <h1 class="text-3xl md:text-6xl font-black font-heading leading-tight">
+                                <?= htmlspecialchars($tier['title_top']) ?> <br />
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r <?= $tier['title_grad'] ?>"><?= htmlspecialchars($tier['title_highlight']) ?></span>
+                            </h1>
+                            <p class="text-base md:text-lg text-red-100 font-medium max-w-lg mx-auto md:mx-0 leading-relaxed">
+                                <?= htmlspecialchars($tier['hero_desc']) ?>
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-4">
+                                <?php if ($tier['allow_register']): ?>
+                                    <a href="<?= $tier['reg_url'] ?>" class="px-8 py-4 <?= $tier['cta_cls'] ?> font-black rounded-xl shadow-lg hover:scale-105 transition transform text-center">
+                                        <?= htmlspecialchars($tier['cta_label']) ?>
+                                    </a>
+                                <?php else: ?>
+                                    <span class="px-8 py-4 bg-white/15 border border-white/25 text-white/80 font-bold rounded-xl cursor-not-allowed text-center select-none">
+                                        <i class="fas fa-lock mr-2"></i> CHƯA MỞ ĐĂNG KÝ
+                                    </span>
+                                <?php endif; ?>
+                                <a href="<?= url('/login') ?>" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition text-center">
+                                    ĐĂNG NHẬP
+                                </a>
+                            </div>
                         </div>
-                        <h1 class="text-3xl md:text-6xl font-black font-heading leading-tight">
-                            NÂNG TẦM <br />
-                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-teal-400">TRI THỨC</span>
-                        </h1>
-                        <p class="text-base md:text-lg text-red-100 font-medium max-w-lg mx-auto md:mx-0 leading-relaxed">
-                            Chương trình liên thông từ Cao đẳng lên Đại học, vừa làm vừa học.
-                            Xét tuyển dựa trên bằng tốt nghiệp Cao đẳng và kết quả học tập.
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-4">
-                            <a href="<?= url('/register?he_dao_tao=lien_thong') ?>" class="px-8 py-4 bg-emerald-500 text-white font-black rounded-xl shadow-lg shadow-emerald-500/30 hover:bg-emerald-400 hover:scale-105 transition transform text-center">
-                                ĐĂNG KÝ LIÊN THÔNG
-                            </a>
-                            <a href="<?= url('/login') ?>" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition text-center">
-                                ĐĂNG NHẬP
-                            </a>
-                        </div>
-                    </div>
-                </template>
-
-                <!-- Tab: Thạc sĩ -->
-                <template x-if="activeTab === 'ts'">
-                    <div x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-400/20 border border-blue-300/40 rounded-full mb-4">
-                            <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
-                            <span class="text-blue-300 text-xs font-bold uppercase tracking-wider">Tuyển sinh Thạc sĩ <?= date('Y') ?></span>
-                        </div>
-                        <h1 class="text-3xl md:text-6xl font-black font-heading leading-tight">
-                            CHINH PHỤC <br />
-                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-400">ĐỈNH CAO</span>
-                        </h1>
-                        <p class="text-base md:text-lg text-red-100 font-medium max-w-lg mx-auto md:mx-0 leading-relaxed">
-                            Chương trình đào tạo Thạc sĩ chất lượng cao.
-                            Xét tuyển hồ sơ dựa trên điểm tốt nghiệp ĐH và chứng chỉ ngoại ngữ.
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-4">
-                            <a href="<?= url('/register?he_dao_tao=thac_si') ?>" class="px-8 py-4 bg-blue-500 text-white font-black rounded-xl shadow-lg shadow-blue-500/30 hover:bg-blue-400 hover:scale-105 transition transform text-center">
-                                ĐĂNG KÝ THẠC SĨ
-                            </a>
-                            <a href="<?= url('/login') ?>" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition text-center">
-                                ĐĂNG NHẬP
-                            </a>
-                        </div>
-                    </div>
-                </template>
+                    </template>
+                    <?php endforeach; ?>
+                <?php endif; ?>
 
                 <!-- Quick Stats (Always visible) -->
                 <div class="grid grid-cols-3 gap-2 sm:gap-6 pt-6 sm:pt-8 border-t border-white/10 mt-6 sm:mt-8">
@@ -228,9 +304,9 @@ if (isset($stepStatus)) {
                             <i class="fas fa-bullhorn"></i>
                         </div>
                         <div>
-                            <p class="font-black" style="color: #BE1E2D;">ĐANG MỞ ĐĂNG KÝ</p>
+                            <p class="font-black" style="color: #BE1E2D;"><?= !empty($openRegisterTiers) ? 'ĐANG MỞ ĐĂNG KÝ' : 'CỔNG TUYỂN SINH' ?></p>
                             <p class="text-[10px] text-gray-400 font-bold uppercase">
-                                <?= $activeSession ? 'ĐỢT ' . htmlspecialchars($activeSession['ten_dot']) : 'Tuyển sinh ' . date('Y') ?>
+                                <?= $activeSession ? 'ĐỢT ' . htmlspecialchars($activeSession['ten_dot']) : 'Tuyển sinh ' . $yearNow ?>
                             </p>
                         </div>
                     </div>
@@ -262,9 +338,9 @@ if (isset($stepStatus)) {
                     <i class="fas fa-bullhorn"></i>
                 </div>
                 <div>
-                    <p class="font-black text-sm" style="color: #BE1E2D;">ĐANG MỞ ĐĂNG KÝ</p>
+                    <p class="font-black text-sm" style="color: #BE1E2D;"><?= !empty($openRegisterTiers) ? 'ĐANG MỞ ĐĂNG KÝ' : 'CỔNG TUYỂN SINH' ?></p>
                     <p class="text-[9px] text-gray-400 font-bold uppercase">
-                        <?= $activeSession ? 'ĐỢT ' . htmlspecialchars($activeSession['ten_dot']) : 'Tuyển sinh ' . date('Y') ?>
+                        <?= $activeSession ? 'ĐỢT ' . htmlspecialchars($activeSession['ten_dot']) : 'Tuyển sinh ' . $yearNow ?>
                     </p>
                 </div>
             </div>
@@ -273,84 +349,55 @@ if (isset($stepStatus)) {
 </div>
 
 <!-- ============================================================ -->
-<!-- 3-IN-1 PROGRAM CARDS (Guest Only)                            -->
+<!-- PROGRAM CARDS (Dynamic by Admin Settings, Guest Only)        -->
 <!-- ============================================================ -->
+<?php if (!empty($visibleTiers)): ?>
 <div class="bg-gray-50 py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
             <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase tracking-tight">Chọn bậc đào tạo phù hợp với bạn</h2>
-            <p class="text-gray-500 mt-2 max-w-2xl mx-auto">Trường Đại học Hùng Vương tuyển sinh 3 bậc đào tạo. Hãy chọn chương trình phù hợp để bắt đầu đăng ký.</p>
+            <p class="text-gray-500 mt-2 max-w-2xl mx-auto">
+                Trường Đại học Hùng Vương hiện hiển thị <?= $visibleCount ?> bậc đào tạo. Hãy chọn chương trình phù hợp để bắt đầu đăng ký.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            <!-- Card 1: ĐH Chính quy -->
-            <div class="group relative bg-white rounded-2xl border border-gray-200 hover:border-red-300 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
-                <div class="h-2 bg-gradient-to-r from-red-600 to-red-800"></div>
-                <div class="p-6 md:p-8">
-                    <div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-university text-2xl text-hvu-red"></i>
+        <div class="grid <?= $cardsGridClass ?> gap-6 md:gap-8">
+            <?php foreach ($visibleTiers as $tier): ?>
+            <div class="group relative bg-white rounded-2xl border border-gray-200 <?= $tier['card_border_hover'] ?> shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="h-2 bg-gradient-to-r <?= $tier['card_bar'] ?>"></div>
+                    <div class="p-6 md:p-8 pb-4">
+                        <div class="w-14 h-14 rounded-2xl <?= $tier['card_icon_wrap'] ?> flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fas <?= $tier['tab_icon'] ?> text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-gray-900 mb-2"><?= htmlspecialchars($tier['card_title']) ?></h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                            <?= htmlspecialchars($tier['card_desc']) ?>
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600 mb-4">
+                            <?php foreach ($tier['card_bullets'] as $bullet): ?>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> <?= htmlspecialchars($bullet) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
                     </div>
-                    <h3 class="text-xl font-black text-gray-900 mb-2">Đại học Chính quy</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
-                        Dành cho học sinh tốt nghiệp THPT. Xét tuyển bằng Học bạ, Điểm thi THPT, hoặc Chứng chỉ quốc tế (IELTS, SAT...).
-                    </p>
-                    <ul class="space-y-2 text-sm text-gray-600 mb-6">
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> <?= $homeSettings['stats_majors'] ?? '27' ?> ngành đào tạo</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Nhiều phương thức xét tuyển</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Hỗ trợ học bổng lên đến 100%</li>
-                    </ul>
-                    <a href="<?= url('/register') ?>" class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-hvu-red text-white font-bold rounded-xl hover:bg-red-700 transition shadow-lg shadow-red-100">
-                        <i class="fas fa-pen-alt"></i> Đăng ký ngay
-                    </a>
+                </div>
+                <div class="px-6 md:px-8 pb-6 md:pb-8 pt-2">
+                    <?php if ($tier['allow_register']): ?>
+                        <a href="<?= $tier['reg_url'] ?>" class="w-full flex items-center justify-center gap-2 px-6 py-3 <?= $tier['card_btn_cls'] ?> font-bold rounded-xl transition shadow-lg">
+                            <i class="fas fa-pen-alt"></i> Đăng ký ngay
+                        </a>
+                    <?php else: ?>
+                        <button type="button" disabled class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gray-100 text-gray-400 font-bold rounded-xl border border-gray-200 cursor-not-allowed">
+                            <i class="fas fa-lock"></i> Chưa mở đăng ký
+                        </button>
+                    <?php endif; ?>
                 </div>
             </div>
-
-            <!-- Card 2: Liên thông VLVH -->
-            <div class="group relative bg-white rounded-2xl border border-gray-200 hover:border-emerald-300 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
-                <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-600"></div>
-                <div class="p-6 md:p-8">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-exchange-alt text-2xl text-emerald-600"></i>
-                    </div>
-                    <h3 class="text-xl font-black text-gray-900 mb-2">Liên thông VLVH</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
-                        Dành cho người có bằng Cao đẳng/Trung cấp. Chương trình vừa làm vừa học, linh hoạt thời gian.
-                    </p>
-                    <ul class="space-y-2 text-sm text-gray-600 mb-6">
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Xét tuyển hồ sơ, không thi</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Học ngoài giờ hành chính</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Bằng ĐH chính quy nhà nước</li>
-                    </ul>
-                    <a href="<?= url('/register?he_dao_tao=lien_thong') ?>" class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition shadow-lg shadow-emerald-100">
-                        <i class="fas fa-pen-alt"></i> Đăng ký ngay
-                    </a>
-                </div>
-            </div>
-
-            <!-- Card 3: Thạc sĩ -->
-            <div class="group relative bg-white rounded-2xl border border-gray-200 hover:border-blue-300 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
-                <div class="h-2 bg-gradient-to-r from-blue-500 to-blue-700"></div>
-                <div class="p-6 md:p-8">
-                    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-user-graduate text-2xl text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-black text-gray-900 mb-2">Thạc sĩ (Sau đại học)</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
-                        Chương trình đào tạo Thạc sĩ dành cho người có bằng Đại học. Xét tuyển dựa trên hồ sơ năng lực.
-                    </p>
-                    <ul class="space-y-2 text-sm text-gray-600 mb-6">
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Xét tuyển hồ sơ + ngoại ngữ</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Nhiều chuyên ngành hot</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500 text-xs"></i> Giảng viên trình độ cao</li>
-                    </ul>
-                    <a href="<?= url('/register?he_dao_tao=thac_si') ?>" class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-100">
-                        <i class="fas fa-pen-alt"></i> Đăng ký ngay
-                    </a>
-                </div>
-            </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>
+<?php endif; ?>
 <?php endif; ?>
 
 <!-- ============================================================ -->
@@ -547,7 +594,7 @@ if (isset($stepStatus)) {
                     <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-100 -translate-y-1/2 hidden md:block z-0"></div>
                     <div class="grid grid-cols-1 md:grid-cols-<?= $totalSteps ?> gap-6 relative z-10">
                         <?php
-                        $stepLabels = [1 => 'Thông tin cá nhân', 2 => 'Học bạ THPT', 3 => 'Chứng chỉ ngoại ngữ quốc tế', 4 => 'Điểm thi 2026', 5 => 'Nguyện vọng'];
+                        $stepLabels = [1 => 'Thông tin cá nhân', 2 => 'Học bạ THPT', 3 => 'Chứng chỉ ngoại ngữ quốc tế', 4 => 'Điểm thi 2027', 5 => 'Nguyện vọng'];
                         $stepLabels[$totalSteps] = 'Nguyện vọng';
                         for ($s = 1; $s <= $totalSteps; $s++):
                             if ($s == 4 && !$enableTHPT) continue;
@@ -634,15 +681,28 @@ if (isset($stepStatus)) {
                 <div class="flex flex-col md:flex-row items-center text-center md:text-left">
                     <img loading="lazy" src="<?= url('/assets/img/Logo.png') ?>" alt="HVU Logo" class="hidden md:block w-14 h-14 object-contain md:mr-4 drop-shadow-sm filter hover:brightness-110 transition">
                     <div>
-                        <h2 class="text-lg md:text-xl font-bold font-sans text-gray-900 uppercase leading-none tracking-tight">THÔNG TIN TUYỂN SINH NĂM 2026</h2>
+                        <h2 class="text-lg md:text-xl font-bold font-sans text-gray-900 uppercase leading-none tracking-tight">THÔNG TIN TUYỂN SINH NĂM 2027</h2>
                         <p class="text-sm text-gray-500 font-medium mt-1 uppercase tracking-wider">Mã trường: <span class="text-hvu-red font-bold">THV</span></p>
                     </div>
                 </div>
-                <a href="<?= url('/register') ?>" class="hidden md:flex px-5 py-2.5 bg-hvu-red text-white font-bold font-sans rounded-lg text-sm uppercase tracking-widest hover:bg-red-800 transition shadow-lg shadow-red-100 items-center">
+                <?php if ($tiersCfg['dai_hoc']['allow_register'] ?? true): ?>
+                <a href="<?= url('/register?he_dao_tao=dai_hoc') ?>" class="hidden md:flex px-5 py-2.5 bg-hvu-red text-white font-bold font-sans rounded-lg text-sm uppercase tracking-widest hover:bg-red-800 transition shadow-lg shadow-red-100 items-center">
                     Đăng ký xét tuyển <i class="fas fa-arrow-right ml-2"></i>
                 </a>
+                <?php endif; ?>
             </div>
 
+            <?php
+            $formatComboList = static function (string $raw, array $map): array {
+                $parts = array_values(array_filter(array_map('trim', explode(',', $raw))));
+                $items = [];
+                foreach ($parts as $part) {
+                    $code = strtoupper($part);
+                    $items[] = $map[$code] ?? ['code' => $code, 'label' => $code, 'title' => $code];
+                }
+                return $items;
+            };
+            ?>
             <!-- Desktop Table -->
             <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left border-collapse font-sans text-sm">
@@ -662,7 +722,14 @@ if (isset($stepStatus)) {
                                     <td class="px-5 py-2.5 text-gray-900 font-medium align-middle"><?= htmlspecialchars($major['ten_nganh']) ?></td>
                                     <td class="px-4 py-2.5 text-center text-gray-600 font-medium align-middle"><?= str_replace(['.1', '.2'], '', $major['ma_nganh']) ?></td>
                                     <td class="px-4 py-2.5 text-center text-gray-600 font-medium align-middle"><?= $major['chi_tieu'] ?: '--' ?></td>
-                                    <td class="px-4 py-2.5 text-center text-gray-600 font-medium align-middle uppercase"><?= $major['combination_list'] ?: $major['khoi_xet_tuyen'] ?></td>
+                                    <td class="px-4 py-2.5 text-center text-gray-600 font-medium align-middle uppercase">
+                                        <?php $comboItems = $formatComboList((string)($major['combination_list'] ?: ($major['khoi_xet_tuyen'] ?? '')), $comboMap ?? []); ?>
+                                        <?php if (!empty($comboItems)): ?>
+                                            <?php foreach ($comboItems as $ciIdx => $ci): ?><?= $ciIdx > 0 ? ', ' : '' ?><span class="hv-combo-tip cursor-help hover:text-hvu-red transition-colors" data-tooltip="<?= htmlspecialchars($ci['title']) ?>" title="<?= htmlspecialchars($ci['title']) ?>"><?= htmlspecialchars($ci['code']) ?></span><?php endforeach; ?>
+                                        <?php else: ?>
+                                            --
+                                        <?php endif; ?>
+                                    </td>
                                     <td class="px-5 py-2.5 text-center align-middle">
                                         <?php if ($major['diem_nam_truoc'] > 0): ?>
                                             <span class="text-hvu-red font-bold group-hover:scale-105 inline-block transition-transform"><?= number_format($major['diem_nam_truoc'], 3) ?></span>
@@ -702,7 +769,14 @@ if (isset($stepStatus)) {
                                     <div class="px-5 py-2.5 bg-gray-50/80 border-t border-gray-100 space-y-1">
                                         <p class="text-[12px] text-gray-600">
                                             <span class="text-gray-400 font-semibold">Tổ hợp xét:</span>
-                                            <span class="font-bold text-gray-800 uppercase"><?= $major['combination_list'] ?: ($major['khoi_xet_tuyen'] ?: '--') ?></span>
+                                            <?php $mobileCombos = $formatComboList((string)($major['combination_list'] ?: ($major['khoi_xet_tuyen'] ?? '')), $comboMap ?? []); ?>
+                                            <span class="font-bold text-gray-800 uppercase">
+                                                <?php if (!empty($mobileCombos)): ?>
+                                                    <?php foreach ($mobileCombos as $mcIdx => $mc): ?><?= $mcIdx > 0 ? ', ' : '' ?><span title="<?= htmlspecialchars($mc['title']) ?>"><?= htmlspecialchars($mc['code']) ?></span><?php endforeach; ?>
+                                                <?php else: ?>
+                                                    --
+                                                <?php endif; ?>
+                                            </span>
                                         </p>
                                         <p class="text-[12px] text-gray-600">
                                             <span class="text-gray-400 font-semibold">Điểm chuẩn 2026:</span>
@@ -736,11 +810,13 @@ if (isset($stepStatus)) {
                 </script>
             </div>
 
+            <?php if ($tiersCfg['dai_hoc']['allow_register'] ?? true): ?>
             <div class="md:hidden p-4 border-t border-gray-100">
-                <a href="<?= url('/register') ?>" class="w-full py-3 bg-hvu-red text-white font-bold font-sans rounded-xl text-sm uppercase tracking-widest hover:bg-red-800 transition shadow-lg flex items-center justify-center">
+                <a href="<?= url('/register?he_dao_tao=dai_hoc') ?>" class="w-full py-3 bg-hvu-red text-white font-bold font-sans rounded-xl text-sm uppercase tracking-widest hover:bg-red-800 transition shadow-lg flex items-center justify-center">
                     Đăng ký xét tuyển <i class="fas fa-arrow-right ml-2"></i>
                 </a>
             </div>
+            <?php endif; ?>
         </div>
 
         <!-- WHY HVU Section -->
@@ -858,9 +934,11 @@ if (isset($stepStatus)) {
                 <h2 class="text-2xl md:text-4xl font-black mb-3 uppercase">Sẵn sàng bắt đầu?</h2>
                 <p class="text-red-100 text-base md:text-lg max-w-xl mx-auto mb-6">Đăng ký xét tuyển ngay hôm nay để giữ chỗ. Hệ thống hỗ trợ 24/7.</p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="<?= url('/register') ?>" class="px-10 py-4 bg-hvu-gold text-red-900 font-black rounded-xl shadow-lg shadow-yellow-500/30 hover:bg-white hover:scale-105 transition transform">
+                    <?php if ($firstOpenRegUrl): ?>
+                    <a href="<?= $firstOpenRegUrl ?>" class="px-10 py-4 bg-hvu-gold text-red-900 font-black rounded-xl shadow-lg shadow-yellow-500/30 hover:bg-white hover:scale-105 transition transform">
                         ĐĂNG KÝ NGAY
                     </a>
+                    <?php endif; ?>
                     <a href="tel:0866993468" class="px-10 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition flex items-center justify-center gap-2">
                         <i class="fas fa-phone-alt"></i> 0866 993 468
                     </a>
@@ -871,5 +949,34 @@ if (isset($stepStatus)) {
     <?php endif; ?>
 
 </div>
+
+<div id="hv-combo-tooltip" class="fixed z-[9999] hidden pointer-events-none px-3 py-1.5 rounded-md bg-gray-900 text-white text-xs font-medium shadow-lg whitespace-nowrap" role="tooltip"></div>
+<script>
+(function () {
+    const tip = document.getElementById('hv-combo-tooltip');
+    if (!tip) return;
+    document.querySelectorAll('.hv-combo-tip').forEach(function (el) {
+        const text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        el.addEventListener('mouseenter', function () {
+            el.removeAttribute('title');
+            tip.textContent = text;
+            tip.classList.remove('hidden');
+            const rect = el.getBoundingClientRect();
+            const tipW = tip.offsetWidth;
+            const tipH = tip.offsetHeight;
+            let left = rect.left + (rect.width - tipW) / 2;
+            left = Math.max(8, Math.min(left, window.innerWidth - tipW - 8));
+            let top = rect.top - tipH - 8;
+            if (top < 8) top = rect.bottom + 8;
+            tip.style.left = left + 'px';
+            tip.style.top = top + 'px';
+        });
+        el.addEventListener('mouseleave', function () {
+            tip.classList.add('hidden');
+        });
+    });
+})();
+</script>
 
 <?php include __DIR__ . '/layouts/footer.php'; ?>

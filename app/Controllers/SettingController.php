@@ -47,6 +47,10 @@ class SettingController extends Controller
                 $this->masterData->setSetting($key, $value);
             }
 
+            // Clear cached tier visibility/registration settings and THPT step session flag
+            \App\Core\Cache::forget('admission_tiers_config');
+            unset($_SESSION['enable_thpt']);
+
             // Sync certain settings to cau_hinh table for frontend logic compatibility
             if (isset($_POST['settings']['home_announcement']) || isset($_POST['settings']['countdown_enabled'])) {
                 $masterDataRepo = new \App\Repositories\MasterDataRepository();

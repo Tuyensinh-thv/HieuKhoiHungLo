@@ -6,7 +6,7 @@ include __DIR__ . '/../layouts/header.php';
 <div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
     <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
         <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
-            <h2 class="text-2xl font-bold uppercase tracking-wide">Điểm thi THPT năm 2026</h2>
+            <h2 class="text-2xl font-bold uppercase tracking-wide">Điểm thi THPT năm 2027</h2>
             <p class="text-white/80 text-sm mt-1">Bước 4/<?= $totalStepsCount ?? 5 ?>: Cập nhật điểm thi THPT Quốc gia</p>
         </div>
 
@@ -18,7 +18,7 @@ include __DIR__ . '/../layouts/header.php';
                         4
                     </span>
                     <span class="text-xs font-bold text-gray-900 truncate">
-                        Điểm thi THPT năm 2026
+                        Điểm thi THPT năm 2027
                     </span>
                 </div>
                 <span class="text-[11px] font-mono font-bold text-gray-500">
@@ -120,7 +120,7 @@ include __DIR__ . '/../layouts/header.php';
                                         <i class="fas fa-clock text-xl"></i>
                                     </div>
                                     <h3 class="font-black text-gray-800 mb-2">Chưa có kết quả thi</h3>
-                                    <p class="text-xs text-gray-500">Tôi chưa dự thi hoặc chưa được cấp điểm thi THPT năm 2026.</p>
+                                    <p class="text-xs text-gray-500">Tôi chưa dự thi hoặc chưa được cấp điểm thi THPT năm 2027.</p>
                                 </div>
                             </label>
 
@@ -130,7 +130,7 @@ include __DIR__ . '/../layouts/header.php';
                                     <div class="w-12 h-12 rounded-2xl bg-gray-200 flex items-center justify-center text-gray-500 mb-4 peer-checked:bg-red-50 peer-checked:text-hvu-red">
                                         <i class="fas fa-check-circle text-xl"></i>
                                     </div>
-                                    <h3 class="font-black text-gray-800 mb-2">Đã có kết quả thi 2026</h3>
+                                    <h3 class="font-black text-gray-800 mb-2">Đã có kết quả thi 2027</h3>
                                     <p class="text-xs text-gray-500">Tôi đã biết điểm thi và muốn cập nhật ngay để xét tuyển.</p>
                                 </div>
                             </label>
@@ -169,7 +169,7 @@ include __DIR__ . '/../layouts/header.php';
                                         <thead>
                                             <tr class="bg-gray-100 text-gray-700 uppercase font-bold text-xs">
                                                 <th class="px-3 py-3 border whitespace-nowrap sticky left-0 bg-gray-100 z-20 shadow-sm" style="min-width: 150px;">Môn học</th>
-                                                <th class="px-3 py-3 border bg-red-50 text-hvu-red">Điểm thi THPT<br><span class="text-[10px] font-medium normal-case">(Năm 2026)</span></th>
+                                                <th class="px-3 py-3 border bg-red-50 text-hvu-red">Điểm thi THPT<br><span class="text-[10px] font-medium normal-case">(Năm 2027)</span></th>
                                             </tr>
                                         </thead>
                                         <tbody class="divide-y divide-gray-200 bg-white">

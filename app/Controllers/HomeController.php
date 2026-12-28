@@ -104,9 +104,32 @@ class HomeController extends Controller {
             ];
         }
 
-        // 4. Get Major Info - Lấy tất cả ngành (kể cả ngành tạm tắt đăng ký) để hiển thị điểm chuẩn
+        // 4. Get Major Info - Lấy danh sách ngành đang kích hoạt (năm tuyển sinh 2027)
         $masterData = new \App\Models\MasterData();
-        $majors = $masterData->getMajorsWithCombinations();
+        $majors = $masterData->getActiveMajorsWithCombinations();
+        $combos = $masterData->getCombinations();
+        $comboMap = [];
+        foreach ($combos as $c) {
+            $code = strtoupper(trim((string)($c['ma_to_hop'] ?? '')));
+            if ($code === '') {
+                continue;
+            }
+            $subjectCodes = array_values(array_filter([
+                strtoupper(trim((string)($c['mon1_ma'] ?? ''))),
+                strtoupper(trim((string)($c['mon2_ma'] ?? ''))),
+                strtoupper(trim((string)($c['mon3_ma'] ?? ''))),
+            ]));
+            $subjectNames = array_values(array_filter([
+                trim((string)($c['mon1_ten'] ?? '')),
+                trim((string)($c['mon2_ten'] ?? '')),
+                trim((string)($c['mon3_ten'] ?? '')),
+            ]));
+            $comboMap[$code] = [
+                'code' => $code,
+                'label' => !empty($subjectCodes) ? ($code . ' (' . implode('-', $subjectCodes) . ')') : $code,
+                'title' => !empty($subjectCodes) ? implode('-', $subjectCodes) : $code,
+            ];
+        }
 
         $conditions = '';
         $homeSettings = [
@@ -146,6 +169,7 @@ class HomeController extends Controller {
             'categories' => $categories,
             'newsByCategory' => $newsByCategory,
             'majors' => $majors,
+            'comboMap' => $comboMap,
             'activeSession' => $activeSession,
             'conditions' => $conditions,
             'homeSettings' => $homeSettings,

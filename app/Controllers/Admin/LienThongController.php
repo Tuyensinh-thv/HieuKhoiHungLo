@@ -65,6 +65,7 @@ class LienThongController extends Controller
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $status = $_POST['status'] ?? 'DaDuyet';
             $note = trim($_POST['note'] ?? '');
             $adminId = $_SESSION['admin_id'];
@@ -146,12 +147,15 @@ class LienThongController extends Controller
 
         // Xử lý POST chốt trúng tuyển
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['confirm_admission'])) {
-            $selectedIds = $_POST['admitted_ids'] ?? [];
+            $this->validateCsrf();
+            $selectedIds = array_values(array_filter(array_map('intval', $_POST['admitted_ids'] ?? []), fn($v) => $v > 0));
             if (!empty($selectedIds)) {
-                $inQuery = implode(',', array_map('intval', $selectedIds));
-                $db->exec("UPDATE ho_so_lien_thong SET trang_thai = 'TrungTuyen', ngay_duyet = NOW(), nguoi_duyet_id = " . intval($_SESSION['admin_id']) . " WHERE id IN ($inQuery)");
-                
-                $db->prepare("UPDATE ho_so_lien_thong SET trang_thai = 'KhongTrungTuyen' WHERE ma_nganh_dang_ky = :ma AND id NOT IN ($inQuery)")->execute([':ma' => $selectedMajor]);
+                $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
+                $stmtAdmit = $db->prepare("UPDATE ho_so_lien_thong SET trang_thai = 'TrungTuyen', ngay_duyet = NOW(), nguoi_duyet_id = ? WHERE id IN ($placeholders)");
+                $stmtAdmit->execute(array_merge([intval($_SESSION['admin_id'])], $selectedIds));
+
+                $stmtReject = $db->prepare("UPDATE ho_so_lien_thong SET trang_thai = 'KhongTrungTuyen' WHERE ma_nganh_dang_ky = ? AND id NOT IN ($placeholders)");
+                $stmtReject->execute(array_merge([$selectedMajor], $selectedIds));
 
                 $_SESSION['flash_message'] = 'Đã phê duyệt công nhận trúng tuyển cho ' . count($selectedIds) . ' thí sinh Đại học Liên thông!';
                 $this->redirect(url('/admin/lien-thong/admission-run?ma_nganh=' . urlencode($selectedMajor)));

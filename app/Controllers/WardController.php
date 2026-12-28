@@ -29,25 +29,44 @@ class WardController extends Controller {
         }
     }
 
+    private function extractFilters(string $defaultSort = 'ma_tinh'): array {
+        $isActive = (string)($_GET['is_active'] ?? '');
+        if (!in_array($isActive, ['', '1', '0'], true)) {
+            $isActive = '';
+        }
+        $dir = strtoupper((string)($_GET['dir'] ?? 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
+
+        return [
+            'search' => trim((string)($_GET['search'] ?? '')),
+            'ma_tinh' => trim((string)($_GET['ma_tinh'] ?? '')),
+            'ten_tinh' => trim((string)($_GET['ten_tinh'] ?? '')),
+            'ma_xa' => trim((string)($_GET['ma_xa'] ?? '')),
+            'ten_xa' => trim((string)($_GET['ten_xa'] ?? '')),
+            'is_active' => $isActive,
+            'sort' => trim((string)($_GET['sort'] ?? $defaultSort)) ?: $defaultSort,
+            'dir' => $dir,
+        ];
+    }
+
     public function index() {
-        $search = $_GET['search'] ?? '';
-        $maTinh = $_GET['ma_tinh'] ?? '';
-        $sort = $_GET['sort'] ?? 'ma_tinh';
-        $dir = $_GET['dir'] ?? 'ASC';
-        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+        $filters = $this->extractFilters('ma_tinh');
+        $page = max(1, isset($_GET['page']) ? (int)$_GET['page'] : 1);
         $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 10;
-        
-        $limit = in_array($limit, [10, 20, 50, 100]) ? $limit : 10;
+
+        $limit = in_array($limit, [10, 20, 50, 100], true) ? $limit : 10;
+
+        $totalRecords = $this->masterData->countWardsFiltered($filters);
+        $totalPages = (int)ceil($totalRecords / $limit);
+        if ($totalPages > 0 && $page > $totalPages) {
+            $page = $totalPages;
+        }
         $offset = ($page - 1) * $limit;
 
-        $totalRecords = $this->masterData->countWardsFiltered($search, $maTinh);
-        $totalPages = ceil($totalRecords / $limit);
+        $wards = $this->masterData->getWardsPaginated($filters, $filters['sort'], $filters['dir'], $limit, $offset);
 
-        $wards = $this->masterData->getWardsPaginated($search, $maTinh, $sort, $dir, $limit, $offset);
-        
         // Provinces still needed for filters and create dropdown
         $provinces = $this->masterData->getProvinces();
-        
+
         $this->view('admin/master_data/wards', [
             'wards' => $wards,
             'provinces' => $provinces,
@@ -56,12 +75,7 @@ class WardController extends Controller {
             'totalPages' => $totalPages,
             'totalRecords' => $totalRecords,
             'limit' => $limit,
-            'filters' => [
-                'search' => $search,
-                'ma_tinh' => $maTinh,
-                'sort' => $sort,
-                'dir' => $dir
-            ]
+            'filters' => $filters,
         ]);
     }
 
@@ -69,11 +83,15 @@ class WardController extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
             $oldMa = $_POST['old_ma'] ?? '';
+            $isActive = isset($_POST['is_active'])
+                ? (in_array((string)$_POST['is_active'], ['1', 'true', 'on'], true) ? 'true' : 'false')
+                : 'true';
+
             $data = [
                 'ma_xa' => $_POST['ma_xa'],
                 'ten_xa' => $_POST['ten_xa'],
                 'ma_tinh' => $_POST['ma_tinh'],
-                'is_active' => true
+                'is_active' => $isActive,
             ];
 
             if ($oldMa) {
@@ -140,12 +158,9 @@ class WardController extends Controller {
 
     public function export() {
         $this->validateCsrf();
-        $search = $_GET['search'] ?? '';
-        $maTinh = $_GET['ma_tinh'] ?? '';
-        $sort = $_GET['sort'] ?? 'ma_tinh';
-        $dir = $_GET['dir'] ?? 'ASC';
+        $filters = $this->extractFilters('ma_tinh');
 
-        $wards = $this->masterData->getWardsPaginated($search, $maTinh, $sort, $dir, 100000, 0);
+        $wards = $this->masterData->getWardsPaginated($filters, $filters['sort'], $filters['dir'], 100000, 0);
         
         $data = [];
         foreach ($wards as $row) {
@@ -209,7 +224,8 @@ class WardController extends Controller {
                     // Pre-create generic province just in case to maintain foreign key integrity
                     $this->masterData->create('dm_tinh', [
                         'ma_tinh' => $ma_tinh,
-                        'ten_tinh' => 'Tỉnh/TP ' . $ma_tinh
+                        'ten_tinh' => 'Tỉnh/TP ' . $ma_tinh,
+                        'is_active' => 'true'
                     ]);
                     $provMap[$ma_tinh] = true;
                 }
@@ -265,7 +281,8 @@ class WardController extends Controller {
                 if (!isset($provMap[$ma_tinh])) {
                     $this->masterData->create('dm_tinh', [
                         'ma_tinh' => $ma_tinh,
-                        'ten_tinh' => 'Tỉnh/TP ' . $ma_tinh
+                        'ten_tinh' => 'Tỉnh/TP ' . $ma_tinh,
+                        'is_active' => 'true'
                     ]);
                     $provMap[$ma_tinh] = true;
                 }

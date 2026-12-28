@@ -170,6 +170,96 @@
                 </div>
             </div>
 
+            <!-- Multi-tier Admission Dynamic Visibility & Registration Controls -->
+            <?php
+            $settingsMap = [];
+            foreach ($settings as $s) {
+                $settingsMap[$s['key']] = $s['value'];
+            }
+            $tierRows = [
+                [
+                    'key' => 'dai_hoc',
+                    'name' => 'Đại học Chính quy',
+                    'desc' => 'Xét tuyển học bạ THPT, điểm thi THPT và chứng chỉ quốc tế.',
+                    'icon' => 'fa-university',
+                    'badge' => 'bg-red-50 text-red-700',
+                    'show_key' => 'show_tier_dai_hoc',
+                    'reg_key' => 'allow_register_dai_hoc',
+                ],
+                [
+                    'key' => 'lien_thong',
+                    'name' => 'Đại học Liên thông (VLVH)',
+                    'desc' => 'Liên thông từ Trung cấp, Cao đẳng lên Đại học, vừa làm vừa học.',
+                    'icon' => 'fa-exchange-alt',
+                    'badge' => 'bg-emerald-50 text-emerald-700',
+                    'show_key' => 'show_tier_lien_thong',
+                    'reg_key' => 'allow_register_lien_thong',
+                ],
+                [
+                    'key' => 'thac_si',
+                    'name' => 'Thạc sĩ (Sau đại học)',
+                    'desc' => 'Xét tuyển hồ sơ văn bằng Đại học và chuẩn ngoại ngữ.',
+                    'icon' => 'fa-user-graduate',
+                    'badge' => 'bg-blue-50 text-blue-700',
+                    'show_key' => 'show_tier_thac_si',
+                    'reg_key' => 'allow_register_thac_si',
+                ],
+            ];
+            ?>
+            <div class="px-6 py-4 border-t border-b border-gray-200 bg-gray-50">
+                <h3 class="text-base font-medium text-gray-900 flex items-center">
+                    <i class="fas fa-layer-group mr-2 text-blue-700"></i>
+                    Cấu hình hiển thị &amp; mở đăng ký từng hệ đào tạo
+                </h3>
+                <p class="text-xs text-gray-500 mt-0.5">Điều khiển động các tab/card trên Trang chủ, trang Chọn bậc học và khóa truy cập tại Controller khi hệ đào tạo chưa mở đăng ký.</p>
+            </div>
+
+            <div class="divide-y divide-gray-200">
+                <?php foreach ($tierRows as $tier): ?>
+                    <?php
+                    $isShow = ($settingsMap[$tier['show_key']] ?? '1') === '1';
+                    $isReg = ($settingsMap[$tier['reg_key']] ?? '1') === '1';
+                    ?>
+                    <div class="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-md <?= $tier['badge'] ?> flex items-center justify-center flex-shrink-0">
+                                <i class="fas <?= $tier['icon'] ?> text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900 mb-0.5"><?= htmlspecialchars($tier['name']) ?></h4>
+                                <p class="text-xs text-gray-500 max-w-md"><?= htmlspecialchars($tier['desc']) ?></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-6 sm:gap-8 ml-14 sm:ml-0 flex-shrink-0">
+                            <!-- Toggle Hiển thị -->
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-medium text-gray-700">Hiển thị</span>
+                                <div class="relative inline-block w-11 h-6 flex-shrink-0">
+                                    <input type="hidden" name="settings[<?= $tier['show_key'] ?>]" value="0">
+                                    <input type="checkbox" name="settings[<?= $tier['show_key'] ?>]" id="<?= $tier['show_key'] ?>" value="1" <?= $isShow ? 'checked' : '' ?>
+                                        class="sr-only peer">
+                                    <label for="<?= $tier['show_key'] ?>" class="block w-11 h-6 bg-gray-200 rounded-full cursor-pointer peer-checked:bg-blue-700 transition-colors"></label>
+                                    <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5 pointer-events-none"></div>
+                                </div>
+                            </div>
+
+                            <!-- Toggle Cho phép đăng ký -->
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-medium text-gray-700">Cho phép ĐK</span>
+                                <div class="relative inline-block w-11 h-6 flex-shrink-0">
+                                    <input type="hidden" name="settings[<?= $tier['reg_key'] ?>]" value="0">
+                                    <input type="checkbox" name="settings[<?= $tier['reg_key'] ?>]" id="<?= $tier['reg_key'] ?>" value="1" <?= $isReg ? 'checked' : '' ?>
+                                        class="sr-only peer">
+                                    <label for="<?= $tier['reg_key'] ?>" class="block w-11 h-6 bg-gray-200 rounded-full cursor-pointer peer-checked:bg-blue-700 transition-colors"></label>
+                                    <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5 pointer-events-none"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
             <!-- Submit -->
             <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-end">
                 <button type="submit" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-medium text-sm rounded-md shadow-sm transition">

@@ -25,6 +25,7 @@ class AcademicController extends Controller
     // Consolidated input for all 3 grades + transcript uploads
     public function step2()
     {
+        $this->guardTierRegistration('dai_hoc');
         $user = $this->thiSinhModel->findByCCCD($_SESSION['cccd']);
         $records = $this->academicRecordModel->getByCCCD($_SESSION['cccd']);
         $data = [10 => [], 11 => [], 12 => []];
@@ -144,6 +145,7 @@ class AcademicController extends Controller
     // Step 4: International Certifications
     public function step3()
     {
+        $this->guardTierRegistration('dai_hoc');
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
 

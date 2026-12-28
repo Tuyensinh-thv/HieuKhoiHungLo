@@ -322,7 +322,7 @@ class ExportService {
                            SELECT 1 FROM nguyen_vong nv 
                            WHERE nv.so_cccd = t.so_cccd 
                              AND nv.dot_tuyen_sinh_id = h.dot_tuyen_sinh_id
-                             AND nv.ma_nganh IN ('7140231', '7220201', '7220204')
+                             AND nv.ma_nganh IN ('7140231', '7220201', '7220204', '140238', '220201', '220204')
                        ) THEN 'Có' ELSE 'Không' END AS \"Đăng ký ngành xét CC\",
                        h.trang_thai AS \"Trạng thái hồ sơ\",
                        h.ghi_chu AS \"Ghi chú\",
@@ -397,7 +397,7 @@ class ExportService {
                 JOIN nguyen_vong nv ON t.so_cccd = nv.so_cccd AND h.dot_tuyen_sinh_id = nv.dot_tuyen_sinh_id
                 JOIN dm_nganh n ON nv.ma_nganh = n.ma_nganh
                 LEFT JOIN dm_tinh tinh_hk ON t.ma_tinh_ho_khau = tinh_hk.ma_tinh
-                WHERE (n.ma_nganh IN ('7140201', '7140206', '7140221', '7140222') OR t.so_cccd IN (SELECT DISTINCT so_cccd FROM diem_nang_khieu d WHERE d.dot_tuyen_sinh_id = h.dot_tuyen_sinh_id))";
+                WHERE (n.ma_nganh IN ('7140201', '7140206', '7140221', '7140222', '140201', '810302', '140206', '140221', '140222') OR t.so_cccd IN (SELECT DISTINCT so_cccd FROM diem_nang_khieu d WHERE d.dot_tuyen_sinh_id = h.dot_tuyen_sinh_id))";
 
         $params = [];
         if (!empty($filters['session_id'])) {

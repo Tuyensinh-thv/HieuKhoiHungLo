@@ -50,6 +50,9 @@ class SessionController extends Controller {
             ");
             $stmtYear->execute([$nam, 'Tuyển sinh Đại học ' . $nam]);
 
+            $allowedTiers = ['dai_hoc', 'lien_thong', 'thac_si'];
+            $heDaoTao = in_array($_POST['he_dao_tao'] ?? '', $allowedTiers, true) ? $_POST['he_dao_tao'] : 'dai_hoc';
+
             $data = [
                 'ten_dot' => $_POST['ten_dot'],
                 'nam_tuyen_sinh' => $nam,
@@ -60,7 +63,8 @@ class SessionController extends Controller {
                 'is_locked' => isset($_POST['is_locked']) ? 'true' : 'false',
                 'khoa_chinh_sua_diem' => isset($_POST['khoa_chinh_sua_diem']) ? 'true' : 'false',
                 'la_du_lieu_bo' => isset($_POST['la_du_lieu_bo']) ? 'true' : 'false',
-                'loai_xet_tuyen' => $_POST['loai_xet_tuyen'] ?? 'chinh_thuc'
+                'loai_xet_tuyen' => $_POST['loai_xet_tuyen'] ?? 'chinh_thuc',
+                'he_dao_tao' => $heDaoTao
             ];
 
             if ($id) {

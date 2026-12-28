@@ -47,64 +47,121 @@ ob_start();
     <?php endif; ?>
 
     <!-- Table Container -->
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-            <span class="text-xs font-medium text-gray-700 uppercase tracking-wider">Danh mục phương thức xét tuyển (<?= count($phuongThucList ?? []) ?>)</span>
-            <span class="text-xs text-gray-500">Đồng bộ quy định Bộ GD&ĐT</span>
-        </div>
-
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm text-gray-900" id="dataTable">
+    <?php
+    $maNoiBoList = array_values(array_unique(array_filter(array_map(fn($r) => (string)($r['ma_noi_bo'] ?? ''), $phuongThucList ?? []))));
+    sort($maNoiBoList);
+    ?>
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden hv-grid-wrapper">
+        <div class="overflow-x-auto hv-grid-scroll">
+            <table class="hv-grid-table" data-grid-key="phuong_thuc" data-grid-mode="client" id="dataTable">
                 <thead>
-                    <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
-                        <th class="py-3 px-4 w-12 text-center">STT</th>
-                        <th class="py-3 px-4 w-28">Mã PT</th>
-                        <th class="py-3 px-4">Tên Phương thức Xét tuyển</th>
-                        <th class="py-3 px-4 text-center w-32">Mã Nội Bộ</th>
-                        <th class="py-3 px-4 text-center w-36">Cờ (Flag) Ngành</th>
-                        <th class="py-3 px-4 text-center w-32">Trạng thái</th>
-                        <th class="py-3 px-4 text-center w-28">Thao tác</th>
+                    <tr class="hv-grid-head-titles">
+                        <th class="hv-col-ctrl" data-col-locked="true">
+                            <button type="button" class="hv-refresh-btn" title="Làm mới"><i class="fas fa-sync-alt"></i></button>
+                        </th>
+                        <th class="hv-col-tt" data-col-locked="true">TT</th>
+                        <th data-col-key="ma_phuong_thuc" data-col-label="Mã PT" data-sort-key="ma_phuong_thuc">
+                            <button type="button" class="hv-sort-btn"><span>Mã PT</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="ten_phuong_thuc" data-col-label="Tên Phương thức Xét tuyển" data-sort-key="ten_phuong_thuc">
+                            <button type="button" class="hv-sort-btn"><span>Tên Phương thức Xét tuyển</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="ma_noi_bo" data-col-label="Mã Nội Bộ" data-sort-key="ma_noi_bo">
+                            <button type="button" class="hv-sort-btn is-centered"><span>Mã Nội Bộ</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="flag_nganh" data-col-label="Cờ (Flag) Ngành" data-sort-key="flag_nganh">
+                            <button type="button" class="hv-sort-btn is-centered"><span>Cờ (Flag) Ngành</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="is_active" data-col-label="Trạng thái" data-sort-key="is_active">
+                            <button type="button" class="hv-sort-btn is-centered"><span>Trạng thái</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th class="hv-col-actions" data-col-locked="true">Chức năng</th>
+                    </tr>
+                    <tr class="hv-grid-head-filters">
+                        <th class="hv-col-ctrl">
+                            <button type="button" class="hv-clear-filters" title="Xóa bộ lọc"><i class="fas fa-th-large"></i></button>
+                        </th>
+                        <th class="hv-col-tt">#</th>
+                        <th data-col-key="ma_phuong_thuc">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="ma_phuong_thuc" placeholder="Mã PT">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="ten_phuong_thuc">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="ten_phuong_thuc" placeholder="Tên Phương thức Xét tuyển">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="ma_noi_bo">
+                            <select class="hv-filter-select" data-filter-key="ma_noi_bo">
+                                <option value="">Tất cả mã</option>
+                                <?php foreach ($maNoiBoList as $mnb): ?>
+                                    <option value="<?= htmlspecialchars($mnb) ?>"><?= htmlspecialchars($mnb) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </th>
+                        <th data-col-key="flag_nganh">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="flag_nganh" placeholder="Cờ Ngành">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="is_active">
+                            <select class="hv-filter-select" data-filter-key="is_active">
+                                <option value="">Tất cả</option>
+                                <option value="1">Áp dụng</option>
+                                <option value="0">Tạm ẩn</option>
+                            </select>
+                        </th>
+                        <?php include __DIR__ . '/partials/grid_column_config.php'; ?>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-200">
-                    <?php foreach ($phuongThucList as $row): ?>
-                        <tr class="hover:bg-gray-50/80 transition">
-                            <td class="py-3 px-4 text-center text-xs text-gray-500 font-normal"><?= $row['thu_tu'] ?></td>
-                            <td class="py-3 px-4 font-mono text-xs font-medium text-blue-800"><?= htmlspecialchars($row['ma_phuong_thuc']) ?></td>
-                            <td class="py-3 px-4 font-normal text-gray-900"><?= htmlspecialchars($row['ten_phuong_thuc']) ?></td>
-                            <td class="py-3 px-4 text-center">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium <?= $row['ma_noi_bo'] == '100' ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-purple-50 text-purple-800 border border-purple-200' ?>">
-                                    <?= htmlspecialchars($row['ma_noi_bo']) ?>
-                                </span>
-                            </td>
-                            <td class="py-3 px-4 text-center">
-                                <?php if (!empty($row['flag_nganh'])): ?>
-                                    <code class="px-2 py-0.5 bg-gray-100 rounded text-gray-700 font-mono text-xs border border-gray-200"><?= htmlspecialchars($row['flag_nganh']) ?></code>
-                                <?php else: ?>
-                                    <span class="text-gray-400 text-xs italic">Mặc định</span>
-                                <?php endif; ?>
-                            </td>
-                            <td class="py-3 px-4 text-center">
-                                <?php if ($row['is_active']): ?>
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                        Áp dụng
-                                    </span>
-                                <?php else: ?>
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-gray-100 text-gray-600 border border-gray-200">
-                                        Tạm ẩn
-                                    </span>
-                                <?php endif; ?>
-                            </td>
-                            <td class="py-3 px-4 text-center">
-                                <button type="button" 
-                                        onclick="openEditModal('<?= $row['ma_phuong_thuc'] ?>', '<?= htmlspecialchars($row['ten_phuong_thuc'], ENT_QUOTES) ?>', <?= $row['is_active'] ? 'true' : 'false' ?>)"
-                                        class="px-2.5 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa trạng thái">
-                                    Sửa
-                                </button>
-                            </td>
+                <tbody>
+                    <?php if (empty($phuongThucList)): ?>
+                        <tr class="hv-empty-row">
+                            <td data-hv-empty-cell colspan="8">Chưa có phương thức tuyển sinh nào.</td>
                         </tr>
-                    <?php endforeach; ?>
+                    <?php else: ?>
+                        <?php foreach ($phuongThucList as $idx => $row): ?>
+                            <?php $isActive = !empty($row['is_active']); ?>
+                            <tr>
+                                <td class="hv-col-ctrl text-center text-gray-400">—</td>
+                                <td class="hv-col-tt hv-cell-tt"><?= $row['thu_tu'] ?? ($idx + 1) ?></td>
+                                <td data-col-key="ma_phuong_thuc" data-sort-value="<?= htmlspecialchars($row['ma_phuong_thuc']) ?>" data-filter-value="<?= htmlspecialchars($row['ma_phuong_thuc']) ?>">
+                                    <?= htmlspecialchars($row['ma_phuong_thuc']) ?>
+                                </td>
+                                <td data-col-key="ten_phuong_thuc" data-sort-value="<?= htmlspecialchars($row['ten_phuong_thuc']) ?>" data-filter-value="<?= htmlspecialchars($row['ten_phuong_thuc']) ?>">
+                                    <?= htmlspecialchars($row['ten_phuong_thuc']) ?>
+                                </td>
+                                <td data-col-key="ma_noi_bo" class="text-center" data-filter-value="<?= htmlspecialchars((string)($row['ma_noi_bo'] ?? '')) ?>" data-sort-value="<?= htmlspecialchars((string)($row['ma_noi_bo'] ?? '')) ?>">
+                                    <span class="hv-grid-badge <?= ($row['ma_noi_bo'] ?? '') == '100' ? 'hv-grid-badge-info' : 'hv-grid-badge-warning' ?>">
+                                        <?= htmlspecialchars($row['ma_noi_bo']) ?>
+                                    </span>
+                                </td>
+                                <td data-col-key="flag_nganh" class="text-center" data-filter-value="<?= htmlspecialchars((string)($row['flag_nganh'] ?? '')) ?>" data-sort-value="<?= htmlspecialchars((string)($row['flag_nganh'] ?? '')) ?>">
+                                    <?= !empty($row['flag_nganh']) ? htmlspecialchars($row['flag_nganh']) : 'Mặc định' ?>
+                                </td>
+                                <td data-col-key="is_active" class="text-center" data-filter-value="<?= $isActive ? '1' : '0' ?>" data-sort-value="<?= $isActive ? 'Áp dụng' : 'Tạm ẩn' ?>">
+                                    <?php if ($isActive): ?>
+                                        <span class="hv-grid-badge hv-grid-badge-success">Áp dụng</span>
+                                    <?php else: ?>
+                                        <span class="hv-grid-badge">Tạm ẩn</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="hv-col-actions">
+                                    <div class="hv-action-group">
+                                        <button type="button"
+                                                onclick="openEditModal('<?= htmlspecialchars($row['ma_phuong_thuc'], ENT_QUOTES) ?>', '<?= htmlspecialchars($row['ten_phuong_thuc'], ENT_QUOTES) ?>', <?= $isActive ? 'true' : 'false' ?>)"
+                                                class="hv-action-icon hv-action-edit" title="Chỉnh sửa trạng thái">
+                                            <i class="fas fa-pen"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

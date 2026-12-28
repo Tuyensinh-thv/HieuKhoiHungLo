@@ -9,7 +9,7 @@ include __DIR__ . '/layouts/header.php';
             TÍNH ĐIỂM XÉT TUYỂN VÀO HVU
         </h1>
         <p class="text-blue-800 font-bold max-w-2xl mx-auto text-[11px] uppercase tracking-widest">
-            Công cụ hỗ trợ thí sinh xác định điểm xét tuyển & chọn tổ hợp tối ưu nhất năm 2026.
+            Công cụ hỗ trợ thí sinh xác định điểm xét tuyển & chọn tổ hợp tối ưu nhất năm 2027.
         </p>
     </div>
 </div>
@@ -149,7 +149,7 @@ main { padding-top: 0 !important; }
         <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
             <div class="px-4 py-2 bg-gray-50 border-b border-gray-200 flex items-center min-h-[40px]">
                 <h3 class="font-bold text-hvu-red uppercase text-[10px] flex items-center tracking-widest">
-                    <i class="fas fa-pen-nib text-hvu-red mr-2 text-xs"></i> Nhập điểm thi TN THPT 2026
+                    <i class="fas fa-pen-nib text-hvu-red mr-2 text-xs"></i> Nhập điểm thi TN THPT 2027
                 </h3>
             </div>
             <div class="flex-1 overflow-y-auto pt-[3px]">
@@ -194,11 +194,11 @@ main { padding-top: 0 !important; }
                     <i class="fas fa-user-graduate text-hvu-red mr-2 text-xs"></i> Thông tin dự tuyển
                 </h3>
             </div>
-            <div class="p-3 pb-2 flex-1 flex flex-col space-y-1">
-                <div class="flex items-center space-x-3">
-                    <label class="w-24 flex-shrink-0 text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-tight">Ngành đào tạo</label>
-                    <div class="relative flex-1">
-                        <select x-model="form.majorCode" class="w-full rounded-xl border border-gray-200 shadow-sm focus:border-hvu-red focus:ring-hvu-red p-2 transition-all appearance-none cursor-pointer bg-gray-50 hover:bg-white text-gray-900 text-xs font-semibold">
+            <div class="p-3 pb-3 flex-1 flex flex-col space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                    <label class="sm:w-24 flex-shrink-0 text-[10px] sm:text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-tight">Ngành đào tạo</label>
+                    <div class="relative flex-1 min-w-0 w-full">
+                        <select x-model="form.majorCode" class="w-full min-w-0 rounded-xl border border-gray-200 shadow-sm focus:border-hvu-red focus:ring-hvu-red p-2.5 sm:p-2 pr-8 transition-all appearance-none cursor-pointer bg-gray-50 hover:bg-white text-gray-900 text-xs font-semibold truncate">
                             <?php foreach ($majors as $major): ?>
                                 <option value="<?= htmlspecialchars($major['ma_nganh']) ?>">
                                     <?= htmlspecialchars($major['ten_nganh'] . ' (' . str_replace(['.1', '.2'], '', $major['ma_nganh']) . ')') ?>
@@ -211,19 +211,19 @@ main { padding-top: 0 !important; }
                     </div>
                 </div>
                 
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="flex items-center space-x-2">
-                        <label class="w-16 flex-shrink-0 text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-tight">Đối tượng</label>
-                        <select x-model="form.doiTuong" class="flex-1 rounded-xl border border-gray-200 shadow-sm focus:border-hvu-red text-xs p-2 bg-gray-50 font-medium">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
+                        <label class="sm:w-16 flex-shrink-0 text-[10px] sm:text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-tight">Đối tượng</label>
+                        <select x-model="form.doiTuong" class="w-full min-w-0 flex-1 rounded-xl border border-gray-200 shadow-sm focus:border-hvu-red text-xs p-2.5 sm:p-2 bg-gray-50 font-medium">
                             <option value="">Không ưu tiên</option>
                             <option value="DT1">Nhóm 1 (+2đ)</option>
                             <option value="DT2">Nhóm 2 (+1đ)</option>
                         </select>
                     </div>
 
-                    <div class="flex items-center space-x-2">
-                        <label class="w-16 flex-shrink-0 text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-tight">Khu vực</label>
-                        <select x-model="form.khuVuc" class="flex-1 rounded-xl border border-gray-200 shadow-sm focus:border-hvu-red text-xs p-2 bg-gray-50 font-medium">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
+                        <label class="sm:w-16 flex-shrink-0 text-[10px] sm:text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-tight">Khu vực</label>
+                        <select x-model="form.khuVuc" class="w-full min-w-0 flex-1 rounded-xl border border-gray-200 shadow-sm focus:border-hvu-red text-xs p-2.5 sm:p-2 bg-gray-50 font-medium">
                             <option value="KV3">KV3 (0đ)</option>
                             <option value="KV2">KV2 (0.25đ)</option>
                             <option value="KV2-NT">KV2-NT (0.5đ)</option>
@@ -294,26 +294,28 @@ main { padding-top: 0 !important; }
                     <p class="text-[9px] uppercase font-bold tracking-widest text-gray-400">Kết quả tối ưu</p>
                 </div>
                 
-                <div x-show="bestItem" x-cloak x-transition class="w-full p-3 space-y-1">
-                    <div class="flex items-start space-x-2">
-                        <span class="text-[11px] text-gray-500 font-bold w-36 flex-shrink-0 tracking-tight">Tổ hợp tối ưu:</span>
-                        <span class="text-[11px] text-blue-600 font-black uppercase" x-text="bestItem.ma_to_hop + ' (' + bestItem.details + ') - ' + bestItem.methodName"></span>
-                    </div>
-                    <div class="flex items-start space-x-2">
-                        <span class="text-[11px] text-gray-500 font-bold w-36 flex-shrink-0 tracking-tight">Điểm tổ hợp (quy đổi):</span>
-                        <span class="text-[11px] text-blue-600 font-black" x-text="bestItem.score.toFixed(3)"></span>
-                    </div>
-                    <div class="flex items-start space-x-2">
-                        <span class="text-[11px] text-gray-500 font-bold w-36 flex-shrink-0 tracking-tight">Điểm ưu tiên (quy đổi):</span>
-                        <span class="text-[11px] text-blue-600 font-black" x-text="bestItem.convPrio.toFixed(3)"></span>
-                    </div>
-                    <div class="pt-1">
-                        <div class="flex items-start space-x-2">
-                            <span class="text-[11px] text-red-700 font-bold w-36 flex-shrink-0 tracking-tight uppercase">Điểm xét tuyển:</span>
-                            <span class="text-[11px] font-black text-red-600 uppercase" x-text="bestItem.finalTotal.toFixed(3)"></span>
+                <template x-if="bestItem">
+                    <div class="w-full p-3 space-y-1.5">
+                        <div class="flex flex-col sm:flex-row sm:items-start gap-0.5 sm:gap-2">
+                            <span class="text-[11px] text-gray-500 font-bold sm:w-36 flex-shrink-0 tracking-tight">Tổ hợp tối ưu:</span>
+                            <span class="text-[11px] text-blue-600 font-black uppercase break-words" x-text="bestItem.ma_to_hop + ' (' + bestItem.details + ') - ' + bestItem.methodName"></span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-start sm:gap-2">
+                            <span class="text-[11px] text-gray-500 font-bold sm:w-36 flex-shrink-0 tracking-tight">Điểm tổ hợp (quy đổi):</span>
+                            <span class="text-[11px] text-blue-600 font-black" x-text="bestItem.score.toFixed(3)"></span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-start sm:gap-2">
+                            <span class="text-[11px] text-gray-500 font-bold sm:w-36 flex-shrink-0 tracking-tight">Điểm ưu tiên (quy đổi):</span>
+                            <span class="text-[11px] text-blue-600 font-black" x-text="bestItem.convPrio.toFixed(3)"></span>
+                        </div>
+                        <div class="pt-1 border-t border-gray-100">
+                            <div class="flex items-center justify-between sm:justify-start sm:gap-2">
+                                <span class="text-[11px] text-red-700 font-bold sm:w-36 flex-shrink-0 tracking-tight uppercase">Điểm xét tuyển:</span>
+                                <span class="text-xs font-black text-red-600 uppercase" x-text="bestItem.finalTotal.toFixed(3)"></span>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </template>
             </div>
         </div>
     </div>
@@ -338,10 +340,10 @@ function calculatorApp() {
         priorityMeta: <?= json_encode($priorityData) ?>,
         
         // App State
-        coefficient: 0.95,
+        coefficient: <?= json_encode((float)($heSoHocBa ?? 0.95)) ?>,
         scores: {}, // mapped at init
         form: {
-            majorCode: '7220204',
+            majorCode: '220204',
             khuVuc: 'KV3',
             doiTuong: ''
         },

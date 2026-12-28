@@ -1246,7 +1246,7 @@ class ScoreCalculationService {
         $nguongDiemTHPT = $majorDetails['nguong_diem_thpt'] ?? null;
         $nguongDiemXTN = $majorDetails['nguong_diem_xtn'] ?? null;
         $nguongDiemHocBa = $majorDetails['nguong_diem_hocba'] ?? null;
-        $isTalentPedagogy = in_array((string)$ma_nganh, ['7140201', '7140206', '7140221', '7140222']);
+        $isTalentPedagogy = in_array((string)$ma_nganh, ['7140201', '7140206', '7140221', '7140222', '140201', '140206', '140221', '140222', '810302']);
 
         // Quy chế Bộ GD&ĐT: TS01 (100) và TS04 (THPT + Năng khiếu) KHÔNG xét học bạ Giỏi/Khá
         // Chỉ áp dụng điều kiện học lực cho TS02 (200) và TS05 (Học bạ + Năng khiếu)
@@ -1255,13 +1255,13 @@ class ScoreCalculationService {
         }
 
         // TỰ ĐỘNG HÓA QUY CHẾ BỘ GD&ĐT CHO KHỐI NGÀNH SƯ PHẠM (PEDAGOGY)
-        // Nếu là ngành Sư phạm (71) và chưa có ngưỡng trong DB, mặc định là GIỎI (chỉ áp dụng cho xét học bạ)
-        if ($bestMethod !== '100' && strpos((string)$ma_nganh, '71') === 0 && !$nguongHocLuc) {
+        // Nếu là ngành Sư phạm (71xx hoặc 1402xx) và chưa có ngưỡng trong DB, mặc định là GIỎI (chỉ áp dụng cho xét học bạ)
+        if ($bestMethod !== '100' && (strpos((string)$ma_nganh, '71') === 0 || strpos((string)$ma_nganh, '1402') === 0) && !$nguongHocLuc) {
              $nguongHocLuc = 'Gioi';
              
-             // Các ngành đặc thù (Âm nhạc, Mỹ thuật, TDTT) - Cho phép mức KHÁ
-             $specificMajors = ['7140206', '7140221', '7140222'];
-             if (in_array($ma_nganh, $specificMajors)) {
+             // Các ngành đặc thù (Âm nhạc, Mỹ thuật, TDTT / HLTT) - Cho phép mức KHÁ
+             $specificMajors = ['7140206', '7140221', '7140222', '140206', '140221', '140222', '810302'];
+             if (in_array((string)$ma_nganh, $specificMajors)) {
                  $nguongHocLuc = 'Kha';
              }
         }
@@ -1385,8 +1385,8 @@ class ScoreCalculationService {
             }
         }
         
-        // 4. Kiểm tra điều kiện bổ sung đối với các ngành sư phạm năng khiếu (TT06/2026)
-        $isTalentPedagogy = in_array((string)$ma_nganh, ['7140201', '7140206', '7140221', '7140222']);
+        // 4. Kiểm tra điều kiện bổ sung đối với các ngành sư phạm/năng khiếu (TT06/2026)
+        $isTalentPedagogy = in_array((string)$ma_nganh, ['7140201', '7140206', '7140221', '7140222', '140201', '140206', '140221', '140222', '810302']);
         if ($isTalentPedagogy && is_array($details)) {
             $comboCode = $details['combo_code'] ?? null;
             $culturalRaw = 0;
@@ -1416,7 +1416,7 @@ class ScoreCalculationService {
                 $culturalWithPriority = $culturalRaw + $priorityScaled;
                 
                 // Xác định ngưỡng tối thiểu cho tổng 2 môn văn hóa từ database (13.33 hoặc 12.67)
-                $requiredCultural = $nguongDiemTHPT ? (float)$nguongDiemTHPT : (((string)$ma_nganh === '7140201' ) ? 13.33 : 12.67);
+                $requiredCultural = $nguongDiemTHPT ? (float)$nguongDiemTHPT : (in_array((string)$ma_nganh, ['7140201', '140201'], true) ? 13.33 : 12.67);
                 $requiredTotal = round($requiredCultural * 1.5, 1);
                 
                 // a. Kiểm tra ngưỡng 2 môn văn hóa + ưu tiên * 2/3
@@ -1490,11 +1490,11 @@ class ScoreCalculationService {
         
         $requiredThpt = 15.00;
         $requiredXTN = null;
-        $isSpecialPedagogy = in_array((string)$maNganh, ['7140206', '7140221', '7140222']);
+        $isSpecialPedagogy = in_array((string)$maNganh, ['7140206', '7140221', '7140222', '140206', '140221', '140222', '810302']);
         
         if ($bestMethod === '200' || $isSpecialPedagogy) {
-            // Nhóm Sư phạm (714)
-            if (strpos($maNganh, '714') === 0) {
+            // Nhóm Sư phạm (714 / 1402) & HLTT
+            if (strpos((string)$maNganh, '714') === 0 || strpos((string)$maNganh, '1402') === 0 || (string)$maNganh === '810302') {
                 if ($isSpecialPedagogy) {
                     $requiredThpt = 16.50;
                     $requiredXTN = 6.50;
@@ -1503,10 +1503,10 @@ class ScoreCalculationService {
                     $requiredXTN = 8.50;
                 }
             }
-            // Nhóm Sức khỏe (772)
-            elseif (strpos($maNganh, '772') === 0) {
+            // Nhóm Sức khỏe (772 / 720301)
+            elseif (strpos((string)$maNganh, '772') === 0 || strpos((string)$maNganh, '7203') === 0) {
                 $isNursingGroup = in_array((string)$maNganh, [
-                    '7720301', '7720501', '7720302', '7720303', '7720401', '7720402', '7720601'
+                    '7720301', '7720501', '7720302', '7720303', '7720401', '7720402', '7720601', '720301'
                 ]);
                 if ($isNursingGroup) {
                     $requiredThpt = 16.50;

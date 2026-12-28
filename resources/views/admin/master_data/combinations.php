@@ -57,81 +57,101 @@
     <?php endif; ?>
 
     <!-- Table Container -->
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
-        <form action="<?= url('/admin/master-data/combinations') ?>" method="POST" id="bulk-delete-form">
-            <input type="hidden" name="csrf_token" value="<?= (string) $this->csrfToken() ?>">
-            <input type="hidden" name="action" value="bulk_delete">
-            
-            <!-- Bulk actions toolbar -->
-            <div class="px-5 py-3 bg-gray-50 border-b border-gray-200 flex justify-between items-center hidden" id="bulk-actions">
-                <span class="text-xs font-medium text-gray-700">Đã chọn <strong id="selected-count" class="font-medium text-gray-900">0</strong> tổ hợp</span>
-                <button type="submit" onclick="return confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa các tổ hợp đã chọn?')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium rounded transition">
-                    <i class="fas fa-trash-alt text-[11px]"></i>
-                    <span>Xóa các mục đã chọn</span>
-                </button>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm text-gray-900">
-                    <thead>
-                        <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
-                            <th class="py-3 px-3.5 w-10 text-center">
-                                <input type="checkbox" id="select-all" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
-                            </th>
-                            <th class="py-3 px-4 w-12 text-center">STT</th>
-                            <th class="py-3 px-4">Mã tổ hợp</th>
-                            <th class="py-3 px-4">Môn thi 1</th>
-                            <th class="py-3 px-4">Môn thi 2</th>
-                            <th class="py-3 px-4">Môn thi 3</th>
-                            <th class="py-3 px-4 text-center w-28">Thao tác</th>
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden hv-grid-wrapper">
+        <div class="overflow-x-auto hv-grid-scroll">
+            <table class="hv-grid-table" data-grid-key="combinations" data-grid-mode="client">
+                <thead>
+                    <tr class="hv-grid-head-titles">
+                        <th class="hv-col-ctrl" data-col-locked="true">
+                            <button type="button" class="hv-refresh-btn" title="Làm mới"><i class="fas fa-sync-alt"></i></button>
+                        </th>
+                        <th class="hv-col-tt" data-col-locked="true">TT</th>
+                        <th data-col-key="ma_to_hop" data-col-label="Mã tổ hợp" data-sort-key="ma_to_hop">
+                            <button type="button" class="hv-sort-btn"><span>Mã tổ hợp</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="mon1_ten" data-col-label="Môn thi 1" data-sort-key="mon1_ten">
+                            <button type="button" class="hv-sort-btn"><span>Môn thi 1</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="mon2_ten" data-col-label="Môn thi 2" data-sort-key="mon2_ten">
+                            <button type="button" class="hv-sort-btn"><span>Môn thi 2</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="mon3_ten" data-col-label="Môn thi 3" data-sort-key="mon3_ten">
+                            <button type="button" class="hv-sort-btn"><span>Môn thi 3</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th class="hv-col-actions" data-col-locked="true">Chức năng</th>
+                    </tr>
+                    <tr class="hv-grid-head-filters">
+                        <th class="hv-col-ctrl">
+                            <button type="button" class="hv-clear-filters" title="Xóa bộ lọc"><i class="fas fa-th-large"></i></button>
+                        </th>
+                        <th class="hv-col-tt">#</th>
+                        <th data-col-key="ma_to_hop">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="ma_to_hop" placeholder="Mã tổ hợp">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="mon1_ten">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="mon1_ten" placeholder="Môn thi 1">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="mon2_ten">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="mon2_ten" placeholder="Môn thi 2">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="mon3_ten">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="mon3_ten" placeholder="Môn thi 3">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <?php include __DIR__ . '/partials/grid_column_config.php'; ?>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($combinations)): ?>
+                        <tr class="hv-empty-row">
+                            <td data-hv-empty-cell colspan="7">
+                                Chưa có tổ hợp môn nào trong hệ thống.
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200">
-                        <?php if (empty($combinations)): ?>
+                    <?php else: ?>
+                        <?php foreach ($combinations as $idx => $combo): ?>
                             <tr>
-                                <td colspan="7" class="py-12 px-4 text-center text-gray-500">
-                                    <i class="fas fa-layer-group text-3xl text-gray-300 mb-2 block"></i>
-                                    <span>Chưa có tổ hợp môn nào trong hệ thống.</span>
+                                <td class="hv-col-ctrl text-center text-gray-400">—</td>
+                                <td class="hv-col-tt hv-cell-tt"><?= $idx + 1 ?></td>
+                                <td data-col-key="ma_to_hop" data-sort-value="<?= htmlspecialchars($combo['ma_to_hop']) ?>" data-filter-value="<?= htmlspecialchars($combo['ma_to_hop']) ?>">
+                                    <?= htmlspecialchars($combo['ma_to_hop']) ?>
+                                </td>
+                                <td data-col-key="mon1_ten" data-sort-value="<?= htmlspecialchars($combo['mon1_ten'] ?? '--') ?>" data-filter-value="<?= htmlspecialchars($combo['mon1_ten'] ?? '') ?>">
+                                    <?= htmlspecialchars($combo['mon1_ten'] ?? '--') ?>
+                                </td>
+                                <td data-col-key="mon2_ten" data-sort-value="<?= htmlspecialchars($combo['mon2_ten'] ?? '--') ?>" data-filter-value="<?= htmlspecialchars($combo['mon2_ten'] ?? '') ?>">
+                                    <?= htmlspecialchars($combo['mon2_ten'] ?? '--') ?>
+                                </td>
+                                <td data-col-key="mon3_ten" data-sort-value="<?= htmlspecialchars($combo['mon3_ten'] ?? '--') ?>" data-filter-value="<?= htmlspecialchars($combo['mon3_ten'] ?? '') ?>">
+                                    <?= htmlspecialchars($combo['mon3_ten'] ?? '--') ?>
+                                </td>
+                                <td class="hv-col-actions">
+                                    <div class="hv-action-group">
+                                        <button type="button" onclick='editCombo(<?= json_encode($combo) ?>)' class="hv-action-icon hv-action-edit" title="Chỉnh sửa tổ hợp">
+                                            <i class="fas fa-pen"></i>
+                                        </button>
+                                        <button type="button" onclick="deleteSingle(<?= (int)$combo['id'] ?>)" class="hv-action-icon hv-action-delete" title="Xóa tổ hợp">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
-                        <?php else: ?>
-                            <?php foreach ($combinations as $idx => $combo): ?>
-                                <tr class="hover:bg-gray-50/80 transition">
-                                    <td class="py-3 px-3.5 text-center">
-                                        <input type="checkbox" name="ids[]" value="<?= $combo['id'] ?>" class="item-checkbox rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
-                                    </td>
-                                    <td class="py-3 px-4 text-center text-gray-500 text-xs font-normal">
-                                        <?= $idx + 1 ?>
-                                    </td>
-                                    <td class="py-3 px-4 font-mono text-sm font-medium text-blue-800">
-                                        <?= htmlspecialchars($combo['ma_to_hop']) ?>
-                                    </td>
-                                    <td class="py-3 px-4 text-gray-900 font-normal">
-                                        <?= htmlspecialchars($combo['mon1_ten'] ?? '--') ?>
-                                    </td>
-                                    <td class="py-3 px-4 text-gray-900 font-normal">
-                                        <?= htmlspecialchars($combo['mon2_ten'] ?? '--') ?>
-                                    </td>
-                                    <td class="py-3 px-4 text-gray-900 font-normal">
-                                        <?= htmlspecialchars($combo['mon3_ten'] ?? '--') ?>
-                                    </td>
-                                    <td class="py-3 px-4 text-center">
-                                        <div class="flex items-center justify-center gap-1.5">
-                                            <button type="button" onclick='editCombo(<?= json_encode($combo) ?>)' class="px-2 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa tổ hợp">
-                                                Sửa
-                                            </button>
-                                            <button type="button" onclick="deleteSingle(<?= (int)$combo['id'] ?>)" class="px-2 py-1 text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition" title="Xóa tổ hợp">
-                                                Xóa
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
-        </form>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 
@@ -282,32 +302,6 @@
         document.getElementById('import-modal').classList.add('hidden');
         document.getElementById('import-modal').classList.remove('flex');
     }
-
-    const selectAll = document.getElementById('select-all');
-    const checkboxes = document.querySelectorAll('.item-checkbox');
-    const bulkActions = document.getElementById('bulk-actions');
-    const selectedCount = document.getElementById('selected-count');
-
-    function updateBulkActions() {
-        const checked = document.querySelectorAll('.item-checkbox:checked');
-        if (checked.length > 0) {
-            bulkActions.classList.remove('hidden');
-            selectedCount.innerText = checked.length;
-        } else {
-            bulkActions.classList.add('hidden');
-        }
-    }
-
-    if (selectAll) {
-        selectAll.addEventListener('change', function() {
-            checkboxes.forEach(cb => cb.checked = this.checked);
-            updateBulkActions();
-        });
-    }
-
-    checkboxes.forEach(cb => {
-        cb.addEventListener('change', updateBulkActions);
-    });
 
     function deleteSingle(id) {
         if (confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa tổ hợp này? Hành động này sẽ hủy liên kết với các ngành đang sử dụng.')) {

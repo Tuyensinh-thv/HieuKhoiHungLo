@@ -25,9 +25,14 @@
     <?php
     $tailwindFile = __DIR__ . '/../../../public/assets/css/tailwind.min.css';
     $tailwindVer = file_exists($tailwindFile) ? filemtime($tailwindFile) : time();
+    $gridCssFile = __DIR__ . '/../../../public/assets/css/master-table-grid.css';
+    $gridCssVer = file_exists($gridCssFile) ? filemtime($gridCssFile) : time();
+    $gridJsFile = __DIR__ . '/../../../public/assets/js/master-table-grid.js';
+    $gridJsVer = file_exists($gridJsFile) ? filemtime($gridJsFile) : time();
     ?>
     <link rel="stylesheet" href="<?= url('/assets/css/tailwind.min.css?v=' . $tailwindVer) ?>" fetchpriority="high">
     <link rel="stylesheet" href="<?= url('/assets/css/hvu-components.css?v=' . $tailwindVer) ?>">
+    <link rel="stylesheet" href="<?= url('/assets/css/master-table-grid.css?v=' . $gridCssVer) ?>">
 
     <!-- Google Fonts — font-display=swap prevents FOIT -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -39,6 +44,7 @@
     <!-- Alpine.js self-hosted v3.14.9 — tránh phụ thuộc CDN bên ngoài -->
     <script defer src="<?= url('/assets/js/alpine-collapse.min.js') ?>"></script>
     <script defer src="<?= url('/assets/js/alpine.min.js') ?>"></script>
+    <script defer src="<?= url('/assets/js/master-table-grid.js?v=' . $gridJsVer) ?>"></script>
 
     <!-- jQuery & DataTables — Chỉ load khi view yêu cầu (giảm tải cho trang review, dashboard) -->
     <?php if (isset($needsDataTables) && $needsDataTables === true): ?>

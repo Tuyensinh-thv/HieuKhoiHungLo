@@ -29,21 +29,39 @@ class ProvinceController extends Controller {
         }
     }
 
+    private function extractFilters(string $defaultSort = 'ma_tinh'): array {
+        $isActive = (string)($_GET['is_active'] ?? '');
+        if (!in_array($isActive, ['', '1', '0'], true)) {
+            $isActive = '';
+        }
+        $dir = strtoupper((string)($_GET['dir'] ?? 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
+
+        return [
+            'search' => trim((string)($_GET['search'] ?? '')),
+            'ma_tinh' => trim((string)($_GET['ma_tinh'] ?? '')),
+            'ten_tinh' => trim((string)($_GET['ten_tinh'] ?? '')),
+            'is_active' => $isActive,
+            'sort' => trim((string)($_GET['sort'] ?? $defaultSort)) ?: $defaultSort,
+            'dir' => $dir,
+        ];
+    }
+
     public function index() {
-        $search = $_GET['search'] ?? '';
-        $sort = $_GET['sort'] ?? 'ma_tinh';
-        $dir = $_GET['dir'] ?? 'ASC';
-        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+        $filters = $this->extractFilters('ma_tinh');
+        $page = max(1, isset($_GET['page']) ? (int)$_GET['page'] : 1);
         $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 10;
-        
-        $limit = in_array($limit, [10, 20, 50, 100]) ? $limit : 10;
+
+        $limit = in_array($limit, [10, 20, 50, 100], true) ? $limit : 10;
+
+        $totalRecords = $this->masterData->countProvincesFiltered($filters);
+        $totalPages = (int)ceil($totalRecords / $limit);
+        if ($totalPages > 0 && $page > $totalPages) {
+            $page = $totalPages;
+        }
         $offset = ($page - 1) * $limit;
 
-        $totalRecords = $this->masterData->countProvincesFiltered($search);
-        $totalPages = ceil($totalRecords / $limit);
+        $provinces = $this->masterData->getProvincesPaginated($filters, $filters['sort'], $filters['dir'], $limit, $offset);
 
-        $provinces = $this->masterData->getProvincesPaginated($search, $sort, $dir, $limit, $offset);
-        
         $this->view('admin/master_data/provinces', [
             'provinces' => $provinces,
             'user' => $this->currentUser,
@@ -51,11 +69,7 @@ class ProvinceController extends Controller {
             'totalPages' => $totalPages,
             'totalRecords' => $totalRecords,
             'limit' => $limit,
-            'filters' => [
-                'search' => $search,
-                'sort' => $sort,
-                'dir' => $dir
-            ]
+            'filters' => $filters,
         ]);
     }
 
@@ -63,10 +77,14 @@ class ProvinceController extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
             $oldMa = $_POST['old_ma'] ?? '';
+            $isActive = isset($_POST['is_active'])
+                ? (in_array((string)$_POST['is_active'], ['1', 'true', 'on'], true) ? 'true' : 'false')
+                : 'true';
+
             $data = [
                 'ma_tinh' => $_POST['ma_tinh'],
                 'ten_tinh' => $_POST['ten_tinh'],
-                'is_active' => true
+                'is_active' => $isActive,
             ];
 
             if ($oldMa) {
@@ -133,11 +151,9 @@ class ProvinceController extends Controller {
 
     public function export() {
         $this->validateCsrf();
-        $search = $_GET['search'] ?? '';
-        $sort = $_GET['sort'] ?? 'ma_tinh';
-        $dir = $_GET['dir'] ?? 'ASC';
+        $filters = $this->extractFilters('ma_tinh');
 
-        $provinces = $this->masterData->getProvincesPaginated($search, $sort, $dir, 100000, 0);
+        $provinces = $this->masterData->getProvincesPaginated($filters, $filters['sort'], $filters['dir'], 100000, 0);
         
         $data = [];
         foreach ($provinces as $row) {

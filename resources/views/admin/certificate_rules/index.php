@@ -218,7 +218,7 @@ ob_start();
 
     function deleteRule(id) {
         if (confirm('Bạn có chắc chắn muốn xóa quy tắc này?')) {
-            $.post('/admin/certificate-rules/delete', { id: id }, function(response) {
+            $.post('<?= url('/admin/certificate-rules/delete') ?>', { id: id, csrf_token: '<?= csrf_token() ?>' }, function(response) {
                 const res = JSON.parse(response);
                 if (res.success) {
                     window.location.reload();

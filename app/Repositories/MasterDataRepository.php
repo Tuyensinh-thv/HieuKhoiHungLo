@@ -221,6 +221,53 @@ class MasterDataRepository
         return $this->model->getSetting($key);
     }
 
+    /**
+     * Load visibility and registration config for all admission tiers in one cached query.
+     */
+    public function getAdmissionTiersConfig(): array
+    {
+        $raw = Cache::remember('admission_tiers_config', 60, function () {
+            $keys = [
+                'show_tier_dai_hoc', 'allow_register_dai_hoc',
+                'show_tier_lien_thong', 'allow_register_lien_thong',
+                'show_tier_thac_si', 'allow_register_thac_si',
+            ];
+            $placeholders = implode(',', array_fill(0, count($keys), '?'));
+            $stmt = $this->db->prepare("SELECT key, value FROM settings WHERE key IN ($placeholders)");
+            $stmt->execute($keys);
+            return $stmt->fetchAll(PDO::FETCH_KEY_PAIR) ?: [];
+        });
+
+        $flag = fn(string $key): bool => ($raw[$key] ?? '1') === '1';
+
+        return [
+            'dai_hoc' => [
+                'key' => 'dai_hoc',
+                'tab' => 'dh',
+                'label' => 'Đại học Chính quy',
+                'short_label' => 'Đại học chính quy',
+                'show' => $flag('show_tier_dai_hoc'),
+                'allow_register' => $flag('allow_register_dai_hoc'),
+            ],
+            'lien_thong' => [
+                'key' => 'lien_thong',
+                'tab' => 'lt',
+                'label' => 'Liên thông VLVH',
+                'short_label' => 'Đại học Liên thông',
+                'show' => $flag('show_tier_lien_thong'),
+                'allow_register' => $flag('allow_register_lien_thong'),
+            ],
+            'thac_si' => [
+                'key' => 'thac_si',
+                'tab' => 'ts',
+                'label' => 'Thạc sĩ (Sau đại học)',
+                'short_label' => 'Tuyển sinh Thạc sĩ',
+                'show' => $flag('show_tier_thac_si'),
+                'allow_register' => $flag('allow_register_thac_si'),
+            ],
+        ];
+    }
+
     public function getEmailTemplates()
     {
         return $this->model->getEmailTemplates();
@@ -237,12 +284,13 @@ class MasterDataRepository
             return in_array((string)$provinceCode, $allowedProvinces);
         }
 
-        // 2. Fallback to Group Rule (Prefix 7140)
-        if (strpos($majorCode, '7140') !== 0) {
+        // 2. Fallback to Group Rule (Prefix 7140 for 2026 / 1402 for 2027)
+        $prefix = substr((string)$majorCode, 0, 4);
+        if (!in_array($prefix, ['7140', '1402'], true)) {
             return true;
         }
-        $stmt = $this->db->prepare("SELECT COUNT(*) FROM config_vung_tuyen_sinh WHERE ma_nganh_prefix = '7140' AND ma_tinh = ?");
-        $stmt->execute([$provinceCode]);
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM config_vung_tuyen_sinh WHERE ma_nganh_prefix = ? AND ma_tinh = ?");
+        $stmt->execute([$prefix, $provinceCode]);
         return $stmt->fetchColumn() > 0;
     }
 

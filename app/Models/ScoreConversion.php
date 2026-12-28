@@ -11,8 +11,13 @@ class ScoreConversion extends Model
 
     public function getAllRules()
     {
-        $stmt = $this->db->query("SELECT * FROM {$this->table} ORDER BY loai_chung_chi, diem_min ASC");
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        try {
+            $stmt = $this->db->query("SELECT * FROM {$this->table} ORDER BY loai_chung_chi, diem_min ASC");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            error_log("ScoreConversion getAllRules Error: " . $e->getMessage());
+            return [];
+        }
     }
 
     public function getConvertedScore($type, $score)

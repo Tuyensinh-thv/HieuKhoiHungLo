@@ -559,19 +559,23 @@ if ($testHour !== null) {
             if (isPortrait) {
                 // Portrait / Kiosk mode
                 document.body.classList.add('force-kiosk');
-                kioskTabs.classList.remove('hidden');
+                if (kioskTabs) kioskTabs.classList.remove('hidden');
                 
                 // Show current active tab
                 switchKioskTab(1); // Default to tab 1
             } else {
                 // Desktop mode
                 document.body.classList.remove('force-kiosk');
-                kioskTabs.classList.add('hidden');
+                if (kioskTabs) kioskTabs.classList.add('hidden');
                 
-                colTraCuu.style.display = 'flex';
-                colHuongDan.style.display = 'flex';
-                colTraCuu.className = "w-full lg:w-[420px] flex-shrink-0 flex flex-col h-full min-h-0";
-                colHuongDan.className = "flex-1 flex flex-col h-full min-h-0";
+                if (colTraCuu) {
+                    colTraCuu.style.display = 'flex';
+                    colTraCuu.className = "w-full lg:w-[420px] flex-shrink-0 flex flex-col h-full min-h-0";
+                }
+                if (colHuongDan) {
+                    colHuongDan.style.display = 'flex';
+                    colHuongDan.className = "flex-1 flex flex-col h-full min-h-0";
+                }
             }
         }
 
@@ -583,17 +587,17 @@ if ($testHour !== null) {
             const kTab2 = document.getElementById('k-tab-2');
             
             if (tabNum === 1) {
-                colTraCuu.style.display = 'flex';
-                colHuongDan.style.display = 'none';
+                if (colTraCuu) colTraCuu.style.display = 'flex';
+                if (colHuongDan) colHuongDan.style.display = 'none';
                 
-                kTab1.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-white primary-bg transition-all shadow-md";
-                kTab2.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-slate-500 bg-slate-100 transition-all";
+                if (kTab1) kTab1.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-white primary-bg transition-all shadow-md";
+                if (kTab2) kTab2.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-slate-500 bg-slate-100 transition-all";
             } else {
-                colTraCuu.style.display = 'none';
-                colHuongDan.style.display = 'flex';
+                if (colTraCuu) colTraCuu.style.display = 'none';
+                if (colHuongDan) colHuongDan.style.display = 'flex';
                 
-                kTab1.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-slate-500 bg-slate-100 transition-all";
-                kTab2.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-white secondary-bg transition-all shadow-md";
+                if (kTab1) kTab1.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-slate-500 bg-slate-100 transition-all";
+                if (kTab2) kTab2.className = "touch-btn py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-white secondary-bg transition-all shadow-md";
             }
         }
 

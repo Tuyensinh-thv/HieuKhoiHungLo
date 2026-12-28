@@ -19,7 +19,7 @@ class CalculatorController extends Controller {
         }
 
         $masterData = new MasterData();
-        $majors = $masterData->getMajorsWithCombinations();
+        $majors = $masterData->getActiveMajorsWithCombinations();
         
         $subjects = [
             'Ngữ văn' => 'ngu_van',
@@ -60,12 +60,23 @@ class CalculatorController extends Controller {
             'DT2' => (float)$masterData->getSetting('score_priority_ut2'),
         ];
 
+        $db = \App\Core\Database::getInstance()->getConnection();
+        $heSoHocBa = 0.95;
+        try {
+            $stmtHs = $db->query("SELECT value FROM cau_hinh WHERE key = 'he_so_hoc_ba' LIMIT 1");
+            $valHs = $stmtHs ? $stmtHs->fetchColumn() : false;
+            if ($valHs !== false && $valHs !== null && is_numeric($valHs)) {
+                $heSoHocBa = (float)$valHs;
+            }
+        } catch (\Exception $e) {}
+
         $this->view('calculator', [
             'majors' => $majors,
             'subjects' => $subjects,
             'thptSubjects' => $thptSubjects,
             'combinations' => $combinations,
-            'priorityData' => $priorityData
+            'priorityData' => $priorityData,
+            'heSoHocBa' => $heSoHocBa
         ]);
     }
 

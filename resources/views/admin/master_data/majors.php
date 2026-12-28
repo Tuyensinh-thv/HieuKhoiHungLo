@@ -71,104 +71,172 @@
                 </button>
             </div>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm text-gray-900">
+            <div class="overflow-x-auto hv-grid-scroll">
+                <table class="hv-grid-table" data-grid-key="majors" data-grid-mode="client">
                     <thead>
-                        <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
-                            <th class="py-3 px-3.5 w-10 text-center">
-                                <input type="checkbox" id="select-all" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                        <tr class="hv-grid-head-titles">
+                            <th class="hv-col-ctrl" data-col-locked="true">
+                                <button type="button" class="hv-refresh-btn" title="Làm mới"><i class="fas fa-sync-alt"></i></button>
                             </th>
-                            <th class="py-3 px-3.5">Mã ngành</th>
-                            <th class="py-3 px-3.5">Tên ngành đào tạo</th>
-                            <th class="py-3 px-3 text-center">Nhóm</th>
-                            <th class="py-3 px-3 text-center">Chỉ tiêu</th>
-                            <th class="py-3 px-3 text-center">KQHT L12</th>
-                            <th class="py-3 px-3 text-center">Điểm THPT</th>
-                            <th class="py-3 px-3 text-center">Điểm Học bạ</th>
-                            <th class="py-3 px-3 text-center w-24">Trạng thái</th>
-                            <th class="py-3 px-3.5 text-center w-28">Thao tác</th>
+                            <th class="hv-col-tt" data-col-locked="true">TT</th>
+                            <th data-col-key="ma_nganh" data-col-label="Mã ngành" data-sort-key="ma_nganh">
+                                <button type="button" class="hv-sort-btn"><span>Mã ngành</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="ten_nganh" data-col-label="Tên ngành đào tạo" data-sort-key="ten_nganh">
+                                <button type="button" class="hv-sort-btn"><span>Tên ngành đào tạo</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="nhom_nganh" data-col-label="Nhóm" data-sort-key="nhom_nganh">
+                                <button type="button" class="hv-sort-btn"><span>Nhóm</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="chi_tieu" data-col-label="Chỉ tiêu" data-sort-key="chi_tieu" data-sort-type="number">
+                                <button type="button" class="hv-sort-btn is-centered"><span>Chỉ tiêu</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="nguong_hoc_luc" data-col-label="KQHT L12" data-sort-key="nguong_hoc_luc">
+                                <button type="button" class="hv-sort-btn is-centered"><span>KQHT L12</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="nguong_diem_thpt" data-col-label="Điểm THPT" data-sort-key="nguong_diem_thpt" data-sort-type="number">
+                                <button type="button" class="hv-sort-btn is-centered"><span>Điểm THPT</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="nguong_diem_hocba" data-col-label="Điểm Học bạ" data-sort-key="nguong_diem_hocba" data-sort-type="number">
+                                <button type="button" class="hv-sort-btn is-centered"><span>Điểm Học bạ</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th data-col-key="trang_thai" data-col-label="Trạng thái" data-sort-key="trang_thai">
+                                <button type="button" class="hv-sort-btn is-centered"><span>Trạng thái</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                            </th>
+                            <th class="hv-col-actions" data-col-locked="true">Chức năng</th>
+                        </tr>
+                        <tr class="hv-grid-head-filters">
+                            <th class="hv-col-ctrl">
+                                <input type="checkbox" id="select-all" class="hv-select-all" title="Chọn tất cả">
+                            </th>
+                            <th class="hv-col-tt">
+                                <button type="button" class="hv-clear-filters" title="Xóa bộ lọc"><i class="fas fa-th-large"></i></button>
+                            </th>
+                            <th data-col-key="ma_nganh">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="ma_nganh" placeholder="Mã ngành">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="ten_nganh">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="ten_nganh" placeholder="Tên ngành đào tạo">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="nhom_nganh">
+                                <select class="hv-filter-select" data-filter-key="nhom_nganh">
+                                    <option value="">Tất cả nhóm</option>
+                                    <option value="SuPham">Sư phạm</option>
+                                    <option value="SuPhamDacThu">SP Đặc thù</option>
+                                    <option value="DieuDuong">Điều dưỡng</option>
+                                    <option value="Khac">Khác</option>
+                                </select>
+                            </th>
+                            <th data-col-key="chi_tieu">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="chi_tieu" placeholder="Chỉ tiêu">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="nguong_hoc_luc">
+                                <select class="hv-filter-select" data-filter-key="nguong_hoc_luc">
+                                    <option value="">Tất cả</option>
+                                    <option value="Tot">≥ Tốt</option>
+                                    <option value="Kha">≥ Khá</option>
+                                    <option value="Dat">≥ Đạt</option>
+                                    <option value="none">Không yêu cầu</option>
+                                </select>
+                            </th>
+                            <th data-col-key="nguong_diem_thpt">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="nguong_diem_thpt" placeholder="Điểm THPT">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="nguong_diem_hocba">
+                                <div class="hv-filter-input-wrap">
+                                    <input type="text" class="hv-filter-input" data-filter-key="nguong_diem_hocba" placeholder="Điểm Học bạ">
+                                    <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                                </div>
+                            </th>
+                            <th data-col-key="trang_thai">
+                                <select class="hv-filter-select" data-filter-key="trang_thai">
+                                    <option value="">Tất cả</option>
+                                    <option value="1">Đang mở</option>
+                                    <option value="0">Tạm ẩn</option>
+                                </select>
+                            </th>
+                            <?php include __DIR__ . '/partials/grid_column_config.php'; ?>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200">
+                    <tbody>
                         <?php if (empty($majors)): ?>
-                            <tr>
-                                <td colspan="10" class="py-12 px-4 text-center text-gray-500">
-                                    <i class="fas fa-graduation-cap text-3xl text-gray-300 mb-2 block"></i>
-                                    <span>Chưa có ngành đào tạo nào trong hệ thống.</span>
+                            <tr class="hv-empty-row">
+                                <td data-hv-empty-cell colspan="11">
+                                    Chưa có ngành đào tạo nào trong hệ thống.
                                 </td>
                             </tr>
                         <?php else: ?>
-                            <?php foreach ($majors as $major): ?>
-                                <tr class="hover:bg-gray-50/80 transition">
-                                    <td class="py-3 px-3.5 text-center">
-                                        <input type="checkbox" name="ids[]" value="<?= $major['ma_nganh'] ?>" class="item-checkbox rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4">
+                            <?php foreach ($majors as $idx => $major): ?>
+                                <?php
+                                $nhom = $major['nhom_nganh'] ?? 'Khac';
+                                $nhomLabels = ['SuPham' => 'Sư phạm', 'SuPhamDacThu' => 'SP Đặc thù', 'DieuDuong' => 'Điều dưỡng', 'Khac' => '--'];
+                                $nguongHL = $major['nguong_hoc_luc'] ?? '';
+                                $hlLabels = ['Tot' => '≥ Tốt', 'Kha' => '≥ Khá', 'Dat' => '≥ Đạt', 'ChuaDat' => 'Chưa Đạt'];
+                                $rawKichHoat = $major['kich_hoat'] ?? null;
+                                $isActive = ($rawKichHoat === null || $rawKichHoat === 't' || $rawKichHoat === true || $rawKichHoat === '1' || $rawKichHoat === 1);
+                                ?>
+                                <tr>
+                                    <td class="hv-col-ctrl">
+                                        <input type="checkbox" name="ids[]" value="<?= htmlspecialchars($major['ma_nganh']) ?>" class="hv-row-checkbox">
                                     </td>
-                                    <td class="py-3 px-3.5 font-mono text-xs font-medium text-blue-800">
+                                    <td class="hv-col-tt hv-cell-tt"><?= $idx + 1 ?></td>
+                                    <td data-col-key="ma_nganh" data-sort-value="<?= htmlspecialchars($major['ma_nganh']) ?>" data-filter-value="<?= htmlspecialchars($major['ma_nganh']) ?>">
                                         <?= htmlspecialchars($major['ma_nganh']) ?>
                                     </td>
-                                    <td class="py-3 px-3.5">
-                                        <div class="font-medium text-gray-900"><?= htmlspecialchars($major['ten_nganh']) ?></div>
+                                    <td data-col-key="ten_nganh" data-sort-value="<?= htmlspecialchars($major['ten_nganh']) ?>" data-filter-value="<?= htmlspecialchars($major['ten_nganh']) ?>">
+                                        <div><?= htmlspecialchars($major['ten_nganh']) ?></div>
                                         <?php if (!empty($major['diem_nam_truoc'])): ?>
                                             <div class="text-[11px] text-gray-500 mt-0.5">Điểm chuẩn năm trước: <?= (float)$major['diem_nam_truoc'] ?></div>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="py-3 px-3 text-center text-xs">
-                                        <?php
-                                        $nhom = $major['nhom_nganh'] ?? 'Khac';
-                                        $nhomLabels = ['SuPham' => 'Sư phạm', 'SuPhamDacThu' => 'SP Đặc thù', 'DieuDuong' => 'Điều dưỡng', 'Khac' => ''];
-                                        $nhomColors = ['SuPham' => 'bg-emerald-50 text-emerald-800 border-emerald-200', 'SuPhamDacThu' => 'bg-amber-50 text-amber-800 border-amber-200', 'DieuDuong' => 'bg-teal-50 text-teal-800 border-teal-200', 'Khac' => ''];
-                                        if ($nhom !== 'Khac' && !empty($nhomLabels[$nhom])):
-                                        ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-normal border <?= $nhomColors[$nhom] ?? '' ?>">
-                                                <?= $nhomLabels[$nhom] ?>
-                                            </span>
+                                    <td data-col-key="nhom_nganh" class="text-center" data-filter-value="<?= htmlspecialchars($nhom) ?>" data-sort-value="<?= htmlspecialchars($nhomLabels[$nhom] ?? $nhom) ?>">
+                                        <?php if ($nhom !== 'Khac' && !empty($nhomLabels[$nhom])): ?>
+                                            <span class="hv-grid-badge"><?= htmlspecialchars($nhomLabels[$nhom]) ?></span>
                                         <?php else: ?>
                                             <span class="text-gray-400">--</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="py-3 px-3 text-center text-gray-800 font-normal">
-                                        <?= $major['chi_tieu'] ?: '<span class="text-gray-400">--</span>' ?>
+                                    <td data-col-key="chi_tieu" class="text-center" data-sort-value="<?= (int)($major['chi_tieu'] ?? 0) ?>" data-filter-value="<?= htmlspecialchars((string)($major['chi_tieu'] ?? '')) ?>">
+                                        <?= $major['chi_tieu'] ? htmlspecialchars((string)$major['chi_tieu']) : '--' ?>
                                     </td>
-                                    <td class="py-3 px-3 text-center text-xs font-normal">
-                                        <?php
-                                        $nguongHL = $major['nguong_hoc_luc'] ?? null;
-                                        $hlLabels = ['Tot' => '≥ Tốt', 'Kha' => '≥ Khá', 'Dat' => '≥ Đạt', 'ChuaDat' => 'Chưa Đạt'];
-                                        echo $nguongHL ? '<span class="text-gray-800">' . ($hlLabels[$nguongHL] ?? $nguongHL) . '</span>' : '<span class="text-gray-400">--</span>';
-                                        ?>
+                                    <td data-col-key="nguong_hoc_luc" class="text-center" data-filter-value="<?= htmlspecialchars($nguongHL ?: 'none') ?>" data-sort-value="<?= htmlspecialchars($nguongHL ? ($hlLabels[$nguongHL] ?? $nguongHL) : '') ?>">
+                                        <?= $nguongHL ? htmlspecialchars($hlLabels[$nguongHL] ?? $nguongHL) : '--' ?>
                                     </td>
-                                    <td class="py-3 px-3 text-center text-xs font-normal text-gray-900">
-                                        <?= isset($major['nguong_diem_thpt']) && $major['nguong_diem_thpt'] !== null ? (float)$major['nguong_diem_thpt'] : '<span class="text-gray-400">--</span>' ?>
+                                    <td data-col-key="nguong_diem_thpt" class="text-center" data-sort-value="<?= isset($major['nguong_diem_thpt']) && $major['nguong_diem_thpt'] !== null ? (float)$major['nguong_diem_thpt'] : '' ?>" data-filter-value="<?= isset($major['nguong_diem_thpt']) && $major['nguong_diem_thpt'] !== null ? (float)$major['nguong_diem_thpt'] : '' ?>">
+                                        <?= isset($major['nguong_diem_thpt']) && $major['nguong_diem_thpt'] !== null ? (float)$major['nguong_diem_thpt'] : '--' ?>
                                     </td>
-                                    <td class="py-3 px-3 text-center text-xs font-normal text-gray-900">
-                                        <?= isset($major['nguong_diem_hocba']) && $major['nguong_diem_hocba'] !== null ? (float)$major['nguong_diem_hocba'] : '<span class="text-gray-400">--</span>' ?>
+                                    <td data-col-key="nguong_diem_hocba" class="text-center" data-sort-value="<?= isset($major['nguong_diem_hocba']) && $major['nguong_diem_hocba'] !== null ? (float)$major['nguong_diem_hocba'] : '' ?>" data-filter-value="<?= isset($major['nguong_diem_hocba']) && $major['nguong_diem_hocba'] !== null ? (float)$major['nguong_diem_hocba'] : '' ?>">
+                                        <?= isset($major['nguong_diem_hocba']) && $major['nguong_diem_hocba'] !== null ? (float)$major['nguong_diem_hocba'] : '--' ?>
                                     </td>
-                                    <td class="py-3 px-3 text-center">
-                                        <?php 
-                                            $rawKichHoat = $major['kich_hoat'] ?? null;
-                                            if ($rawKichHoat === null) {
-                                                $isActive = true;
-                                            } elseif ($rawKichHoat === 't' || $rawKichHoat === true || $rawKichHoat === '1' || $rawKichHoat === 1) {
-                                                $isActive = true;
-                                            } else {
-                                                $isActive = false;
-                                            }
-                                        ?>
+                                    <td data-col-key="trang_thai" class="text-center" data-filter-value="<?= $isActive ? '1' : '0' ?>" data-sort-value="<?= $isActive ? '1' : '0' ?>">
                                         <label class="relative inline-flex items-center cursor-pointer" style="display:inline-flex;align-items:center;">
-                                            <input type="checkbox" <?= $isActive ? 'checked' : '' ?> 
-                                                   onchange="toggleMajorActive('<?= $major['ma_nganh'] ?>', this)" 
+                                            <input type="checkbox" <?= $isActive ? 'checked' : '' ?>
+                                                   onchange="toggleMajorActive('<?= htmlspecialchars($major['ma_nganh'], ENT_QUOTES) ?>', this)"
                                                    style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">
-                                            <div class="toggle-track" style="width:38px;height:20px;border-radius:10px;background:<?= $isActive ? '#1d4ed8' : '#e2e8f0' ?>;position:relative;transition:background 0.2s;cursor:pointer;">
-                                                <div class="toggle-thumb" style="position:absolute;top:2px;left:<?= $isActive ? '20px' : '2px' ?>;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid <?= $isActive ? '#1d4ed8' : '#cbd5e1' ?>;transition:left 0.2s;box-shadow:0 1px 2px rgba(0,0,0,0.15);"></div>
+                                            <div class="toggle-track" style="width:36px;height:18px;border-radius:9px;background:<?= $isActive ? '#059669' : '#e2e8f0' ?>;position:relative;transition:background 0.2s;cursor:pointer;">
+                                                <div class="toggle-thumb" style="position:absolute;top:2px;left:<?= $isActive ? '19px' : '2px' ?>;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid <?= $isActive ? '#059669' : '#cbd5e1' ?>;transition:left 0.2s;"></div>
                                             </div>
                                         </label>
                                     </td>
-                                    <td class="py-3 px-3.5 text-center">
-                                        <div class="flex items-center justify-center gap-1.5">
-                                            <button type="button" onclick='editMajor(<?= json_encode($major) ?>)' class="px-2 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa ngành">
-                                                Sửa
+                                    <td class="hv-col-actions">
+                                        <div class="hv-action-group">
+                                            <button type="button" onclick='editMajor(<?= json_encode($major) ?>)' class="hv-action-icon hv-action-edit" title="Chỉnh sửa ngành">
+                                                <i class="fas fa-pen"></i>
                                             </button>
-                                            <button type="button" onclick="deleteSingle('<?= $major['ma_nganh'] ?>')" class="px-2 py-1 text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition" title="Xóa ngành">
-                                                Xóa
+                                            <button type="button" onclick="deleteSingle('<?= htmlspecialchars($major['ma_nganh'], ENT_QUOTES) ?>')" class="hv-action-icon hv-action-delete" title="Xóa ngành">
+                                                <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </div>
                                     </td>
@@ -484,33 +552,6 @@
         document.getElementById('import-modal').classList.remove('flex');
     }
 
-    // Bulk selection logic
-    const selectAll = document.getElementById('select-all');
-    const checkboxes = document.querySelectorAll('.item-checkbox');
-    const bulkActions = document.getElementById('bulk-actions');
-    const selectedCount = document.getElementById('selected-count');
-
-    function updateBulkActions() {
-        const checked = document.querySelectorAll('.item-checkbox:checked');
-        if (checked.length > 0) {
-            bulkActions.classList.remove('hidden');
-            selectedCount.innerText = checked.length;
-        } else {
-            bulkActions.classList.add('hidden');
-        }
-    }
-
-    if (selectAll) {
-        selectAll.addEventListener('change', function() {
-            checkboxes.forEach(cb => cb.checked = this.checked);
-            updateBulkActions();
-        });
-    }
-
-    checkboxes.forEach(cb => {
-        cb.addEventListener('change', updateBulkActions);
-    });
-
     function deleteSingle(ma) {
         if (confirm('XÁC NHẬN: Bạn có chắc chắn muốn xóa ngành học này? Hành động này không thể hoàn tác.')) {
             document.getElementById('single-delete-id').value = ma;
@@ -537,12 +578,17 @@
             if (result.status) {
                 const isActive = result.kich_hoat;
                 checkbox.checked = isActive;
+                const td = checkbox.closest('td[data-col-key="trang_thai"]');
+                if (td) {
+                    td.dataset.filterValue = isActive ? '1' : '0';
+                    td.dataset.sortValue = isActive ? '1' : '0';
+                }
                 if (track) {
-                    track.style.background = isActive ? '#1d4ed8' : '#e2e8f0';
+                    track.style.background = isActive ? '#059669' : '#e2e8f0';
                 }
                 if (thumb) {
-                    thumb.style.left = isActive ? '20px' : '2px';
-                    thumb.style.borderColor = isActive ? '#1d4ed8' : '#cbd5e1';
+                    thumb.style.left = isActive ? '19px' : '2px';
+                    thumb.style.borderColor = isActive ? '#059669' : '#cbd5e1';
                 }
                 if (typeof showToast === 'function') {
                     showToast(result.message, 'success');
@@ -551,10 +597,10 @@
                 alert(result.message || 'Có lỗi xảy ra');
                 checkbox.checked = !checkbox.checked;
                 const reverted = checkbox.checked;
-                if (track) track.style.background = reverted ? '#1d4ed8' : '#e2e8f0';
+                if (track) track.style.background = reverted ? '#059669' : '#e2e8f0';
                 if (thumb) {
-                    thumb.style.left = reverted ? '20px' : '2px';
-                    thumb.style.borderColor = reverted ? '#1d4ed8' : '#cbd5e1';
+                    thumb.style.left = reverted ? '19px' : '2px';
+                    thumb.style.borderColor = reverted ? '#059669' : '#cbd5e1';
                 }
             }
         } catch (error) {
@@ -562,10 +608,10 @@
             alert('Lỗi kết nối máy chủ');
             checkbox.checked = !checkbox.checked;
             const reverted = checkbox.checked;
-            if (track) track.style.background = reverted ? '#1d4ed8' : '#e2e8f0';
+            if (track) track.style.background = reverted ? '#059669' : '#e2e8f0';
             if (thumb) {
-                thumb.style.left = reverted ? '20px' : '2px';
-                thumb.style.borderColor = reverted ? '#1d4ed8' : '#cbd5e1';
+                thumb.style.left = reverted ? '19px' : '2px';
+                thumb.style.borderColor = reverted ? '#059669' : '#cbd5e1';
             }
         }
     }

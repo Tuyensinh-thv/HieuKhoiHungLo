@@ -261,94 +261,132 @@ class MasterData extends Model {
         });
     }
 
-    public function getSchoolsPaginated($search = '', $maTinh = '', $khuVuc = '', $sort = 'ten_truong', $dir = 'ASC', $limit = 10, $offset = 0, $status = 'active') {
-        $sql = "SELECT s.*, p.ten_tinh 
-                FROM dm_truong_thpt s 
-                LEFT JOIN dm_tinh p ON s.ma_tinh = p.ma_tinh 
-                WHERE 1=1";
-        if ($status === 'active') {
-            $sql .= " AND COALESCE(s.is_active, true) = true";
-        } elseif ($status === 'inactive') {
-            $sql .= " AND s.is_active = false";
+    private function executePaginatedQuery(string $sql, array $params, int $limit, int $offset): array {
+        $sql .= " LIMIT ? OFFSET ?";
+        $stmt = $this->db->prepare($sql);
+        $index = 1;
+        foreach ($params as $param) {
+            $stmt->bindValue($index++, (string)$param, PDO::PARAM_STR);
         }
+        $stmt->bindValue($index++, max(1, $limit), PDO::PARAM_INT);
+        $stmt->bindValue($index, max(0, $offset), PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    private function appendIsActiveCondition(string &$where, string $column, string $isActive): void {
+        if ($isActive === '1' || $isActive === 'active') {
+            $where .= " AND COALESCE({$column}, true) = true";
+        } elseif ($isActive === '0' || $isActive === 'inactive') {
+            $where .= " AND COALESCE({$column}, true) = false";
+        }
+    }
+
+    private function buildSchoolsWhereClause(array $filters): array {
+        $where = " WHERE 1=1";
         $params = [];
 
-        if (!empty($search)) {
-            $sql .= " AND (s.ten_truong ILIKE ? OR s.ma_truong ILIKE ?)";
+        $search = trim((string)($filters['search'] ?? ''));
+        if ($search !== '') {
+            $where .= " AND (s.ten_truong ILIKE ? OR s.ma_truong ILIKE ?)";
             $params[] = '%' . $search . '%';
             $params[] = '%' . $search . '%';
         }
 
-        if (!empty($maTinh)) {
-            $sql .= " AND s.ma_tinh = ?";
+        $maTruong = trim((string)($filters['ma_truong'] ?? ''));
+        if ($maTruong !== '') {
+            $where .= " AND s.ma_truong ILIKE ?";
+            $params[] = '%' . $maTruong . '%';
+        }
+
+        $tenTruong = trim((string)($filters['ten_truong'] ?? ''));
+        if ($tenTruong !== '') {
+            $where .= " AND s.ten_truong ILIKE ?";
+            $params[] = '%' . $tenTruong . '%';
+        }
+
+        $maTinh = trim((string)($filters['ma_tinh'] ?? ''));
+        if ($maTinh !== '') {
+            $where .= " AND s.ma_tinh = ?";
             $params[] = $maTinh;
         }
 
-        if (!empty($khuVuc)) {
-            $sql .= " AND s.khu_vuc = ?";
+        $khuVuc = trim((string)($filters['khu_vuc'] ?? ''));
+        if ($khuVuc !== '') {
+            $where .= " AND s.khu_vuc = ?";
             $params[] = $khuVuc;
         }
 
-        $allowedSort = ['ma_truong', 'ten_truong', 'khu_vuc', 'ma_tinh', 'ten_tinh'];
-        if (!in_array($sort, $allowedSort)) {
+        $this->appendIsActiveCondition($where, 's.is_active', (string)($filters['is_active'] ?? ''));
+
+        return [$where, $params];
+    }
+
+    public function getSchoolsPaginated($filtersOrSearch = '', $maTinhOrSort = '', $khuVucOrDir = '', $sortOrLimit = 'ten_truong', $dirOrOffset = 'ASC', $limit = 10, $offset = 0, $status = 'active') {
+        if (is_array($filtersOrSearch)) {
+            $filters = $filtersOrSearch;
+            $sort = $maTinhOrSort !== '' ? (string)$maTinhOrSort : (string)($filters['sort'] ?? 'ten_truong');
+            $dir = (func_num_args() >= 3 && $khuVucOrDir !== '') ? (string)$khuVucOrDir : (string)($filters['dir'] ?? 'ASC');
+            $limit = func_num_args() >= 4 ? (int)$sortOrLimit : 10;
+            $offset = func_num_args() >= 5 ? (int)$dirOrOffset : 0;
+        } else {
+            $filters = [
+                'search' => $filtersOrSearch,
+                'ma_tinh' => $maTinhOrSort,
+                'khu_vuc' => $khuVucOrDir,
+                'is_active' => $status,
+            ];
+            $sort = (string)$sortOrLimit;
+            $dir = (string)$dirOrOffset;
+            $limit = (int)$limit;
+            $offset = (int)$offset;
+        }
+
+        [$where, $params] = $this->buildSchoolsWhereClause($filters);
+
+        $allowedSort = [
+            'ma_truong' => 's.ma_truong',
+            'ten_truong' => 's.ten_truong',
+            'khu_vuc' => 's.khu_vuc',
+            'ma_tinh' => 's.ma_tinh',
+            'ten_tinh' => 'p.ten_tinh',
+            'is_active' => 'COALESCE(s.is_active, true)',
+        ];
+        if (!array_key_exists($sort, $allowedSort)) {
             $sort = 'ten_truong';
         }
         $dir = strtoupper($dir) === 'DESC' ? 'DESC' : 'ASC';
 
         if ($sort === 'ma_tinh' || $sort === 'ten_tinh') {
-            $sortColumn = $sort === 'ma_tinh' ? 's.ma_tinh' : 'p.ten_tinh';
-            $sql .= " ORDER BY CASE WHEN s.ma_tinh = '25' THEN 0 ELSE 1 END, {$sortColumn} {$dir}, s.ma_truong ASC";
+            $orderBy = " ORDER BY CASE WHEN s.ma_tinh = '25' THEN 0 ELSE 1 END, {$allowedSort[$sort]} {$dir}, s.ma_truong ASC";
         } else {
-            $sortColumn = ($sort === 'ma_truong') ? 's.ma_truong' : (($sort === 'khu_vuc') ? 's.khu_vuc' : 's.ten_truong');
-            $sql .= " ORDER BY {$sortColumn} {$dir}, s.ma_truong ASC";
+            $orderBy = " ORDER BY {$allowedSort[$sort]} {$dir}, s.ma_truong ASC";
         }
-        $sql .= " LIMIT ? OFFSET ?";
-        
-        $params[] = (int)$limit;
-        $params[] = (int)$offset;
 
-        $stmt = $this->db->prepare($sql);
-        
-        $index = 1;
-        foreach ($params as $param) {
-            if (is_int($param)) {
-                $stmt->bindValue($index++, $param, PDO::PARAM_INT);
-            } else {
-                $stmt->bindValue($index++, $param, PDO::PARAM_STR);
-            }
-        }
-        
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $sql = "SELECT s.*, p.ten_tinh
+                FROM dm_truong_thpt s
+                LEFT JOIN dm_tinh p ON s.ma_tinh = p.ma_tinh"
+                . $where
+                . $orderBy;
+
+        return $this->executePaginatedQuery($sql, $params, $limit, $offset);
     }
 
-    public function countSchoolsFiltered($search = '', $maTinh = '', $khuVuc = '', $status = 'active') {
-        $sql = "SELECT COUNT(*) 
-                FROM dm_truong_thpt s 
-                LEFT JOIN dm_tinh p ON s.ma_tinh = p.ma_tinh 
-                WHERE 1=1";
-        if ($status === 'active') {
-            $sql .= " AND COALESCE(s.is_active, true) = true";
-        } elseif ($status === 'inactive') {
-            $sql .= " AND s.is_active = false";
-        }
-        $params = [];
+    public function countSchoolsFiltered($filtersOrSearch = '', $maTinh = '', $khuVuc = '', $status = 'active') {
+        $filters = is_array($filtersOrSearch)
+            ? $filtersOrSearch
+            : [
+                'search' => $filtersOrSearch,
+                'ma_tinh' => $maTinh,
+                'khu_vuc' => $khuVuc,
+                'is_active' => $status,
+            ];
 
-        if (!empty($search)) {
-            $sql .= " AND (s.ten_truong ILIKE ? OR s.ma_truong ILIKE ?)";
-            $params[] = '%' . $search . '%';
-            $params[] = '%' . $search . '%';
-        }
-
-        if (!empty($maTinh)) {
-            $sql .= " AND s.ma_tinh = ?";
-            $params[] = $maTinh;
-        }
-
-        if (!empty($khuVuc)) {
-            $sql .= " AND s.khu_vuc = ?";
-            $params[] = $khuVuc;
-        }
+        [$where, $params] = $this->buildSchoolsWhereClause($filters);
+        $sql = "SELECT COUNT(*)
+                FROM dm_truong_thpt s
+                LEFT JOIN dm_tinh p ON s.ma_tinh = p.ma_tinh"
+                . $where;
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
@@ -356,52 +394,75 @@ class MasterData extends Model {
     }
 
     // --- Province Paginated Queries ---
-    public function getProvincesPaginated($search = '', $sort = 'ma_tinh', $dir = 'ASC', $limit = 15, $offset = 0) {
-        $sql = "SELECT * FROM dm_tinh WHERE COALESCE(is_active, true) = true";
+    private function buildProvincesWhereClause(array $filters): array {
+        $where = " WHERE 1=1";
         $params = [];
 
-        if (!empty($search)) {
-            $sql .= " AND (ten_tinh ILIKE ? OR ma_tinh ILIKE ?)";
+        $search = trim((string)($filters['search'] ?? ''));
+        if ($search !== '') {
+            $where .= " AND (ten_tinh ILIKE ? OR ma_tinh ILIKE ?)";
             $params[] = '%' . $search . '%';
             $params[] = '%' . $search . '%';
         }
 
-        $allowedSort = ['ma_tinh', 'ten_tinh'];
-        if (!in_array($sort, $allowedSort)) {
-            $sort = 'ma_tinh';
+        $maTinh = trim((string)($filters['ma_tinh'] ?? ''));
+        if ($maTinh !== '') {
+            $where .= " AND ma_tinh ILIKE ?";
+            $params[] = '%' . $maTinh . '%';
         }
-        $dir = strtoupper($dir) === 'DESC' ? 'DESC' : 'ASC';
 
-        $sql .= " ORDER BY {$sort} {$dir}";
-        $sql .= " LIMIT ? OFFSET ?";
-        
-        $params[] = (int)$limit;
-        $params[] = (int)$offset;
-
-        $stmt = $this->db->prepare($sql);
-        
-        $index = 1;
-        foreach ($params as $param) {
-            if (is_int($param)) {
-                $stmt->bindValue($index++, $param, PDO::PARAM_INT);
-            } else {
-                $stmt->bindValue($index++, $param, PDO::PARAM_STR);
-            }
+        $tenTinh = trim((string)($filters['ten_tinh'] ?? ''));
+        if ($tenTinh !== '') {
+            $where .= " AND ten_tinh ILIKE ?";
+            $params[] = '%' . $tenTinh . '%';
         }
-        
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $this->appendIsActiveCondition($where, 'is_active', (string)($filters['is_active'] ?? ''));
+
+        return [$where, $params];
     }
 
-    public function countProvincesFiltered($search = '') {
-        $sql = "SELECT COUNT(*) FROM dm_tinh WHERE COALESCE(is_active, true) = true";
-        $params = [];
-
-        if (!empty($search)) {
-            $sql .= " AND (ten_tinh ILIKE ? OR ma_tinh ILIKE ?)";
-            $params[] = '%' . $search . '%';
-            $params[] = '%' . $search . '%';
+    public function getProvincesPaginated($filtersOrSearch = '', $sort = 'ma_tinh', $dir = 'ASC', $limit = 15, $offset = 0) {
+        if (is_array($filtersOrSearch)) {
+            $filters = $filtersOrSearch;
+            $sort = (func_num_args() >= 2 && $sort !== '') ? (string)$sort : (string)($filters['sort'] ?? 'ma_tinh');
+            $dir = (func_num_args() >= 3 && $dir !== '') ? (string)$dir : (string)($filters['dir'] ?? 'ASC');
+        } else {
+            $filters = [
+                'search' => $filtersOrSearch,
+                'is_active' => '1',
+            ];
         }
+
+        [$where, $params] = $this->buildProvincesWhereClause($filters);
+
+        $allowedSort = [
+            'ma_tinh' => 'ma_tinh',
+            'ten_tinh' => 'ten_tinh',
+            'is_active' => 'COALESCE(is_active, true)',
+        ];
+        if (!array_key_exists($sort, $allowedSort)) {
+            $sort = 'ma_tinh';
+        }
+        $dir = strtoupper((string)$dir) === 'DESC' ? 'DESC' : 'ASC';
+
+        $sql = "SELECT * FROM dm_tinh"
+                . $where
+                . " ORDER BY {$allowedSort[$sort]} {$dir}, ma_tinh ASC";
+
+        return $this->executePaginatedQuery($sql, $params, (int)$limit, (int)$offset);
+    }
+
+    public function countProvincesFiltered($filtersOrSearch = '') {
+        $filters = is_array($filtersOrSearch)
+            ? $filtersOrSearch
+            : [
+                'search' => $filtersOrSearch,
+                'is_active' => '1',
+            ];
+
+        [$where, $params] = $this->buildProvincesWhereClause($filters);
+        $sql = "SELECT COUNT(*) FROM dm_tinh" . $where;
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
@@ -428,75 +489,108 @@ class MasterData extends Model {
     }
 
     // --- Ward Paginated Queries ---
-    public function getWardsPaginated($search = '', $maTinh = '', $sort = 'ma_tinh', $dir = 'ASC', $limit = 15, $offset = 0) {
-        $sql = "SELECT w.*, p.ten_tinh 
-                FROM dm_xa w 
-                LEFT JOIN dm_tinh p ON w.ma_tinh = p.ma_tinh 
-                WHERE COALESCE(w.is_active, true) = true";
+    private function buildWardsWhereClause(array $filters): array {
+        $where = " WHERE 1=1";
         $params = [];
 
-        if (!empty($search)) {
-            $sql .= " AND (w.ten_xa ILIKE ? OR w.ma_xa ILIKE ?)";
+        $search = trim((string)($filters['search'] ?? ''));
+        if ($search !== '') {
+            $where .= " AND (w.ten_xa ILIKE ? OR w.ma_xa ILIKE ?)";
             $params[] = '%' . $search . '%';
             $params[] = '%' . $search . '%';
         }
 
-        if (!empty($maTinh)) {
-            $sql .= " AND w.ma_tinh = ?";
+        $maXa = trim((string)($filters['ma_xa'] ?? ''));
+        if ($maXa !== '') {
+            $where .= " AND w.ma_xa ILIKE ?";
+            $params[] = '%' . $maXa . '%';
+        }
+
+        $tenXa = trim((string)($filters['ten_xa'] ?? ''));
+        if ($tenXa !== '') {
+            $where .= " AND w.ten_xa ILIKE ?";
+            $params[] = '%' . $tenXa . '%';
+        }
+
+        $maTinh = trim((string)($filters['ma_tinh'] ?? ''));
+        if ($maTinh !== '') {
+            $where .= " AND w.ma_tinh = ?";
             $params[] = $maTinh;
         }
 
-        $allowedSort = ['ma_xa', 'ten_xa', 'ma_tinh', 'ten_tinh'];
-        if (!in_array($sort, $allowedSort)) {
+        $tenTinh = trim((string)($filters['ten_tinh'] ?? ''));
+        if ($tenTinh !== '') {
+            $where .= " AND p.ten_tinh ILIKE ?";
+            $params[] = '%' . $tenTinh . '%';
+        }
+
+        $this->appendIsActiveCondition($where, 'w.is_active', (string)($filters['is_active'] ?? ''));
+
+        return [$where, $params];
+    }
+
+    public function getWardsPaginated($filtersOrSearch = '', $maTinhOrSort = '', $sortOrDir = 'ma_tinh', $dirOrLimit = 'ASC', $limitOrOffset = 15, $offset = 0) {
+        if (is_array($filtersOrSearch)) {
+            $filters = $filtersOrSearch;
+            $sort = $maTinhOrSort !== '' ? (string)$maTinhOrSort : (string)($filters['sort'] ?? 'ma_tinh');
+            $dir = (func_num_args() >= 3 && $sortOrDir !== '') ? (string)$sortOrDir : (string)($filters['dir'] ?? 'ASC');
+            $limit = func_num_args() >= 4 ? (int)$dirOrLimit : 15;
+            $offset = func_num_args() >= 5 ? (int)$limitOrOffset : 0;
+        } else {
+            $filters = [
+                'search' => $filtersOrSearch,
+                'ma_tinh' => $maTinhOrSort,
+                'is_active' => '1',
+            ];
+            $sort = (string)$sortOrDir;
+            $dir = (string)$dirOrLimit;
+            $limit = (int)$limitOrOffset;
+            $offset = (int)$offset;
+        }
+
+        [$where, $params] = $this->buildWardsWhereClause($filters);
+
+        $allowedSort = [
+            'ma_xa' => 'w.ma_xa',
+            'ten_xa' => 'w.ten_xa',
+            'ma_tinh' => 'w.ma_tinh',
+            'ten_tinh' => 'p.ten_tinh',
+            'is_active' => 'COALESCE(w.is_active, true)',
+        ];
+        if (!array_key_exists($sort, $allowedSort)) {
             $sort = 'ma_tinh';
         }
         $dir = strtoupper($dir) === 'DESC' ? 'DESC' : 'ASC';
 
         if ($sort === 'ma_tinh' || $sort === 'ten_tinh') {
-            $sortColumn = $sort === 'ma_tinh' ? 'w.ma_tinh' : 'p.ten_tinh';
-            $sql .= " ORDER BY CASE WHEN w.ma_tinh = '25' THEN 0 ELSE 1 END, {$sortColumn} {$dir}, w.ma_xa ASC";
+            $orderBy = " ORDER BY CASE WHEN w.ma_tinh = '25' THEN 0 ELSE 1 END, {$allowedSort[$sort]} {$dir}, w.ma_xa ASC";
         } else {
-            $sortColumn = $sort === 'ma_xa' ? 'w.ma_xa' : 'w.ten_xa';
-            $sql .= " ORDER BY {$sortColumn} {$dir}, w.ma_xa ASC";
+            $orderBy = " ORDER BY {$allowedSort[$sort]} {$dir}, w.ma_xa ASC";
         }
-        
-        $sql .= " LIMIT ? OFFSET ?";
-        
-        $params[] = (int)$limit;
-        $params[] = (int)$offset;
 
-        $stmt = $this->db->prepare($sql);
-        
-        $index = 1;
-        foreach ($params as $param) {
-            if (is_int($param)) {
-                $stmt->bindValue($index++, $param, PDO::PARAM_INT);
-            } else {
-                $stmt->bindValue($index++, $param, PDO::PARAM_STR);
-            }
-        }
-        
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $sql = "SELECT w.*, p.ten_tinh
+                FROM dm_xa w
+                LEFT JOIN dm_tinh p ON w.ma_tinh = p.ma_tinh"
+                . $where
+                . $orderBy;
+
+        return $this->executePaginatedQuery($sql, $params, $limit, $offset);
     }
 
-    public function countWardsFiltered($search = '', $maTinh = '') {
-        $sql = "SELECT COUNT(*) 
-                FROM dm_xa w 
-                LEFT JOIN dm_tinh p ON w.ma_tinh = p.ma_tinh 
-                WHERE COALESCE(w.is_active, true) = true";
-        $params = [];
+    public function countWardsFiltered($filtersOrSearch = '', $maTinh = '') {
+        $filters = is_array($filtersOrSearch)
+            ? $filtersOrSearch
+            : [
+                'search' => $filtersOrSearch,
+                'ma_tinh' => $maTinh,
+                'is_active' => '1',
+            ];
 
-        if (!empty($search)) {
-            $sql .= " AND (w.ten_xa ILIKE ? OR w.ma_xa ILIKE ?)";
-            $params[] = '%' . $search . '%';
-            $params[] = '%' . $search . '%';
-        }
-
-        if (!empty($maTinh)) {
-            $sql .= " AND w.ma_tinh = ?";
-            $params[] = $maTinh;
-        }
+        [$where, $params] = $this->buildWardsWhereClause($filters);
+        $sql = "SELECT COUNT(*)
+                FROM dm_xa w
+                LEFT JOIN dm_tinh p ON w.ma_tinh = p.ma_tinh"
+                . $where;
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);

@@ -10,12 +10,21 @@ class CertificateRuleController extends Controller {
     protected $masterData;
 
     public function __construct() {
-        $this->model = new CertificateRule();
-        $this->masterData = new MasterData();
-        
         if (!isset($_SESSION['admin_id'])) {
             $this->redirect(url('/admin/login'));
         }
+        $adminModel = new \App\Models\QuanTriVien();
+        $currentUser = $adminModel->find($_SESSION['admin_id']);
+        if (!$currentUser || !$currentUser['is_active']) {
+            session_destroy();
+            $this->redirect(url('/admin/login'));
+        }
+        if (!\App\Models\QuanTriVien::hasPermission($currentUser, 'master_data')) {
+            echo "Bạn không có quyền truy cập chức năng này.";
+            exit;
+        }
+        $this->model = new CertificateRule();
+        $this->masterData = new MasterData();
     }
 
     public function index() {
@@ -31,6 +40,7 @@ class CertificateRuleController extends Controller {
 
     public function store() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $data = [
                 'loai_chung_chi' => $_POST['loai_chung_chi'] ?? 'IELTS',
                 'muc_diem_tu' => (float)($_POST['muc_diem_tu'] ?? 0),
@@ -50,6 +60,7 @@ class CertificateRuleController extends Controller {
 
     public function update() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $id = $_POST['id'] ?? null;
             if (!$id) {
                  $this->redirect(url('/admin/certificate-rules'));
@@ -74,6 +85,7 @@ class CertificateRuleController extends Controller {
 
     public function delete() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validateCsrf();
             $id = $_POST['id'] ?? null;
             if ($id && $this->model->delete($id)) {
                 echo json_encode(['success' => true]);

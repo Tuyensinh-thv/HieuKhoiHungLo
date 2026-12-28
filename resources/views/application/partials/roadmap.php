@@ -109,8 +109,8 @@
                         <span class="text-[10px] font-black text-hvu-red uppercase tracking-widest bg-red-100 px-2 py-1 rounded-lg">Đang thực hiện</span>
                     <?php endif; ?>
                 </div>
-                <h3 class="font-black text-gray-800 mb-2">Điểm thi 2026</h3>
-                <p class="text-xs text-gray-500 mb-6 leading-relaxed">Cập nhật điểm thi THPT năm 2026 nếu đã có kết quả chính thức.</p>
+                <h3 class="font-black text-gray-800 mb-2">Điểm thi 2027</h3>
+                <p class="text-xs text-gray-500 mb-6 leading-relaxed">Cập nhật điểm thi THPT năm 2027 nếu đã có kết quả chính thức.</p>
                 <div class="mt-auto">
                     <?php if ($done4): ?>
                         <a href="<?= url('/profile/step4') ?>" class="text-green-600 font-black text-[10px] flex items-center hover:translate-x-1 transition-transform uppercase tracking-widest">CHỈNH SỬA</a>

@@ -222,6 +222,42 @@ class AuthController extends Controller
             }
         }
 
+        $tiers = $this->getAdmissionTiers();
+        $requestedTier = trim($_REQUEST['he_dao_tao'] ?? '');
+        $validTiers = ['dai_hoc', 'lien_thong', 'thac_si'];
+
+        if ($requestedTier !== '') {
+            if (!in_array($requestedTier, $validTiers, true)) {
+                $requestedTier = 'dai_hoc';
+            }
+            $this->guardTierRegistration($requestedTier);
+            $effectiveTier = $requestedTier;
+        } else {
+            // If no tier explicitly passed (e.g. header CTA /register), prefer dai_hoc if open, else first open tier
+            if ($tiers['dai_hoc']['allow_register']) {
+                $effectiveTier = 'dai_hoc';
+            } else {
+                $effectiveTier = null;
+                foreach ($validTiers as $tKey) {
+                    if ($tiers[$tKey]['allow_register'] && $tiers[$tKey]['show']) {
+                        $effectiveTier = $tKey;
+                        break;
+                    }
+                }
+                if ($effectiveTier === null) {
+                    foreach ($validTiers as $tKey) {
+                        if ($tiers[$tKey]['allow_register']) {
+                            $effectiveTier = $tKey;
+                            break;
+                        }
+                    }
+                }
+                if ($effectiveTier === null) {
+                    $this->guardTierRegistration('dai_hoc');
+                }
+            }
+        }
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
 
@@ -236,7 +272,11 @@ class AuthController extends Controller
             ];
 
             if (!$validator->validate($rules)) {
-                $this->view('auth/register', ['error' => $validator->getFirstError(), 'old' => $_POST]);
+                $this->view('auth/register', [
+                    'error' => $validator->getFirstError(),
+                    'old' => $_POST,
+                    'heDaoTao' => $effectiveTier,
+                ]);
                 return;
             }
 
@@ -245,13 +285,21 @@ class AuthController extends Controller
             $confirmPassword = $_POST['confirm_password'];
 
             if ($password !== $confirmPassword) {
-                $this->view('auth/register', ['error' => 'Mật khẩu xác nhận không khớp.', 'old' => $_POST]);
+                $this->view('auth/register', [
+                    'error' => 'Mật khẩu xác nhận không khớp.',
+                    'old' => $_POST,
+                    'heDaoTao' => $effectiveTier,
+                ]);
                 return;
             }
 
             // Use Repository check
             if ($this->thiSinhRepo->findByCCCD($cccd)) {
-                $this->view('auth/register', ['error' => 'Tài khoản CCCD này đã tồn tại trong hệ thống. Vui lòng chuyển sang trang Đăng nhập để tạo/sửa hồ sơ. (Sử dụng tính năng Quên mật khẩu nếu không nhớ thông tin).', 'old' => $_POST]);
+                $this->view('auth/register', [
+                    'error' => 'Tài khoản CCCD này đã tồn tại trong hệ thống. Vui lòng chuyển sang trang Đăng nhập để tạo/sửa hồ sơ. (Sử dụng tính năng Quên mật khẩu nếu không nhớ thông tin).',
+                    'old' => $_POST,
+                    'heDaoTao' => $effectiveTier,
+                ]);
                 return;
             }
 
@@ -282,7 +330,7 @@ class AuthController extends Controller
                     error_log("Failed to send registration email: " . $e->getMessage());
                 }
 
-                $heDaoTao = trim($_POST['he_dao_tao'] ?? '');
+                $heDaoTao = $effectiveTier;
                 if (in_array($heDaoTao, ['thac_si', 'lien_thong'], true)) {
                     $_SESSION['intended_he_dao_tao'] = $heDaoTao;
                     $this->redirect(url('/login?registered=1&he_dao_tao=' . urlencode($heDaoTao)));
@@ -290,10 +338,13 @@ class AuthController extends Controller
                     $this->redirect(url('/login?registered=1'));
                 }
             } else {
-                $this->view('auth/register', ['error' => 'Lỗi hệ thống. Vui lòng thử lại.']);
+                $this->view('auth/register', [
+                    'error' => 'Lỗi hệ thống. Vui lòng thử lại.',
+                    'heDaoTao' => $effectiveTier,
+                ]);
             }
         } else {
-            $this->view('auth/register');
+            $this->view('auth/register', ['heDaoTao' => $effectiveTier]);
         }
     }
 

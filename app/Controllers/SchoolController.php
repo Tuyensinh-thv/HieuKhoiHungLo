@@ -29,26 +29,44 @@ class SchoolController extends Controller {
         }
     }
 
+    private function extractFilters(string $defaultSort = 'ma_tinh'): array {
+        $isActive = (string)($_GET['is_active'] ?? '');
+        if (!in_array($isActive, ['', '1', '0'], true)) {
+            $isActive = '';
+        }
+        $dir = strtoupper((string)($_GET['dir'] ?? 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
+
+        return [
+            'search' => trim((string)($_GET['search'] ?? '')),
+            'ma_truong' => trim((string)($_GET['ma_truong'] ?? '')),
+            'ten_truong' => trim((string)($_GET['ten_truong'] ?? '')),
+            'khu_vuc' => trim((string)($_GET['khu_vuc'] ?? '')),
+            'ma_tinh' => trim((string)($_GET['ma_tinh'] ?? '')),
+            'is_active' => $isActive,
+            'sort' => trim((string)($_GET['sort'] ?? $defaultSort)) ?: $defaultSort,
+            'dir' => $dir,
+        ];
+    }
+
     public function index() {
-        $search = $_GET['search'] ?? '';
-        $maTinh = $_GET['ma_tinh'] ?? '';
-        $khuVuc = $_GET['khu_vuc'] ?? '';
-        $sort = $_GET['sort'] ?? 'ma_tinh';
-        $dir = $_GET['dir'] ?? 'ASC';
-        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+        $filters = $this->extractFilters('ma_tinh');
+        $page = max(1, isset($_GET['page']) ? (int)$_GET['page'] : 1);
         $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 10;
-        
-        $limit = in_array($limit, [10, 20, 50, 100]) ? $limit : 10;
+
+        $limit = in_array($limit, [10, 20, 50, 100], true) ? $limit : 10;
+
+        $totalRecords = $this->masterData->countSchoolsFiltered($filters);
+        $totalPages = (int)ceil($totalRecords / $limit);
+        if ($totalPages > 0 && $page > $totalPages) {
+            $page = $totalPages;
+        }
         $offset = ($page - 1) * $limit;
 
-        $totalRecords = $this->masterData->countSchoolsFiltered($search, $maTinh, $khuVuc);
-        $totalPages = ceil($totalRecords / $limit);
+        $schools = $this->masterData->getSchoolsPaginated($filters, $filters['sort'], $filters['dir'], $limit, $offset);
 
-        $schools = $this->masterData->getSchoolsPaginated($search, $maTinh, $khuVuc, $sort, $dir, $limit, $offset);
-        
         // Provinces still needed for Filter/Create dropdown
         $provinces = $this->masterData->getProvinces();
-        
+
         $this->view('admin/master_data/schools', [
             'schools' => $schools,
             'provinces' => $provinces,
@@ -57,13 +75,7 @@ class SchoolController extends Controller {
             'totalPages' => $totalPages,
             'totalRecords' => $totalRecords,
             'limit' => $limit,
-            'filters' => [
-                'search' => $search,
-                'ma_tinh' => $maTinh,
-                'khu_vuc' => $khuVuc,
-                'sort' => $sort,
-                'dir' => $dir
-            ]
+            'filters' => $filters,
         ]);
     }
 
@@ -71,22 +83,26 @@ class SchoolController extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
             $oldMa = $_POST['old_ma'] ?? '';
-            
+
             $ma_tinh = str_pad(trim($_POST['ma_tinh']), 2, '0', STR_PAD_LEFT);
             $ma_truong = str_pad(trim($_POST['ma_truong']), 3, '0', STR_PAD_LEFT);
-            
+
             if (strlen($ma_truong) === 3) {
                 $ma_truong_db = $ma_tinh . $ma_truong;
             } else {
                 $ma_truong_db = $_POST['ma_truong'];
             }
 
+            $isActive = isset($_POST['is_active'])
+                ? (in_array((string)$_POST['is_active'], ['1', 'true', 'on'], true) ? 'true' : 'false')
+                : 'true';
+
             $data = [
                 'ma_truong' => $ma_truong_db,
                 'ten_truong' => $_POST['ten_truong'],
                 'khu_vuc' => $_POST['khu_vuc'],
                 'ma_tinh' => $ma_tinh,
-                'is_active' => true
+                'is_active' => $isActive,
             ];
 
             if ($oldMa) {
@@ -101,14 +117,10 @@ class SchoolController extends Controller {
 
     public function export() {
         $this->validateCsrf();
-        $search = $_GET['search'] ?? '';
-        $maTinh = $_GET['ma_tinh'] ?? '';
-        $khuVuc = $_GET['khu_vuc'] ?? '';
-        $sort = $_GET['sort'] ?? 'ten_truong';
-        $dir = $_GET['dir'] ?? 'ASC';
+        $filters = $this->extractFilters('ten_truong');
 
         // Query matched schools up to a safety ceiling (100,000)
-        $schools = $this->masterData->getSchoolsPaginated($search, $maTinh, $khuVuc, $sort, $dir, 100000, 0);
+        $schools = $this->masterData->getSchoolsPaginated($filters, $filters['sort'], $filters['dir'], 100000, 0);
         
         $data = [];
         foreach ($schools as $row) {

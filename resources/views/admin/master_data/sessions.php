@@ -41,107 +41,145 @@
     <?php endif; ?>
 
     <!-- Data Table Container -->
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-            <span class="text-xs font-medium text-gray-700 uppercase tracking-wider">Danh sách các đợt tuyển sinh (<?= count($sessions ?? []) ?>)</span>
-            <span class="text-xs text-gray-500">Cập nhật theo thời gian thực</span>
-        </div>
-        
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm text-gray-900">
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden hv-grid-wrapper">
+        <div class="overflow-x-auto hv-grid-scroll">
+            <table class="hv-grid-table" data-grid-key="sessions" data-grid-mode="client">
                 <thead>
-                    <tr class="bg-gray-50/75 border-b border-gray-200 text-xs font-medium text-gray-700">
-                        <th class="py-3 px-4 w-12 text-center">STT</th>
-                        <th class="py-3 px-4">Tên đợt tuyển sinh</th>
-                        <th class="py-3 px-4">Phương thức</th>
-                        <th class="py-3 px-4 text-center">Năm</th>
-                        <th class="py-3 px-4">Thời gian nhận hồ sơ</th>
-                        <th class="py-3 px-4">Trạng thái vận hành</th>
-                        <th class="py-3 px-4 text-center w-28">Thao tác</th>
+                    <tr class="hv-grid-head-titles">
+                        <th class="hv-col-ctrl" data-col-locked="true">
+                            <button type="button" class="hv-refresh-btn" title="Làm mới"><i class="fas fa-sync-alt"></i></button>
+                        </th>
+                        <th class="hv-col-tt" data-col-locked="true">TT</th>
+                        <th data-col-key="ten_dot" data-col-label="Tên đợt tuyển sinh" data-sort-key="ten_dot">
+                            <button type="button" class="hv-sort-btn"><span>Tên đợt tuyển sinh</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="loai_xet_tuyen" data-col-label="Phương thức" data-sort-key="loai_xet_tuyen">
+                            <button type="button" class="hv-sort-btn"><span>Phương thức</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="nam_tuyen_sinh" data-col-label="Năm" data-sort-key="nam_tuyen_sinh">
+                            <button type="button" class="hv-sort-btn is-centered"><span>Năm</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="thoi_gian" data-col-label="Thời gian nhận hồ sơ" data-sort-key="thoi_gian">
+                            <button type="button" class="hv-sort-btn"><span>Thời gian nhận hồ sơ</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th data-col-key="trang_thai" data-col-label="Trạng thái vận hành" data-sort-key="trang_thai">
+                            <button type="button" class="hv-sort-btn"><span>Trạng thái vận hành</span><i class="fas fa-sort hv-sort-icon"></i></button>
+                        </th>
+                        <th class="hv-col-actions" data-col-locked="true">Chức năng</th>
+                    </tr>
+                    <tr class="hv-grid-head-filters">
+                        <th class="hv-col-ctrl">
+                            <button type="button" class="hv-clear-filters" title="Xóa bộ lọc"><i class="fas fa-th-large"></i></button>
+                        </th>
+                        <th class="hv-col-tt">#</th>
+                        <th data-col-key="ten_dot">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="ten_dot" placeholder="Tên đợt tuyển sinh">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="loai_xet_tuyen">
+                            <select class="hv-filter-select" data-filter-key="loai_xet_tuyen">
+                                <option value="">Tất cả phương thức</option>
+                                <option value="Xét tuyển sớm (Học bạ)">Xét tuyển sớm (Học bạ)</option>
+                                <option value="Chính thức (Điểm thi THPT)">Chính thức (Điểm thi THPT)</option>
+                            </select>
+                        </th>
+                        <th data-col-key="nam_tuyen_sinh">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="nam_tuyen_sinh" placeholder="Năm">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="thoi_gian">
+                            <div class="hv-filter-input-wrap">
+                                <input type="text" class="hv-filter-input" data-filter-key="thoi_gian" placeholder="Thời gian">
+                                <button type="button" class="hv-filter-icon-btn" title="Lọc"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </th>
+                        <th data-col-key="trang_thai">
+                            <select class="hv-filter-select" data-filter-key="trang_thai">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="Kích hoạt">Kích hoạt</option>
+                                <option value="Tắt">Tắt</option>
+                                <option value="Dữ liệu Bộ">Dữ liệu Bộ</option>
+                                <option value="Khóa điểm">Khóa điểm</option>
+                                <option value="Khóa xét tuyển">Khóa xét tuyển</option>
+                            </select>
+                        </th>
+                        <?php include __DIR__ . '/partials/grid_column_config.php'; ?>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-200">
+                <tbody>
                     <?php if (empty($sessions)): ?>
-                        <tr>
-                            <td colspan="7" class="py-12 px-4 text-center text-gray-500">
-                                <i class="fas fa-calendar-times text-3xl text-gray-300 mb-2 block"></i>
-                                <span>Chưa có đợt tuyển sinh nào trong hệ thống.</span>
+                        <tr class="hv-empty-row">
+                            <td data-hv-empty-cell colspan="8">
+                                Chưa có đợt tuyển sinh nào trong hệ thống.
                             </td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($sessions as $idx => $session): ?>
-                            <tr class="hover:bg-gray-50/80 transition">
-                                <td class="py-3 px-4 text-center text-gray-500 text-xs font-normal">
-                                    <?= $idx + 1 ?>
+                            <?php
+                            $ptLabel = (($session['loai_xet_tuyen'] ?? 'chinh_thuc') === 'hoc_ba')
+                                ? 'Xét tuyển sớm (Học bạ)'
+                                : 'Chính thức (Điểm thi THPT)';
+                            $timeLabel = date('d/m/Y', strtotime($session['ngay_bat_dau'])) . ' → ' . date('d/m/Y', strtotime($session['ngay_ket_thuc']));
+                            $statusTags = [$session['kich_hoat'] ? 'Kích hoạt' : 'Tắt'];
+                            if (!empty($session['la_du_lieu_bo'])) {
+                                $statusTags[] = 'Dữ liệu Bộ';
+                            }
+                            if (!empty($session['khoa_chinh_sua_diem'])) {
+                                $statusTags[] = 'Khóa điểm';
+                            }
+                            if (!empty($session['is_locked'])) {
+                                $statusTags[] = 'Khóa xét tuyển';
+                            }
+                            $statusFilterText = implode(' | ', $statusTags);
+                            ?>
+                            <tr>
+                                <td class="hv-col-ctrl text-center text-gray-400">—</td>
+                                <td class="hv-col-tt hv-cell-tt"><?= $idx + 1 ?></td>
+                                <td data-col-key="ten_dot" data-sort-value="<?= htmlspecialchars($session['ten_dot']) ?>" data-filter-value="<?= htmlspecialchars($session['ten_dot'] . ' #' . $session['id']) ?>">
+                                    <div><?= htmlspecialchars($session['ten_dot']) ?></div>
+                                    <div class="text-[11px] text-gray-500">ID: #<?= $session['id'] ?></div>
                                 </td>
-                                <td class="py-3 px-4 font-normal text-gray-900">
-                                    <div class="font-medium text-gray-900"><?= htmlspecialchars($session['ten_dot']) ?></div>
-                                    <div class="text-xs text-gray-500">ID: #<?= $session['id'] ?></div>
+                                <td data-col-key="loai_xet_tuyen" data-sort-value="<?= htmlspecialchars($ptLabel) ?>" data-filter-value="<?= htmlspecialchars($ptLabel) ?>">
+                                    <span class="hv-grid-badge"><?= htmlspecialchars($ptLabel) ?></span>
                                 </td>
-                                <td class="py-3 px-4">
-                                    <?php if (($session['loai_xet_tuyen'] ?? 'chinh_thuc') === 'hoc_ba'): ?>
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-teal-50 text-teal-800 border border-teal-200">
-                                            Xét tuyển sớm (Học bạ)
-                                        </span>
-                                    <?php else: ?>
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-blue-50 text-blue-800 border border-blue-200">
-                                            Chính thức (Điểm thi THPT)
-                                        </span>
-                                    <?php endif; ?>
-                                </td>
-                                <td class="py-3 px-4 text-center font-normal text-gray-800">
+                                <td data-col-key="nam_tuyen_sinh" class="text-center" data-sort-value="<?= htmlspecialchars((string)$session['nam_tuyen_sinh']) ?>" data-filter-value="<?= htmlspecialchars((string)$session['nam_tuyen_sinh']) ?>">
                                     <?= htmlspecialchars((string)$session['nam_tuyen_sinh']) ?>
                                 </td>
-                                <td class="py-3 px-4 font-normal text-gray-700 text-xs">
-                                    <div class="flex items-center gap-1.5">
-                                        <i class="far fa-calendar-alt text-gray-400"></i>
-                                        <span><?= date('d/m/Y', strtotime($session['ngay_bat_dau'])) ?></span>
-                                        <span class="text-gray-400">→</span>
-                                        <span><?= date('d/m/Y', strtotime($session['ngay_ket_thuc'])) ?></span>
-                                    </div>
+                                <td data-col-key="thoi_gian" data-sort-value="<?= htmlspecialchars($session['ngay_bat_dau']) ?>" data-filter-value="<?= htmlspecialchars($timeLabel) ?>">
+                                    <span><?= htmlspecialchars($timeLabel) ?></span>
                                 </td>
-                                <td class="py-3 px-4">
-                                    <div class="flex flex-wrap gap-1.5 items-center">
+                                <td data-col-key="trang_thai" data-sort-value="<?= htmlspecialchars($statusFilterText) ?>" data-filter-value="<?= htmlspecialchars($statusFilterText) ?>">
+                                    <div class="flex flex-wrap gap-1 items-center">
                                         <?php if ($session['kich_hoat']): ?>
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                                Kích hoạt
-                                            </span>
+                                            <span class="hv-grid-badge hv-grid-badge-success">Kích hoạt</span>
                                         <?php else: ?>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-normal bg-gray-100 text-gray-600 border border-gray-200">
-                                                Tắt
-                                            </span>
+                                            <span class="hv-grid-badge">Tắt</span>
                                         <?php endif; ?>
 
                                         <?php if (!empty($session['la_du_lieu_bo'])): ?>
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-blue-50 text-blue-700 border border-blue-200" title="Đợt sử dụng dữ liệu chính thức từ Bộ GD&ĐT">
-                                                <i class="fas fa-university text-[10px]"></i>
-                                                Dữ liệu Bộ
-                                            </span>
+                                            <span class="hv-grid-badge hv-grid-badge-info" title="Đợt sử dụng dữ liệu chính thức từ Bộ GD&ĐT">Dữ liệu Bộ</span>
                                         <?php endif; ?>
 
                                         <?php if (!empty($session['khoa_chinh_sua_diem'])): ?>
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-purple-50 text-purple-700 border border-purple-200" title="Khóa sửa điểm">
-                                                <i class="fas fa-lock text-[10px]"></i>
-                                                Khóa điểm
-                                            </span>
+                                            <span class="hv-grid-badge" title="Khóa sửa điểm">Khóa điểm</span>
                                         <?php endif; ?>
 
                                         <?php if (!empty($session['is_locked'])): ?>
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-normal bg-rose-50 text-rose-700 border border-rose-200" title="Đã khóa xét tuyển lọc ảo">
-                                                <i class="fas fa-lock text-[10px]"></i>
-                                                Khóa xét tuyển
-                                            </span>
+                                            <span class="hv-grid-badge hv-grid-badge-danger" title="Đã khóa xét tuyển lọc ảo">Khóa xét tuyển</span>
                                         <?php endif; ?>
                                     </div>
                                 </td>
-                                <td class="py-3 px-4 text-center">
-                                    <div class="flex items-center justify-center gap-2">
-                                        <button type="button" onclick='editSession(<?= json_encode($session) ?>)' class="px-2.5 py-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 rounded border border-blue-200 transition" title="Chỉnh sửa đợt">
-                                            Sửa
+                                <td class="hv-col-actions">
+                                    <div class="hv-action-group">
+                                        <button type="button" onclick='editSession(<?= json_encode($session) ?>)' class="hv-action-icon hv-action-edit" title="Chỉnh sửa đợt">
+                                            <i class="fas fa-pen"></i>
                                         </button>
-                                        <button type="button" onclick="deleteSession(<?= (int)$session['id'] ?>)" class="px-2.5 py-1 text-xs font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition" title="Xóa đợt">
-                                            Xóa
+                                        <button type="button" onclick="deleteSession(<?= (int)$session['id'] ?>)" class="hv-action-icon hv-action-delete" title="Xóa đợt">
+                                            <i class="fas fa-trash-alt"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -188,17 +226,28 @@
                            placeholder="Ví dụ: Đợt 1 - Tuyển sinh chính quy">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="loai_xet_tuyen" class="block text-sm font-medium text-gray-900 mb-1">
-                            Loại xét tuyển <span class="text-rose-500">*</span>
-                        </label>
-                        <select name="loai_xet_tuyen" id="loai_xet_tuyen" required
-                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
-                            <option value="chinh_thuc">Chính thức (Điểm thi THPT)</option>
-                            <option value="hoc_ba">Xét tuyển sớm (Học bạ)</option>
-                        </select>
-                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="he_dao_tao" class="block text-sm font-medium text-gray-900 mb-1">
+                                Hệ đào tạo <span class="text-rose-500">*</span>
+                            </label>
+                            <select name="he_dao_tao" id="he_dao_tao" required
+                                    class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
+                                <option value="dai_hoc">Đại học chính quy</option>
+                                <option value="lien_thong">Đại học Liên thông</option>
+                                <option value="thac_si">Thạc sĩ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="loai_xet_tuyen" class="block text-sm font-medium text-gray-900 mb-1">
+                                Loại xét tuyển <span class="text-rose-500">*</span>
+                            </label>
+                            <select name="loai_xet_tuyen" id="loai_xet_tuyen" required
+                                    class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition">
+                                <option value="chinh_thuc">Chính thức (Điểm thi THPT)</option>
+                                <option value="hoc_ba">Xét tuyển sớm (Học bạ)</option>
+                            </select>
+                        </div>
                     
                     <div>
                         <label for="nam_tuyen_sinh" class="block text-sm font-medium text-gray-900 mb-1">
@@ -298,6 +347,7 @@
         document.getElementById('modal-title').innerText = 'Thêm đợt tuyển sinh mới';
         document.getElementById('session_id').value = '';
         document.getElementById('ten_dot').value = '';
+        document.getElementById('he_dao_tao').value = 'dai_hoc';
         document.getElementById('loai_xet_tuyen').value = 'chinh_thuc';
         document.getElementById('nam_tuyen_sinh').value = '<?= date('Y') ?>';
         document.getElementById('ngay_bat_dau').value = '';
@@ -319,6 +369,7 @@
         document.getElementById('modal-title').innerText = 'Cập nhật đợt tuyển sinh';
         document.getElementById('session_id').value = s.id;
         document.getElementById('ten_dot').value = s.ten_dot || '';
+        document.getElementById('he_dao_tao').value = s.he_dao_tao || 'dai_hoc';
         document.getElementById('loai_xet_tuyen').value = s.loai_xet_tuyen || 'chinh_thuc';
         document.getElementById('nam_tuyen_sinh').value = s.nam_tuyen_sinh || '<?= date('Y') ?>';
         document.getElementById('ngay_bat_dau').value = s.ngay_bat_dau || '';
