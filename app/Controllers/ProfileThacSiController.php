@@ -251,7 +251,8 @@ class ProfileThacSiController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
-            $uploader = new FileUploader(ROOT_PATH . '/public/uploads/thac_si/' . $this->user['so_cccd']);
+            $uploadDir = dirname(__DIR__, 2) . '/public/uploads/thac_si/' . $this->user['so_cccd'];
+            $uploader = new FileUploader($uploadDir);
             $uploader->setAllowedMimes([
                 'jpg' => 'image/jpeg',
                 'jpeg' => 'image/jpeg',
