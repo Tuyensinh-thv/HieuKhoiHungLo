@@ -56,7 +56,7 @@ $currentStep = 2;
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Năm tốt nghiệp ĐH <span class="text-hvu-red">*</span></label>
-                            <input type="number" name="nam_tot_nghiep" min="1970" max="<?= date('Y') ?>" required value="<?= htmlspecialchars($hoSo['nam_tot_nghiep'] ?? (date('Y') - 1)) ?>"
+                            <input type="number" name="nam_tot_nghiep" min="1970" max="<?= max((int)date('Y'), 2027) ?>" required value="<?= htmlspecialchars($hoSo['nam_tot_nghiep'] ?? (date('Y') - 1)) ?>"
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>

@@ -267,8 +267,8 @@ include __DIR__ . '/../layouts/header.php'; ?>
                                 <select name="nam_tot_nghiep" class="hvu-input font-bold" required>
                                     <option value="">-- Chọn Năm --</option>
                                     <?php
-                                    $currentYear = date('Y');
-                                    for ($y = $currentYear; $y >= 1990; $y--): ?>
+                                    $maxGradYear = max((int)date('Y'), 2027);
+                                    for ($y = $maxGradYear; $y >= 1990; $y--): ?>
                                         <option value="<?= $y ?>" <?= ($user['nam_tot_nghiep'] ?? '') == $y ? 'selected' : '' ?>><?= $y ?></option>
                                     <?php endfor; ?>
                                 </select>
