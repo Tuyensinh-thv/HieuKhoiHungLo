@@ -12,16 +12,16 @@ include __DIR__ . '/../layouts/header.php';
 
         <!-- Wizard Navigation -->
         <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-            <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
                         4
                     </span>
                     <span class="text-xs font-bold text-gray-900 truncate">
                         Điểm thi THPT năm 2027
                     </span>
                 </div>
-                <span class="text-[11px] font-mono font-bold text-gray-500">
+                <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
                     4/<?= (int) ($totalStepsCount ?? 5) ?> (<?= round((4 / (int) ($totalStepsCount ?? 5)) * 100) ?>%)
                 </span>
             </div>

@@ -16,16 +16,16 @@ $progressPercent = $totalSteps > 0 ? round(($currentStep / $totalSteps) * 100) :
 
 <!-- Mobile View: Government-style Minimal Progress Card -->
 <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-    <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
+    <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
                 <?= $currentStep ?>
             </span>
-            <span class="text-xs font-bold text-gray-900 truncate max-w-[190px]">
+            <span class="text-xs font-bold text-gray-900 truncate">
                 <?= htmlspecialchars($currentStepInfo['title'] ?? "Bước $currentStep") ?>
             </span>
         </div>
-        <span class="text-[11px] font-mono font-bold text-gray-500">
+        <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
             <?= $currentStep ?>/<?= $totalSteps ?> (<?= $progressPercent ?>%)
         </span>
     </div>

@@ -22,7 +22,7 @@
                     if (empty($footerQuickMenus)) {
                         $footerQuickMenus = [
                             ['title' => 'Trang chủ HVU', 'url' => 'https://hvu.edu.vn', 'icon' => 'fas fa-angle-right'],
-                            ['title' => 'Thông tin tuyển sinh 2026', 'url' => 'https://www.hvu.edu.vn/tin-tuc/so-lieu-tuyen-sinh/1700635044.hvu', 'icon' => 'fas fa-angle-right'],
+                            ['title' => 'Thông tin tuyển sinh 2027', 'url' => 'https://www.hvu.edu.vn/tin-tuc/so-lieu-tuyen-sinh/1700635044.hvu', 'icon' => 'fas fa-angle-right'],
                             ['title' => 'Quy chế tuyển sinh', 'url' => 'https://www.hvu.edu.vn/file/1268204397/Quychetuyensinhdaihoc.pdf', 'icon' => 'fas fa-angle-right'],
                             ['title' => 'Điểm trúng tuyển các năm', 'url' => 'https://www.hvu.edu.vn/tin-tuc/so-lieu-tuyen-sinh/1458613815.hvu', 'icon' => 'fas fa-angle-right'],
                             ['title' => 'Thông báo', 'url' => 'https://www.hvu.edu.vn/tin-tuc/thong-bao-tuyen-sinh.hvu', 'icon' => 'fas fa-angle-right'],
@@ -87,6 +87,7 @@
                 <a href="https://www.youtube.com/@daihochungvuong1486" target="_blank" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-hvu-red transition text-sm"><i class="fab fa-youtube"></i></a>
             </div>
             <p class="text-gray-600 text-[10px] mt-3">&copy; <?= date('Y') ?> Đại học Hùng Vương</p>
+        </div>
     </footer>
 
     <script>

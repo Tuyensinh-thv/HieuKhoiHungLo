@@ -54,7 +54,8 @@ html, body {
 @media (max-width: 767px) {
     input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
     select,
-    textarea {
+    textarea,
+    .hvu-input-sm {
         font-size: 16px !important;
     }
 
@@ -266,6 +267,12 @@ html, body {
     outline: none !important;
     font-size: 0.875rem !important;
     font-weight: 500 !important;
+}
+
+@media (max-width: 767px) {
+    .hvu-input-sm {
+        font-size: 16px !important;
+    }
 }
 
 .hvu-input-sm:focus {

@@ -2,7 +2,7 @@
     <div>
         <h1 class="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight">CHÀO MỪNG, <span class="text-hvu-red"><?= htmlspecialchars($user['ho_va_ten'] ?? 'Thí sinh') ?></span>!</h1>
         <?php if ($activeSession): ?>
-            <p class="text-gray-500 mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium">Hệ thống đang mở nhận hồ sơ xét tuyển <span class="text-hvu-red font-bold text-sm sm:text-base"><?= htmlspecialchars($activeSession['ten_dot']) ?></span> năm <?= $activeSession['nam_tuyen_sinh'] ?>.</p>
+            <p class="text-gray-500 mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium">Hệ thống đang mở nhận hồ sơ xét tuyển <span class="text-hvu-red font-bold text-sm sm:text-base"><?= htmlspecialchars($activeSession['ten_dot']) ?></span><?= strpos((string)$activeSession['ten_dot'], (string)$activeSession['nam_tuyen_sinh']) === false ? ' năm ' . htmlspecialchars((string)$activeSession['nam_tuyen_sinh']) : '' ?>.</p>
         <?php endif; ?>
         
         <?php
