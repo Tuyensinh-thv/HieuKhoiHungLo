@@ -357,7 +357,7 @@ $firstOpenRegUrl = !empty($openRegisterTiers) ? $openRegisterTiers[0]['reg_url']
         <div class="text-center mb-10">
             <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase tracking-tight">Chọn bậc đào tạo phù hợp với bạn</h2>
             <p class="text-gray-500 mt-2 max-w-2xl mx-auto">
-                Trường Đại học Hùng Vương hiện hiển thị <?= $visibleCount ?> bậc đào tạo. Hãy chọn chương trình phù hợp để bắt đầu đăng ký.
+                Hãy chọn chương trình phù hợp để bắt đầu đăng ký.
             </p>
         </div>
 
@@ -681,7 +681,7 @@ $firstOpenRegUrl = !empty($openRegisterTiers) ? $openRegisterTiers[0]['reg_url']
                 <div class="flex flex-col md:flex-row items-center text-center md:text-left">
                     <img loading="lazy" src="<?= url('/assets/img/Logo.png') ?>" alt="HVU Logo" class="hidden md:block w-14 h-14 object-contain md:mr-4 drop-shadow-sm filter hover:brightness-110 transition">
                     <div>
-                        <h2 class="text-lg md:text-xl font-bold font-sans text-gray-900 uppercase leading-none tracking-tight">THÔNG TIN TUYỂN SINH NĂM 2027</h2>
+                        <h2 class="text-lg md:text-xl font-bold font-sans text-gray-900 uppercase leading-tight tracking-tight">THÔNG TIN TUYỂN SINH NĂM 2027 <span class="normal-case font-semibold text-gray-500 text-base md:text-lg">(dự kiến)</span></h2>
                         <p class="text-sm text-gray-500 font-medium mt-1 uppercase tracking-wider">Mã trường: <span class="text-hvu-red font-bold">THV</span></p>
                     </div>
                 </div>
