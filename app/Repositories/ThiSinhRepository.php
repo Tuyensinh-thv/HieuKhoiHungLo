@@ -896,4 +896,39 @@ class ThiSinhRepository
         $stmt->execute($values);
         return count($candidatesData);
     }
+
+    /**
+     * Summarize whether a candidate has started profiles across admission tiers or received results.
+     */
+    public function getTierProfileSummary(string $cccd, ?array $user = null): array
+    {
+        if ($user === null) {
+            $user = $this->findByCCCD($cccd) ?: [];
+        }
+
+        $stmt = $this->db->prepare("
+            SELECT
+                EXISTS(SELECT 1 FROM ho_so_xet_tuyen WHERE so_cccd = ?) AS has_hs_dh,
+                EXISTS(SELECT 1 FROM ket_qua_hoc_tap WHERE so_cccd = ?) AS has_hoc_ba,
+                EXISTS(SELECT 1 FROM chung_chi_thi_sinh WHERE so_cccd = ?) AS has_cc,
+                EXISTS(SELECT 1 FROM diem_thi_thpt WHERE so_cccd = ? AND nam_thi IS NOT NULL) AS has_thpt,
+                EXISTS(SELECT 1 FROM nguyen_vong WHERE so_cccd = ?) AS has_nv,
+                EXISTS(SELECT 1 FROM ket_qua_trung_tuyen WHERE so_cccd = ?) AS has_kqtt,
+                EXISTS(SELECT 1 FROM ho_so_thac_si WHERE so_cccd = ?) AS has_thac_si,
+                EXISTS(SELECT 1 FROM ho_so_lien_thong WHERE so_cccd = ?) AS has_lien_thong
+        ");
+        $stmt->execute(array_fill(0, 8, $cccd));
+        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+
+        $hasDaiHocBasic = !empty($user['ma_truong_lop_12'])
+            || !empty($user['ma_tinh_lop_12'])
+            || !empty($user['ma_tinh_ho_khau']);
+
+        return [
+            'has_dai_hoc' => !empty($row['has_hs_dh']) || !empty($row['has_hoc_ba']) || !empty($row['has_cc']) || !empty($row['has_thpt']) || $hasDaiHocBasic,
+            'has_results_or_choices' => !empty($row['has_nv']) || !empty($row['has_kqtt']),
+            'has_thac_si' => !empty($row['has_thac_si']),
+            'has_lien_thong' => !empty($row['has_lien_thong']),
+        ];
+    }
 }

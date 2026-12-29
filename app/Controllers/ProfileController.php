@@ -59,6 +59,7 @@ class ProfileController extends Controller
     public function step1()
     {
         $this->guardTierRegistration('dai_hoc');
+        $_SESSION['selected_tier'] = 'dai_hoc';
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
 

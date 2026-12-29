@@ -33,6 +33,9 @@
             <?php if (!empty($_REQUEST['redirect'])): ?>
                 <input type="hidden" name="redirect" value="<?= htmlspecialchars($_REQUEST['redirect']) ?>">
             <?php endif; ?>
+            <?php if (!empty($_REQUEST['he_dao_tao'])): ?>
+                <input type="hidden" name="he_dao_tao" value="<?= htmlspecialchars($_REQUEST['he_dao_tao']) ?>">
+            <?php endif; ?>
             <div class="mb-5">
                 <label class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
                     <i class="fas fa-id-card text-hvu-red mr-2"></i> Số CCCD/CMND

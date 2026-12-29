@@ -48,6 +48,7 @@ class ProfileThacSiController extends Controller
     public function step1()
     {
         $this->guardTierRegistration('thac_si');
+        $_SESSION['selected_tier'] = 'thac_si';
         $masterData = new \App\Models\MasterData();
         $provinces = $masterData->getProvinces();
         $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);

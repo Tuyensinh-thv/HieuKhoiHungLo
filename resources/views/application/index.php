@@ -133,8 +133,57 @@ for($i=1; $i<=$totalSteps; $i++) {
     </div>
     <?php endif; ?>
 
-    <!-- Roadmap Section -->
-    <?php include __DIR__ . '/partials/roadmap.php'; ?>
+    <!-- Tier Selection OR ĐH Chính quy Roadmap Section -->
+    <?php if (!empty($hasDaiHocProfile)): ?>
+        <?php include __DIR__ . '/partials/roadmap.php'; ?>
+    <?php elseif (empty($hoSoThacSi) && empty($hoSoLienThong)): ?>
+        <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-5 sm:p-8">
+            <div class="text-center mb-6">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-hvu-red mb-2">
+                    <i class="fas fa-compass mr-1.5"></i> BƯỚC ĐẦU TIÊN
+                </span>
+                <h2 class="text-xl sm:text-2xl font-black text-gray-900 uppercase tracking-tight">Chọn bậc đào tạo bạn muốn đăng ký</h2>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1.5 max-w-xl mx-auto">
+                    Mỗi bậc đào tạo có biểu mẫu và hồ sơ minh chứng riêng. Hãy chọn đúng hệ để bắt đầu nhập thông tin.
+                </p>
+            </div>
+            <?php include __DIR__ . '/../profile/partials/tier_cards.php'; ?>
+        </div>
+    <?php else: ?>
+        <?php
+        $tiersCfgDash = $admissionTiers ?? [];
+        $openOtherTiers = [];
+        if (($tiersCfgDash['dai_hoc']['show'] ?? true) && ($tiersCfgDash['dai_hoc']['allow_register'] ?? true)) {
+            $openOtherTiers[] = ['label' => 'Đăng ký thêm Đại học Chính quy', 'url' => url('/profile/step1'), 'cls' => 'bg-hvu-red hover:bg-red-700 text-white', 'icon' => 'fa-graduation-cap'];
+        }
+        if (empty($hoSoThacSi) && ($tiersCfgDash['thac_si']['show'] ?? true) && ($tiersCfgDash['thac_si']['allow_register'] ?? true)) {
+            $openOtherTiers[] = ['label' => 'Đăng ký thêm Thạc sĩ', 'url' => url('/profile/thac-si/step1'), 'cls' => 'bg-blue-700 hover:bg-blue-800 text-white', 'icon' => 'fa-user-graduate'];
+        }
+        if (empty($hoSoLienThong) && ($tiersCfgDash['lien_thong']['show'] ?? true) && ($tiersCfgDash['lien_thong']['allow_register'] ?? true)) {
+            $openOtherTiers[] = ['label' => 'Đăng ký thêm Liên thông VLVH', 'url' => url('/profile/lien-thong/step1'), 'cls' => 'bg-emerald-700 hover:bg-emerald-800 text-white', 'icon' => 'fa-layer-group'];
+        }
+        ?>
+        <?php if (!empty($openOtherTiers)): ?>
+        <div class="bg-gray-50 rounded-2xl border border-gray-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 text-gray-600 flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900">Bạn muốn nộp thêm hồ sơ bậc đào tạo khác?</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Tài khoản này dùng chung cho tất cả các hệ đào tạo đang mở của Trường Đại học Hùng Vương.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2 flex-shrink-0">
+                <?php foreach ($openOtherTiers as $ot): ?>
+                <a href="<?= $ot['url'] ?>" class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm transition <?= $ot['cls'] ?>">
+                    <i class="fas <?= $ot['icon'] ?> mr-1.5"></i> <?= htmlspecialchars($ot['label']) ?>
+                </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php endif; ?>
+    <?php endif; ?>
 
     <!-- Applications History Section -->
     <?php if (!empty($applications)): ?>

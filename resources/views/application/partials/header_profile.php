@@ -9,18 +9,19 @@
         $tiersCfg = $admissionTiers ?? [];
         $hasAnyVisibleTier = !empty(array_filter($tiersCfg, fn($t) => !empty($t['show'])));
         $allowDaiHocReg = $tiersCfg['dai_hoc']['allow_register'] ?? true;
+        $showDaiHocRoadmap = !empty($hasDaiHocProfile);
         ?>
         <div class="mt-4 sm:mt-6 flex flex-wrap gap-2.5 sm:gap-3 items-center">
             <?php if ($hasAnyVisibleTier || empty($tiersCfg)): ?>
             <a href="<?= url('/profile/select-program') ?>" class="inline-flex items-center px-3.5 sm:px-4 py-2 sm:py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-xl shadow-sm transition">
-                <i class="fas fa-layer-group mr-2"></i> Chuyển đổi bậc tuyển sinh
+                <i class="fas fa-layer-group mr-2"></i> <?= $showDaiHocRoadmap || !empty($hoSoThacSi) || !empty($hoSoLienThong) ? 'Chuyển đổi bậc tuyển sinh' : 'Chọn bậc đào tạo đăng ký' ?>
             </a>
             <?php endif; ?>
-            <?php if (!$currentApp && $activeSession && $allowDaiHocReg): ?>
+            <?php if ($showDaiHocRoadmap && !$currentApp && $activeSession && $allowDaiHocReg): ?>
                  <a href="<?= url('/application/register?id=' . $activeSession['id']) ?>" class="inline-flex items-center px-3.5 sm:px-4 py-2 sm:py-2.5 bg-green-700 text-white font-bold text-xs rounded-xl shadow-sm transition">
                     <i class="fas fa-plus-circle mr-1.5"></i> Đăng ký hồ sơ đợt này
                  </a>
-            <?php elseif (isset($isDone) && $isDone($totalSteps)): ?>
+            <?php elseif ($showDaiHocRoadmap && isset($isDone) && $isDone($totalSteps)): ?>
                  <a href="<?= url('/application/results') ?>" class="inline-flex items-center px-3.5 sm:px-4 py-2 sm:py-2.5 bg-hvu-red text-white font-bold text-xs rounded-xl shadow-sm transition">
                     <i class="fas fa-chart-bar mr-1.5"></i> Tra cứu kết quả
                  </a>

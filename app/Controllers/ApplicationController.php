@@ -99,6 +99,20 @@ class ApplicationController extends Controller
         $hoSoLienThongModel = new \App\Models\HoSoLienThong();
         $hoSoLienThong = $hoSoLienThongModel->findByCccd($cccd);
 
+        $tierParam = $_GET['tier'] ?? '';
+        if (in_array($tierParam, ['dai_hoc', 'thac_si', 'lien_thong'], true)) {
+            $_SESSION['selected_tier'] = $tierParam;
+        }
+
+        $hasDaiHocProfile = !empty($applications)
+            || !empty($records)
+            || !empty($certs)
+            || !empty($thptScores['nam_thi'])
+            || !empty($user['ma_truong_lop_12'])
+            || !empty($user['ma_tinh_lop_12'])
+            || !empty($user['ma_tinh_ho_khau'])
+            || (($_SESSION['selected_tier'] ?? '') === 'dai_hoc');
+
         $this->view('application/index', [
             'user' => $user,
             'activeSession' => $activeSession,
@@ -111,6 +125,7 @@ class ApplicationController extends Controller
             'enableTHPT' => $enableTHPT,
             'hoSoThacSi' => $hoSoThacSi,
             'hoSoLienThong' => $hoSoLienThong,
+            'hasDaiHocProfile' => $hasDaiHocProfile,
         ]);
     }
 

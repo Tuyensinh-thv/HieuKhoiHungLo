@@ -28,13 +28,21 @@ class AuthController extends Controller
         $defaultRedirect = match ($intendedTier) {
             'thac_si' => url('/profile/thac-si/step1'),
             'lien_thong' => url('/profile/lien-thong/step1'),
-            default => url('/application/results'),
+            'dai_hoc' => url('/profile/step1'),
+            default => '',
         };
-        $redirectUrl = !empty($_REQUEST['redirect']) ? $_REQUEST['redirect'] : $defaultRedirect;
+        $explicitRedirect = !empty($_REQUEST['redirect']) ? $_REQUEST['redirect'] : '';
 
         if (!empty($_SESSION['user_id'])) {
             unset($_SESSION['intended_he_dao_tao']);
-            $this->redirect($redirectUrl);
+            if ($explicitRedirect !== '') {
+                $this->redirect($explicitRedirect);
+            } elseif ($defaultRedirect !== '') {
+                $_SESSION['selected_tier'] = $intendedTier;
+                $this->redirect($defaultRedirect);
+            } else {
+                $this->redirect($this->resolvePostLoginUrl((string)($_SESSION['cccd'] ?? '')));
+            }
             return;
         }
 
@@ -111,7 +119,14 @@ class AuthController extends Controller
                 $this->auditService->logLogin($cccd, true);
 
                 unset($_SESSION['intended_he_dao_tao']);
-                $this->redirect($redirectUrl);
+                if ($explicitRedirect !== '') {
+                    $this->redirect($explicitRedirect);
+                } elseif ($defaultRedirect !== '') {
+                    $_SESSION['selected_tier'] = $intendedTier;
+                    $this->redirect($defaultRedirect);
+                } else {
+                    $this->redirect($this->resolvePostLoginUrl($cccd, $user));
+                }
             } else {
                 // Record failed attempt in session
                 $this->auditService->recordFailedAttempt();
@@ -225,36 +240,30 @@ class AuthController extends Controller
         $tiers = $this->getAdmissionTiers();
         $requestedTier = trim($_REQUEST['he_dao_tao'] ?? '');
         $validTiers = ['dai_hoc', 'lien_thong', 'thac_si'];
+        $hasExplicitTier = $requestedTier !== '' && in_array($requestedTier, $validTiers, true);
 
-        if ($requestedTier !== '') {
-            if (!in_array($requestedTier, $validTiers, true)) {
-                $requestedTier = 'dai_hoc';
-            }
+        if ($hasExplicitTier) {
             $this->guardTierRegistration($requestedTier);
             $effectiveTier = $requestedTier;
         } else {
-            // If no tier explicitly passed (e.g. header CTA /register), prefer dai_hoc if open, else first open tier
-            if ($tiers['dai_hoc']['allow_register']) {
-                $effectiveTier = 'dai_hoc';
-            } else {
-                $effectiveTier = null;
+            // Shared account mode from generic /register: ensure at least one tier is open
+            $effectiveTier = null;
+            foreach ($validTiers as $tKey) {
+                if ($tiers[$tKey]['allow_register'] && $tiers[$tKey]['show']) {
+                    $effectiveTier = $tKey;
+                    break;
+                }
+            }
+            if ($effectiveTier === null) {
                 foreach ($validTiers as $tKey) {
-                    if ($tiers[$tKey]['allow_register'] && $tiers[$tKey]['show']) {
+                    if ($tiers[$tKey]['allow_register']) {
                         $effectiveTier = $tKey;
                         break;
                     }
                 }
-                if ($effectiveTier === null) {
-                    foreach ($validTiers as $tKey) {
-                        if ($tiers[$tKey]['allow_register']) {
-                            $effectiveTier = $tKey;
-                            break;
-                        }
-                    }
-                }
-                if ($effectiveTier === null) {
-                    $this->guardTierRegistration('dai_hoc');
-                }
+            }
+            if ($effectiveTier === null) {
+                $this->guardTierRegistration('dai_hoc');
             }
         }
 
@@ -276,6 +285,7 @@ class AuthController extends Controller
                     'error' => $validator->getFirstError(),
                     'old' => $_POST,
                     'heDaoTao' => $effectiveTier,
+                    'hasExplicitTier' => $hasExplicitTier,
                 ]);
                 return;
             }
@@ -289,6 +299,7 @@ class AuthController extends Controller
                     'error' => 'Mật khẩu xác nhận không khớp.',
                     'old' => $_POST,
                     'heDaoTao' => $effectiveTier,
+                    'hasExplicitTier' => $hasExplicitTier,
                 ]);
                 return;
             }
@@ -299,6 +310,7 @@ class AuthController extends Controller
                     'error' => 'Tài khoản CCCD này đã tồn tại trong hệ thống. Vui lòng chuyển sang trang Đăng nhập để tạo/sửa hồ sơ. (Sử dụng tính năng Quên mật khẩu nếu không nhớ thông tin).',
                     'old' => $_POST,
                     'heDaoTao' => $effectiveTier,
+                    'hasExplicitTier' => $hasExplicitTier,
                 ]);
                 return;
             }
@@ -330,10 +342,9 @@ class AuthController extends Controller
                     error_log("Failed to send registration email: " . $e->getMessage());
                 }
 
-                $heDaoTao = $effectiveTier;
-                if (in_array($heDaoTao, ['thac_si', 'lien_thong'], true)) {
-                    $_SESSION['intended_he_dao_tao'] = $heDaoTao;
-                    $this->redirect(url('/login?registered=1&he_dao_tao=' . urlencode($heDaoTao)));
+                if ($hasExplicitTier && in_array($effectiveTier, $validTiers, true)) {
+                    $_SESSION['intended_he_dao_tao'] = $effectiveTier;
+                    $this->redirect(url('/login?registered=1&he_dao_tao=' . urlencode($effectiveTier)));
                 } else {
                     $this->redirect(url('/login?registered=1'));
                 }
@@ -341,11 +352,33 @@ class AuthController extends Controller
                 $this->view('auth/register', [
                     'error' => 'Lỗi hệ thống. Vui lòng thử lại.',
                     'heDaoTao' => $effectiveTier,
+                    'hasExplicitTier' => $hasExplicitTier,
                 ]);
             }
         } else {
-            $this->view('auth/register', ['heDaoTao' => $effectiveTier]);
+            $this->view('auth/register', [
+                'heDaoTao' => $effectiveTier,
+                'hasExplicitTier' => $hasExplicitTier,
+            ]);
         }
+    }
+
+    /**
+     * Route candidate after standard login based on whether they have started any tier profile.
+     */
+    private function resolvePostLoginUrl(string $cccd, ?array $user = null): string
+    {
+        if ($cccd === '') {
+            return url('/profile/select-program');
+        }
+        $summary = $this->thiSinhRepo->getTierProfileSummary($cccd, $user);
+        if ($summary['has_results_or_choices']) {
+            return url('/application/results');
+        }
+        if (!$summary['has_dai_hoc'] && !$summary['has_thac_si'] && !$summary['has_lien_thong']) {
+            return url('/profile/select-program');
+        }
+        return url('/application/index');
     }
 
     public function logout(): void

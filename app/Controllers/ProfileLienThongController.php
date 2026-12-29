@@ -44,6 +44,7 @@ class ProfileLienThongController extends Controller
     public function step1()
     {
         $this->guardTierRegistration('lien_thong');
+        $_SESSION['selected_tier'] = 'lien_thong';
         $masterData = new \App\Models\MasterData();
         $provinces = $masterData->getProvinces();
         $hoSo = $this->hoSoLienThongModel->findByCccd($this->user['so_cccd']);

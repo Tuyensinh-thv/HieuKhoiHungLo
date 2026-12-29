@@ -1,6 +1,7 @@
 <?php
 $title = 'Đăng ký - Tuyển sinh HVU';
 $heDaoTao = $heDaoTao ?? ($_GET['he_dao_tao'] ?? ($old['he_dao_tao'] ?? 'dai_hoc'));
+$hasExplicitTier = $hasExplicitTier ?? (!empty($_REQUEST['he_dao_tao']));
 $tiersCfg = $admissionTiers ?? [];
 $tierBadgeLabel = $tiersCfg[$heDaoTao]['label'] ?? 'Đại học Chính quy';
 include __DIR__ . '/../layouts/header.php';
@@ -9,11 +10,20 @@ include __DIR__ . '/../layouts/header.php';
 <div class="flex items-center justify-center py-6 px-4 sm:py-12">
     <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
         <div class="text-center mb-4">
+            <?php if ($hasExplicitTier): ?>
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-hvu-red border border-red-100">
                 <i class="fas fa-graduation-cap mr-1.5"></i> Hệ: <?= htmlspecialchars($tierBadgeLabel) ?>
             </span>
+            <?php else: ?>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
+                <i class="fas fa-layer-group mr-1.5"></i> Tài khoản Cổng Tuyển sinh dùng chung
+            </span>
+            <?php endif; ?>
         </div>
-        <h2 class="text-2xl font-bold text-center text-hvu-red mb-6">Đăng ký Hồ sơ</h2>
+        <h2 class="text-2xl font-bold text-center text-hvu-red <?= $hasExplicitTier ? 'mb-6' : 'mb-2' ?>">Đăng ký Tài khoản</h2>
+        <?php if (!$hasExplicitTier): ?>
+            <p class="text-xs text-center text-gray-500 mb-6">Đăng ký 1 tài khoản duy nhất, chọn bậc đào tạo (Đại học / Thạc sĩ...) ngay sau khi đăng nhập.</p>
+        <?php endif; ?>
         
         <?php if (isset($error)): ?>
             <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -23,7 +33,9 @@ include __DIR__ . '/../layouts/header.php';
 
         <form method="POST" action="<?= url('/register') ?>">
             <?= csrf_field() ?>
+            <?php if ($hasExplicitTier): ?>
             <input type="hidden" name="he_dao_tao" value="<?= htmlspecialchars($heDaoTao) ?>">
+            <?php endif; ?>
             
             <div class="mb-5">
                 <label for="reg-cccd" class="block text-gray-700 text-sm font-bold mb-2 flex items-center">
