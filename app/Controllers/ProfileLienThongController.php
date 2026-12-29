@@ -198,7 +198,7 @@ class ProfileLienThongController extends Controller
             }
 
             $_SESSION['flash_success'] = 'Hồ sơ đăng ký Đại học Liên thông của bạn đã được cập nhật thành công!';
-            $this->redirect(url('/profile/lien-thong/step4'));
+            $this->redirect(url('/application/index'));
             return;
         }
 

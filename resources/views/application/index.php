@@ -23,8 +23,38 @@ for($i=1; $i<=$totalSteps; $i++) {
     <!-- Header Greeting -->
     <?php include __DIR__ . '/partials/header_profile.php'; ?>
 
+    <?php if (!empty($_SESSION['flash_success'])): ?>
+        <div class="p-4 rounded-2xl bg-green-50 border border-green-200 text-green-900 text-sm flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-check-circle text-xl text-green-600 flex-shrink-0"></i>
+                <span class="font-bold"><?= htmlspecialchars($_SESSION['flash_success']) ?></span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-green-600 hover:text-green-800 ml-3"><i class="fas fa-times"></i></button>
+        </div>
+        <?php unset($_SESSION['flash_success']); ?>
+    <?php endif; ?>
+
+    <?php if (!empty($_SESSION['flash_message'])): ?>
+        <?php $flashMsg = $_SESSION['flash_message']; unset($_SESSION['flash_message']); ?>
+        <div class="p-4 rounded-2xl border text-sm flex items-center justify-between shadow-sm <?= ($flashMsg['type'] ?? '') === 'error' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-blue-50 border-blue-200 text-blue-900' ?>">
+            <span class="font-bold"><?= htmlspecialchars($flashMsg['message'] ?? '') ?></span>
+            <button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 ml-3"><i class="fas fa-times"></i></button>
+        </div>
+    <?php endif; ?>
+
     <!-- Multi-tier Programs Widget (Thạc sĩ & Đại học Liên thông) -->
     <?php if (!empty($hoSoThacSi) || !empty($hoSoLienThong)): ?>
+    <?php
+    $tierStatusLabel = static function (?string $raw): string {
+        return match ($raw ?? '') {
+            'ChoDuyet' => 'Chờ duyệt',
+            'DaDuyet' => 'Đã duyệt',
+            'TrungTuyen' => 'Trúng tuyển',
+            'TuChoi' => 'Từ chối / Cần sửa',
+            default => $raw ?: 'Chờ duyệt',
+        };
+    };
+    ?>
     <div class="space-y-4">
         <h2 class="text-lg font-bold text-gray-800 uppercase flex items-center">
             <i class="fas fa-layer-group text-blue-700 mr-2"></i> Hồ sơ xét tuyển các bậc đào tạo của bạn
@@ -41,12 +71,12 @@ for($i=1; $i<=$totalSteps; $i++) {
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Sau đại học</span>
-                            <h3 class="text-sm font-bold text-gray-900 mt-0.5 truncate">Tuyển sinh Thạc sĩ năm <?= max((int)date('Y'), 2027) ?></h3>
+                            <h3 class="text-sm font-bold text-gray-900 mt-0.5 truncate"><?= htmlspecialchars($hoSoThacSi['ten_dot'] ?? ('Tuyển sinh Thạc sĩ năm ' . max((int)date('Y'), 2027))) ?></h3>
                         </div>
                     </div>
                     <div class="flex-shrink-0">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold <?= ($hoSoThacSi['trang_thai'] ?? '') === 'TrungTuyen' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800' ?>">
-                            <?= htmlspecialchars($hoSoThacSi['trang_thai'] ?? 'Chờ duyệt') ?>
+                            <?= htmlspecialchars($tierStatusLabel($hoSoThacSi['trang_thai'] ?? null)) ?>
                         </span>
                     </div>
                 </div>
@@ -54,7 +84,13 @@ for($i=1; $i<=$totalSteps; $i++) {
                 <div class="mt-4 pt-3 border-t border-gray-100 grid grid-cols-2 gap-2 text-xs text-gray-600">
                     <div>
                         <span class="text-gray-400">Chuyên ngành:</span>
-                        <div class="font-semibold text-gray-900 truncate"><?= htmlspecialchars($hoSoThacSi['chuyen_nganh_dang_ky'] ?? 'Chưa đăng ký') ?></div>
+                        <div class="font-semibold text-gray-900 truncate">
+                            <?php if (!empty($hoSoThacSi['ten_chuyen_nganh'])): ?>
+                                <?= htmlspecialchars($hoSoThacSi['ten_chuyen_nganh']) ?> (<?= htmlspecialchars($hoSoThacSi['chuyen_nganh_dang_ky'] ?? '') ?>)
+                            <?php else: ?>
+                                <?= htmlspecialchars($hoSoThacSi['chuyen_nganh_dang_ky'] ?? 'Chưa đăng ký') ?>
+                            <?php endif; ?>
+                        </div>
                     </div>
                     <div>
                         <span class="text-gray-400">Điểm xét tuyển:</span>
@@ -97,7 +133,7 @@ for($i=1; $i<=$totalSteps; $i++) {
                     </div>
                     <div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold <?= ($hoSoLienThong['trang_thai'] ?? '') === 'TrungTuyen' ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-100 text-emerald-800' ?>">
-                            <?= htmlspecialchars($hoSoLienThong['trang_thai'] ?? 'Chờ duyệt') ?>
+                            <?= htmlspecialchars($tierStatusLabel($hoSoLienThong['trang_thai'] ?? null)) ?>
                         </span>
                     </div>
                 </div>

@@ -343,7 +343,7 @@ class ProfileThacSiController extends Controller
             }
 
             $_SESSION['flash_success'] = 'Hồ sơ tuyển sinh trình độ Thạc sĩ của bạn đã được ghi nhận thành công!';
-            $this->redirect(url('/profile/thac-si/step5'));
+            $this->redirect(url('/application/index'));
             return;
         }
 

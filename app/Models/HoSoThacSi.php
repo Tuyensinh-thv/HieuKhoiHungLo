@@ -16,11 +16,15 @@ class HoSoThacSi
 
     public function findByCccd(string $cccd, ?int $hoSoId = null): ?array
     {
+        $selectCols = "SELECT hs.*, dts.ten_dot, cn.ten_chuyen_nganh
+                       FROM ho_so_thac_si hs
+                       LEFT JOIN dot_tuyen_sinh dts ON hs.dot_tuyen_sinh_id = dts.id
+                       LEFT JOIN dm_chuyen_nganh_thac_si cn ON hs.chuyen_nganh_dang_ky = cn.ma_chuyen_nganh";
         if ($hoSoId) {
-            $stmt = $this->db->prepare("SELECT * FROM ho_so_thac_si WHERE so_cccd = :cccd AND ho_so_id = :ho_so_id LIMIT 1");
+            $stmt = $this->db->prepare("$selectCols WHERE hs.so_cccd = :cccd AND hs.ho_so_id = :ho_so_id LIMIT 1");
             $stmt->execute([':cccd' => $cccd, ':ho_so_id' => $hoSoId]);
         } else {
-            $stmt = $this->db->prepare("SELECT * FROM ho_so_thac_si WHERE so_cccd = :cccd ORDER BY id DESC LIMIT 1");
+            $stmt = $this->db->prepare("$selectCols WHERE hs.so_cccd = :cccd ORDER BY hs.id DESC LIMIT 1");
             $stmt->execute([':cccd' => $cccd]);
         }
         $res = $stmt->fetch();
