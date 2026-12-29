@@ -55,6 +55,8 @@ class HoSoThacSi
 
         $existing = $this->findByCccd($data['so_cccd'], $data['ho_so_id'] ?? null);
 
+        $pgBool = static fn($v): string => filter_var($v, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+
         $commonParams = [
             ':dot_tuyen_sinh_id' => $data['dot_tuyen_sinh_id'] ?? null,
             ':noi_sinh' => $data['noi_sinh'] ?? null,
@@ -92,21 +94,21 @@ class HoSoThacSi
             ':chuyen_nganh_dang_ky' => $data['chuyen_nganh_dang_ky'] ?? '',
             ':chuong_trinh_dao_tao' => $data['chuong_trinh_dao_tao'] ?? 'ung_dung',
             ':he_dao_tao_dang_ky' => $data['he_dao_tao_dang_ky'] ?? 'chinh_quy',
-            ':can_hoc_bo_sung' => filter_var($data['can_hoc_bo_sung'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            ':can_hoc_bo_sung' => $pgBool($data['can_hoc_bo_sung'] ?? false),
             ':mon_hoc_bo_sung' => $data['mon_hoc_bo_sung'] ?? null,
-            ':dien_mien_ngoai_ngu' => filter_var($data['dien_mien_ngoai_ngu'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            ':dien_mien_ngoai_ngu' => $pgBool($data['dien_mien_ngoai_ngu'] ?? false),
             ':ly_do_mien_ngoai_ngu' => $data['ly_do_mien_ngoai_ngu'] ?? null,
-            ':dang_ky_thi_b1' => filter_var($data['dang_ky_thi_b1'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            ':dang_ky_thi_b1' => $pgBool($data['dang_ky_thi_b1'] ?? false),
             ':loai_chung_chi_nn' => $data['loai_chung_chi_nn'] ?? null,
             ':diem_chung_chi_nn' => $data['diem_chung_chi_nn'] ?? null,
             ':ngay_cap_chung_chi' => !empty($data['ngay_cap_chung_chi']) ? $data['ngay_cap_chung_chi'] : null,
             ':diem_nn_quy_doi' => $diemNn,
-            ':uu_tien_kv1_2nam' => filter_var($data['uu_tien_kv1_2nam'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            ':uu_tien_thuong_binh' => filter_var($data['uu_tien_thuong_binh'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            ':uu_tien_con_liet_si' => filter_var($data['uu_tien_con_liet_si'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            ':uu_tien_anh_hung' => filter_var($data['uu_tien_anh_hung'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            ':uu_tien_dan_toc_kv1' => filter_var($data['uu_tien_dan_toc_kv1'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            ':uu_tien_chat_doc_da_cam' => filter_var($data['uu_tien_chat_doc_da_cam'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            ':uu_tien_kv1_2nam' => $pgBool($data['uu_tien_kv1_2nam'] ?? false),
+            ':uu_tien_thuong_binh' => $pgBool($data['uu_tien_thuong_binh'] ?? false),
+            ':uu_tien_con_liet_si' => $pgBool($data['uu_tien_con_liet_si'] ?? false),
+            ':uu_tien_anh_hung' => $pgBool($data['uu_tien_anh_hung'] ?? false),
+            ':uu_tien_dan_toc_kv1' => $pgBool($data['uu_tien_dan_toc_kv1'] ?? false),
+            ':uu_tien_chat_doc_da_cam' => $pgBool($data['uu_tien_chat_doc_da_cam'] ?? false),
             ':diem_uu_tien' => $diemUuTien,
             ':diem_xet_tuyen' => $diemXetTuyen,
             ':file_so_yeu_ly_lich' => $data['file_so_yeu_ly_lich'] ?? null,
