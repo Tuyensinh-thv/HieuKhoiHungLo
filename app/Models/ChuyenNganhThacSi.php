@@ -72,7 +72,7 @@ class ChuyenNganhThacSi
                 ':chi_tieu' => intval($data['chi_tieu'] ?? 0),
                 ':diem_chuan' => floatval($data['diem_chuan'] ?? 0),
                 ':nn' => $data['yeu_cau_nn_toi_thieu'] ?? 'B1',
-                ':kich_hoat' => filter_var($data['kich_hoat'] ?? true, FILTER_VALIDATE_BOOLEAN),
+                ':kich_hoat' => filter_var($data['kich_hoat'] ?? true, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false',
                 ':ghi_chu' => $data['ghi_chu'] ?? null,
             ]);
             return intval($data['id']);
@@ -95,7 +95,7 @@ class ChuyenNganhThacSi
                 ':chi_tieu' => intval($data['chi_tieu'] ?? 0),
                 ':diem_chuan' => floatval($data['diem_chuan'] ?? 0),
                 ':nn' => $data['yeu_cau_nn_toi_thieu'] ?? 'B1',
-                ':kich_hoat' => filter_var($data['kich_hoat'] ?? true, FILTER_VALIDATE_BOOLEAN),
+                ':kich_hoat' => filter_var($data['kich_hoat'] ?? true, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false',
                 ':ghi_chu' => $data['ghi_chu'] ?? null,
             ]);
             return intval($stmt->fetchColumn());
