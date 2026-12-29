@@ -84,10 +84,16 @@ $currentStep = 1;
                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nguyên quán</label>
-                            <input type="text" name="nguyen_quan" value="<?= htmlspecialchars($hoSo['nguyen_quan'] ?? '') ?>"
-                                   placeholder="Xã/Phường, Tỉnh/TP nguyên quán"
-                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Hộ khẩu thường trú (Tỉnh/TP) <span class="text-hvu-red">*</span></label>
+                            <select name="ma_tinh_ho_khau" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                <option value="">-- Chọn Tỉnh --</option>
+                                <?php foreach ($provinces as $p): ?>
+                                    <option value="<?= htmlspecialchars($p['ma_tinh']) ?>" <?= ($user['ma_tinh_ho_khau'] ?? '') == $p['ma_tinh'] ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($p['ten_tinh']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <p class="text-[11px] text-gray-400 mt-1 italic">* Nơi đăng ký hộ khẩu thường trú lâu dài.</p>
                         </div>
                     </div>
                 </section>
@@ -132,26 +138,73 @@ $currentStep = 1;
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Hộ khẩu thường trú</label>
-                            <input type="text" name="dia_chi_thuong_tru" value="<?= htmlspecialchars($user['dia_chi_thuong_tru'] ?? '') ?>"
-                                   placeholder="Số nhà, đường/thôn, xã/phường, tỉnh/thành phố"
-                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Chỗ ở hiện nay</label>
-                            <input type="text" name="cho_o_hien_nay" value="<?= htmlspecialchars($hoSo['cho_o_hien_nay'] ?? ($user['dia_chi_thuong_tru'] ?? '')) ?>"
-                                   placeholder="Để trống nếu giống hộ khẩu thường trú"
-                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
-                        </div>
-                    </div>
+                    <div class="mt-6 pt-6 border-t border-gray-100">
+                        <h4 class="text-sm font-black text-gray-800 uppercase tracking-tight mb-4 flex items-center gap-2">
+                            <i class="fas fa-address-book text-hvu-red"></i> Thông tin liên lạc hiện nay
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2"><i class="fas fa-map text-hvu-red mr-1"></i> Tỉnh / Thành phố <span class="text-hvu-red">*</span></label>
+                                <select name="ma_tinh_thuong_tru" id="thacsi_province_contact" required
+                                        class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                    <option value="">-- Chọn Tỉnh/TP --</option>
+                                    <?php foreach ($provinces as $p): ?>
+                                        <option value="<?= htmlspecialchars($p['ma_tinh']) ?>"
+                                            <?= ($user['ma_tinh_thuong_tru'] ?? '') == $p['ma_tinh'] ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($p['ten_tinh']) ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2"><i class="fas fa-building text-hvu-red mr-1"></i> Xã / Phường <span class="text-hvu-red">*</span></label>
+                                <div x-data="wardSearch('<?= htmlspecialchars($user['ma_tinh_thuong_tru'] ?? '') ?>', '<?= htmlspecialchars($user['ma_xa_thuong_tru'] ?? '') ?>')"
+                                     @ward-province-change.window="handleProvinceChange($event.detail)"
+                                     @click.away="handleClickAway()"
+                                     class="relative">
+                                    <input type="hidden" name="ma_xa_thuong_tru" :value="selectedCode" required>
+                                    <div class="relative group">
+                                        <i class="fas fa-building absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-hvu-red transition-colors"></i>
+                                        <input type="text"
+                                               x-model="search"
+                                               @focus="handleFocus()"
+                                               placeholder="-- Nhập tên xã/phường --"
+                                               class="w-full pl-11 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 focus:bg-white focus:border-hvu-red focus:ring-2 focus:ring-hvu-red/20 transition-all outline-none">
+                                        <div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                                            <i x-show="isLoading" class="fas fa-circle-notch fa-spin text-hvu-red text-xs"></i>
+                                            <i class="fas fa-chevron-down text-gray-400 text-xs transition-transform duration-200" :class="{'rotate-180': open}"></i>
+                                        </div>
+                                    </div>
 
-                    <div class="mt-6">
-                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Địa chỉ liên hệ / Gửi giấy báo trúng tuyển <span class="text-hvu-red">*</span></label>
-                        <input type="text" name="dia_chi_lien_he" required value="<?= htmlspecialchars($hoSo['dia_chi_lien_he'] ?? ($user['dia_chi_thuong_tru'] ?? '')) ?>"
-                               placeholder="Địa chỉ chính xác để Nhà trường chuyển phát nhanh giấy báo nhập học"
-                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                                    <!-- Dropdown -->
+                                    <div x-show="open"
+                                         x-transition:enter="transition ease-out duration-200"
+                                         x-transition:enter-start="opacity-0 translate-y-2"
+                                         x-transition:enter-end="opacity-100 translate-y-0"
+                                         class="absolute z-[100] w-full mt-2 bg-white border border-gray-100 rounded-xl shadow-2xl max-h-60 overflow-y-auto"
+                                         style="top: 100%; left: 0;">
+                                        <div x-show="wards.length === 0 && !isLoading" class="p-4 text-center">
+                                            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Không tìm thấy xã/phường</p>
+                                        </div>
+                                        <template x-for="ward in filteredWards" :key="ward.ma_xa">
+                                            <div @click="select(ward)" class="px-4 py-3 hover:bg-red-50 cursor-pointer border-b border-gray-50 last:border-0 transition-colors group">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-sm font-bold text-gray-700 group-hover:text-hvu-red transition-colors" x-text="ward.ten_xa"></span>
+                                                    <i class="fas fa-check text-hvu-red opacity-0 group-hover:opacity-100 transition-opacity" x-show="selectedCode == ward.ma_xa"></i>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-1 italic">* Chọn Tỉnh/TP bên trái trước, sau đó tìm kiếm tại đây.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2"><i class="fas fa-home text-hvu-red mr-1"></i> Địa chỉ chi tiết (Thôn/Xóm/Số nhà...) <span class="text-hvu-red">*</span></label>
+                                <input type="text" name="address" required value="<?= htmlspecialchars($user['dia_chi_chi_tiet'] ?? '') ?>"
+                                       placeholder="Ví dụ: Tổ dân phố Hùng Lô"
+                                       class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -243,5 +296,94 @@ $currentStep = 1;
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('wardSearch', (initialProvince, initialWard) => ({
+        open: false,
+        search: '',
+        selectedCode: initialWard || '',
+        provinceId: initialProvince || '',
+        wards: [],
+        isLoading: false,
+
+        async init() {
+            if (this.provinceId) {
+                await this.fetchWards(this.provinceId);
+            }
+        },
+
+        async handleProvinceChange(newPid) {
+            this.provinceId = newPid;
+            this.selectedCode = '';
+            this.search = '';
+            await this.fetchWards(newPid);
+        },
+
+        async fetchWards(pid) {
+            if (!pid) {
+                this.wards = [];
+                return;
+            }
+            this.isLoading = true;
+            try {
+                const cacheKey = `hvu_wards_${pid}`;
+                const cached = sessionStorage.getItem(cacheKey);
+                if (cached) {
+                    this.wards = JSON.parse(cached);
+                } else {
+                    const res = await fetch(`<?= url('/api/wards') ?>?province_id=${encodeURIComponent(pid)}`);
+                    this.wards = await res.json();
+                    sessionStorage.setItem(cacheKey, JSON.stringify(this.wards));
+                }
+
+                if (this.selectedCode) {
+                    const found = this.wards.find(w => w.ma_xa == this.selectedCode);
+                    this.search = found ? found.ten_xa : '';
+                }
+            } catch (e) {
+                console.error(e);
+            }
+            this.isLoading = false;
+        },
+
+        select(ward) {
+            this.selectedCode = ward.ma_xa;
+            this.search = ward.ten_xa;
+            this.open = false;
+        },
+
+        handleFocus() {
+            this.open = true;
+            this.search = '';
+        },
+
+        handleClickAway() {
+            this.open = false;
+            if (this.selectedCode) {
+                const found = this.wards.find(w => w.ma_xa == this.selectedCode);
+                this.search = found ? found.ten_xa : '';
+            } else {
+                this.search = '';
+            }
+        },
+
+        get filteredWards() {
+            if (!this.search) return this.wards;
+            const lower = this.search.toLowerCase();
+            return this.wards.filter(w => w.ten_xa && w.ten_xa.toLowerCase().includes(lower));
+        }
+    }));
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const provSelect = document.getElementById('thacsi_province_contact');
+    if (provSelect) {
+        provSelect.addEventListener('change', function() {
+            window.dispatchEvent(new CustomEvent('ward-province-change', { detail: this.value }));
+        });
+    }
+});
+</script>
 
 <?php include __DIR__ . '/../../layouts/footer.php'; ?>

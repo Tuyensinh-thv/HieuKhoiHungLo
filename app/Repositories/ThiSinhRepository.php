@@ -194,6 +194,11 @@ class ThiSinhRepository
         return $this->updateFullProfile($cccd, $data);
     }
 
+    public function updateByCCCD($cccd, array $data)
+    {
+        return $this->updateFullProfile($cccd, $data);
+    }
+
     public function saveDiemThiTHPT($cccd, array $data)
     {
         $model = new \App\Models\DiemThiTHPT();

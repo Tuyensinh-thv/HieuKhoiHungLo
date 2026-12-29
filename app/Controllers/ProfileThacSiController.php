@@ -55,7 +55,32 @@ class ProfileThacSiController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
-            // Cập nhật thông tin thí sinh
+
+            $maTinhHoKhau = trim($_POST['ma_tinh_ho_khau'] ?? '');
+            $maTinhThuongTru = trim($_POST['ma_tinh_thuong_tru'] ?? '');
+            $maXaThuongTru = trim($_POST['ma_xa_thuong_tru'] ?? '');
+            $diaChiChiTiet = trim($_POST['address'] ?? '');
+
+            // Resolve full contact address string for legacy print/export columns
+            $tenTinhContact = '';
+            foreach ($provinces as $p) {
+                if ((string)$p['ma_tinh'] === $maTinhThuongTru) {
+                    $tenTinhContact = $p['ten_tinh'];
+                    break;
+                }
+            }
+            $tenXaContact = '';
+            if ($maTinhThuongTru !== '' && $maXaThuongTru !== '') {
+                foreach ($masterData->getWards($maTinhThuongTru) as $w) {
+                    if ((string)$w['ma_xa'] === $maXaThuongTru) {
+                        $tenXaContact = $w['ten_xa'];
+                        break;
+                    }
+                }
+            }
+            $fullContactAddress = implode(', ', array_filter([$diaChiChiTiet, $tenXaContact, $tenTinhContact], fn($v) => $v !== ''));
+
+            // Update shared candidate profile (thi_sinh)
             $updateUser = [
                 'ho_va_ten' => trim($_POST['fullname'] ?? ''),
                 'ngay_sinh' => $_POST['ngay_sinh'] ?? $_POST['dob'] ?? null,
@@ -63,19 +88,20 @@ class ProfileThacSiController extends Controller
                 'dien_thoai' => trim($_POST['phone'] ?? ''),
                 'email' => trim($_POST['email'] ?? ''),
                 'dan_toc' => trim($_POST['dan_toc'] ?? 'Kinh'),
-                'dia_chi_thuong_tru' => trim($_POST['dia_chi_thuong_tru'] ?? $_POST['address'] ?? ''),
-                'ma_tinh_thuong_tru' => $_POST['ma_tinh_thuong_tru'] ?? null,
+                'ma_tinh_ho_khau' => $maTinhHoKhau ?: null,
+                'ma_tinh_thuong_tru' => $maTinhThuongTru ?: null,
+                'ma_xa_thuong_tru' => $maXaThuongTru ?: null,
+                'dia_chi_chi_tiet' => $diaChiChiTiet ?: null,
             ];
-            $this->thiSinhRepo->updateByCCCD($this->user['so_cccd'], $updateUser);
-            unset($_SESSION['user_cached']);
+            $this->thiSinhRepo->updateFullProfile($this->user['so_cccd'], $updateUser);
+            unset($_SESSION['user_cached'], $_SESSION['user_cached_cccd']);
 
             $saveData = array_merge($hoSo ?: ['so_cccd' => $this->user['so_cccd']], [
                 'noi_sinh' => trim($_POST['noi_sinh'] ?? '') ?: null,
-                'nguyen_quan' => trim($_POST['nguyen_quan'] ?? '') ?: null,
                 'ngay_cap_cccd' => !empty($_POST['ngay_cap_cccd']) ? $_POST['ngay_cap_cccd'] : null,
                 'noi_cap_cccd' => trim($_POST['noi_cap_cccd'] ?? '') ?: null,
-                'cho_o_hien_nay' => trim($_POST['cho_o_hien_nay'] ?? '') ?: null,
-                'dia_chi_lien_he' => trim($_POST['dia_chi_lien_he'] ?? '') ?: null,
+                'cho_o_hien_nay' => $fullContactAddress ?: ($hoSo['cho_o_hien_nay'] ?? null),
+                'dia_chi_lien_he' => $fullContactAddress ?: ($hoSo['dia_chi_lien_he'] ?? null),
                 'ton_giao' => trim($_POST['ton_giao'] ?? 'Không'),
                 'thanh_phan_gia_dinh' => trim($_POST['thanh_phan_gia_dinh'] ?? ''),
                 'trinh_do_van_hoa' => trim($_POST['trinh_do_van_hoa'] ?? '12/12'),
@@ -273,21 +299,37 @@ class ProfileThacSiController extends Controller
     {
         $this->guardTierRegistration('thac_si');
         $hoSo = $this->hoSoThacSiModel->findByCccd($this->user['so_cccd']);
-        $chuyenNganhs = $this->chuyenNganhModel->getAllActive();
+        $chuyenNganhList = $this->chuyenNganhModel->getAllActive();
+
+        $db = \App\Core\Database::getInstance()->getConnection();
+        $dotList = $db->query("
+            SELECT id, ten_dot, COALESCE(nam_tuyen_sinh, dm_nam_tuyen_sinh_nam, 2027) AS nam_tuyen_sinh
+            FROM dot_tuyen_sinh
+            WHERE he_dao_tao = 'thac_si' AND kich_hoat IS TRUE
+            ORDER BY nam_tuyen_sinh DESC, id DESC
+        ")->fetchAll(\PDO::FETCH_ASSOC);
+
+        if (empty($dotList)) {
+            $dotList = $db->query("
+                SELECT id, ten_dot, COALESCE(nam_tuyen_sinh, dm_nam_tuyen_sinh_nam, 2027) AS nam_tuyen_sinh
+                FROM dot_tuyen_sinh
+                WHERE kich_hoat IS TRUE
+                ORDER BY nam_tuyen_sinh DESC, id DESC
+            ")->fetchAll(\PDO::FETCH_ASSOC);
+        }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->validateCsrf();
             $maCn = trim($_POST['chuyen_nganh_dang_ky'] ?? '');
-            $ctDaoTao = $_POST['chuong_trinh_dao_tao'] ?? 'ung_dung';
-            $heDaoTao = $_POST['he_dao_tao_dang_ky'] ?? 'chinh_quy';
+            $ctDaoTao = $_POST['chuong_trinh_dao_tao'] ?? ($hoSo['chuong_trinh_dao_tao'] ?? 'ung_dung');
+            $heDaoTao = $_POST['he_dao_tao_dang_ky'] ?? ($hoSo['he_dao_tao_dang_ky'] ?? 'chinh_quy');
 
-            // Tìm đợt tuyển sinh Thạc sĩ đang mở
-            $db = \App\Core\Database::getInstance()->getConnection();
-            $stmt = $db->query("SELECT id FROM dot_tuyen_sinh WHERE (he_dao_tao = 'thac_si' OR he_dao_tao = 'dai_hoc') AND kich_hoat IS TRUE ORDER BY CASE WHEN he_dao_tao = 'thac_si' THEN 0 ELSE 1 END, id DESC LIMIT 1");
-            $dotId = $stmt->fetchColumn() ?: null;
+            $postedDotId = !empty($_POST['dot_tuyen_sinh_id']) ? intval($_POST['dot_tuyen_sinh_id']) : 0;
+            $validDotIds = array_map(fn($d) => (int)$d['id'], $dotList);
+            $dotId = in_array($postedDotId, $validDotIds, true) ? $postedDotId : ($dotList[0]['id'] ?? null);
 
-            if ($hoSo && !empty($maCn)) {
-                $saveData = array_merge($hoSo, [
+            if (!empty($maCn)) {
+                $saveData = array_merge($hoSo ?: ['so_cccd' => $this->user['so_cccd']], [
                     'dot_tuyen_sinh_id' => $dotId,
                     'chuyen_nganh_dang_ky' => $maCn,
                     'chuong_trinh_dao_tao' => $ctDaoTao,
@@ -307,7 +349,9 @@ class ProfileThacSiController extends Controller
         $this->view('profile/thac_si/step5', [
             'user' => $this->user,
             'hoSo' => $hoSo,
-            'chuyenNganhs' => $chuyenNganhs,
+            'dotList' => $dotList,
+            'chuyenNganhList' => $chuyenNganhList,
+            'chuyenNganhs' => $chuyenNganhList,
             'activeStep' => 5
         ]);
     }
@@ -325,12 +369,14 @@ class ProfileThacSiController extends Controller
 
         // Lấy tên chuyên ngành nếu có
         if (!empty($hoSo['chuyen_nganh_dang_ky'])) {
-            $cn = $this->chuyenNganhModel->findByMa($hoSo['chuyen_nganh_dang_ky']);
+            $cn = $this->chuyenNganhModel->findByCode($hoSo['chuyen_nganh_dang_ky']);
             $hoSo['ten_chuyen_nganh'] = $cn['ten_chuyen_nganh'] ?? $hoSo['chuyen_nganh_dang_ky'];
         }
 
+        $userForPrint = $this->enrichPrintAddressFields($this->user, $hoSo);
+
         $this->view('profile/thac_si/print_don', [
-            'user' => $this->user,
+            'user' => $userForPrint,
             'hoSo' => $hoSo,
         ]);
     }
@@ -346,9 +392,28 @@ class ProfileThacSiController extends Controller
             return;
         }
 
+        $userForPrint = $this->enrichPrintAddressFields($this->user, $hoSo);
+
         $this->view('profile/thac_si/print_ly_lich', [
-            'user' => $this->user,
+            'user' => $userForPrint,
             'hoSo' => $hoSo,
         ]);
+    }
+
+    /**
+     * Populate province-based permanent residence label for A4 printed forms without duplicating inputs.
+     */
+    private function enrichPrintAddressFields(array $user, array $hoSo): array
+    {
+        if (empty($user['dia_chi_thuong_tru']) && !empty($user['ma_tinh_ho_khau'])) {
+            $masterData = new \App\Models\MasterData();
+            foreach ($masterData->getProvinces() as $p) {
+                if ((string)$p['ma_tinh'] === (string)$user['ma_tinh_ho_khau']) {
+                    $user['dia_chi_thuong_tru'] = $p['ten_tinh'];
+                    break;
+                }
+            }
+        }
+        return $user;
     }
 }

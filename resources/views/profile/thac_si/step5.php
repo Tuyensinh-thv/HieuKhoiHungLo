@@ -56,22 +56,22 @@ $currentStep = 5;
                             <select name="dot_tuyen_sinh_id" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                                 <?php if (!empty($dotList)): ?>
                                     <?php foreach ($dotList as $dot): ?>
-                                        <option value="<?= $dot['id'] ?>" <?= ($hoSo['dot_tuyen_sinh_id'] ?? '') == $dot['id'] ? 'selected' : '' ?>>
-                                            <?= htmlspecialchars($dot['ten_dot']) ?> (<?= $dot['nam_tuyen_sinh'] ?>)
+                                        <option value="<?= (int)$dot['id'] ?>" <?= ($hoSo['dot_tuyen_sinh_id'] ?? ($dotList[0]['id'] ?? '')) == $dot['id'] ? 'selected' : '' ?>>
+                                            <?= htmlspecialchars($dot['ten_dot']) ?> (<?= (int)$dot['nam_tuyen_sinh'] ?>)
                                         </option>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <option value="">Tuyển sinh Sau đại học năm <?= date('Y') ?></option>
+                                    <option value="">Thạc sĩ năm <?= max((int)date('Y'), 2027) ?> - Đợt 1</option>
                                 <?php endif; ?>
                             </select>
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Chuyên ngành Thạc sĩ dự tuyển <span class="text-hvu-red">*</span></label>
-                            <select name="chuyen_nganh_id" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
+                            <select name="chuyen_nganh_dang_ky" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-hvu-red/20 focus:border-hvu-red transition">
                                 <option value="">-- Chọn chuyên ngành --</option>
-                                <?php foreach ($chuyenNganhList as $cn): ?>
-                                    <option value="<?= $cn['id'] ?>" <?= ($hoSo['chuyen_nganh_id'] ?? '') == $cn['id'] ? 'selected' : '' ?>>
+                                <?php foreach (($chuyenNganhList ?? []) as $cn): ?>
+                                    <option value="<?= htmlspecialchars($cn['ma_chuyen_nganh']) ?>" <?= ($hoSo['chuyen_nganh_dang_ky'] ?? '') === $cn['ma_chuyen_nganh'] ? 'selected' : '' ?>>
                                         <?= htmlspecialchars($cn['ten_chuyen_nganh']) ?> (Mã: <?= htmlspecialchars($cn['ma_chuyen_nganh']) ?>)
                                     </option>
                                 <?php endforeach; ?>
@@ -82,61 +82,10 @@ $currentStep = 5;
 
                 <hr class="border-gray-100">
 
-                <!-- Section 2: Tóm tắt điểm xét tuyển dự kiến -->
+                <!-- Section 2: In biểu mẫu hồ sơ A4 chuẩn HVU -->
                 <section>
                     <div class="flex items-center mb-6">
                         <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">2</div>
-                        <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Tóm tắt kết quả xét tuyển dự kiến</h3>
-                    </div>
-
-                    <div class="bg-gradient-to-r from-red-50 to-orange-50 border border-red-100 rounded-2xl p-6">
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-red-50">
-                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Môn chuyên môn (70%)</span>
-                                <span class="text-2xl font-black text-hvu-red mt-1 block">
-                                    <?= number_format($hoSo['diem_chuyen_mon'] ?? 0, 2) ?>
-                                </span>
-                                <span class="text-[10px] text-gray-400">Quy đổi từ TN ĐH</span>
-                            </div>
-
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-red-50">
-                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Ngoại ngữ (30%)</span>
-                                <span class="text-2xl font-black text-blue-600 mt-1 block">
-                                    <?= number_format($hoSo['diem_ngoai_ngu'] ?? 0, 2) ?>
-                                </span>
-                                <span class="text-[10px] text-gray-400"><?= !empty($hoSo['dien_mien_ngoai_ngu']) ? 'Diện miễn (10đ)' : ($hoSo['loai_chung_chi_nn'] ?: 'B1/VSTEP') ?></span>
-                            </div>
-
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-red-50">
-                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Điểm ưu tiên</span>
-                                <span class="text-2xl font-black text-emerald-600 mt-1 block">
-                                    +<?= number_format($hoSo['diem_uu_tien'] ?? 0, 1) ?>
-                                </span>
-                                <span class="text-[10px] text-gray-400">Chính sách ưu tiên</span>
-                            </div>
-
-                            <div class="bg-white p-4 rounded-xl shadow-sm border-2 border-hvu-red">
-                                <span class="text-[11px] font-bold text-hvu-red uppercase tracking-wider block">Tổng điểm xét tuyển</span>
-                                <span class="text-3xl font-black text-hvu-red mt-1 block">
-                                    <?= number_format($hoSo['tong_diem_xet_tuyen'] ?? 0, 2) ?>
-                                </span>
-                                <span class="text-[10px] text-gray-500 font-bold">Thang điểm 10</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-4 pt-4 border-t border-dashed border-red-200 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-600">
-                            <span><i class="fas fa-calculator mr-1 text-hvu-red"></i> <strong>Công thức:</strong> Tổng điểm = (Môn chuyên môn x 0.7) + (Ngoại ngữ x 0.3) + Điểm ưu tiên</span>
-                            <span class="mt-2 sm:mt-0 font-bold text-gray-800">Trạng thái hồ sơ: <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full font-black"><?= htmlspecialchars($hoSo['trang_thai'] ?? 'Chờ duyệt') ?></span></span>
-                        </div>
-                    </div>
-                </section>
-
-                <hr class="border-gray-100">
-
-                <!-- Section 3: In biểu mẫu hồ sơ A4 chuẩn HVU -->
-                <section>
-                    <div class="flex items-center mb-6">
-                        <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">3</div>
                         <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">In biểu mẫu hồ sơ dự tuyển (Chuẩn HVU)</h3>
                     </div>
 
