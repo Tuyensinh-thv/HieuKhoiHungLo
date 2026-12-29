@@ -100,7 +100,7 @@ $tierCatalog = [
         'card_border_hover' => 'hover:border-red-300',
         'card_bar' => 'from-red-600 to-red-800',
         'card_icon_wrap' => 'bg-red-50 text-hvu-red',
-        'card_desc' => 'Dành cho học sinh tốt nghiệp THPT. Xét tuyển bằng Học bạ, Điểm thi THPT, hoặc Chứng chỉ quốc tế (IELTS, SAT...).',
+        'card_desc' => 'Dành cho học sinh tốt nghiệp THPT. Xét tuyển bằng Học bạ, Điểm thi THPT, hoặc Chứng chỉ quốc tế (IELTS, TOEFL iBT, TOEIC, HSK...).',
         'card_bullets' => [
             ($homeSettings['stats_majors'] ?? '27') . ' ngành đào tạo',
             'Nhiều phương thức xét tuyển',
