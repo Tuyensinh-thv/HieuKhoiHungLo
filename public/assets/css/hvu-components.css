@@ -67,10 +67,13 @@ html, body {
 }
 
 /* Enforce Touch Target >= 44px for buttons, interactive icons */
+:where(.touch-target) {
+    display: inline-flex;
+}
+
 .touch-target {
     min-height: var(--touch-target-min);
     min-width: var(--touch-target-min);
-    display: inline-flex;
     align-items: center;
     justify-content: center;
 }
