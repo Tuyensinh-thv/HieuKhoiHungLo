@@ -285,56 +285,60 @@
                     <?php endif; ?>
 
                     <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden touch-target p-2 rounded-lg text-gray-700 hover:text-hvu-red hover:bg-gray-100 transition focus:outline-none focus:ring-2 focus:ring-hvu-red/20 ml-1">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button id="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden touch-target p-2 rounded-lg text-gray-700 hover:text-hvu-red hover:bg-gray-100 transition focus:outline-none focus:ring-2 focus:ring-hvu-red/20 ml-1">
+                        <svg id="mobile-menu-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                        <svg id="mobile-menu-icon-close" class="hidden w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
                 </div>
             </div>
+        </div>
 
-            <!-- Mobile Menu Panel -->
-            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-100 flex flex-col space-y-2">
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <div class="py-3 px-2 text-gray-500 text-sm border-b border-gray-100 mb-2">
-                        Xin chào, <b class="text-gray-800"><?= htmlspecialchars($_SESSION['user_name']) ?></b>
-                    </div>
-                <?php endif; ?>
+        <!-- Mobile Menu Overlay Panel (absolute so it never pushes main content down) -->
+        <div id="mobile-menu" style="max-height: calc(100dvh - 60px);" class="hidden md:hidden absolute left-0 right-0 top-full bg-white border-t border-gray-100 border-b border-gray-200 rounded-b-2xl shadow-2xl z-50 overflow-y-auto px-3.5 py-3 flex flex-col space-y-1.5">
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <div class="py-2 px-2.5 text-gray-500 text-xs sm:text-sm border-b border-gray-100 mb-1 flex items-center justify-between">
+                    <span>Xin chào, <b class="text-gray-800"><?= htmlspecialchars($_SESSION['user_name']) ?></b></span>
+                </div>
+            <?php endif; ?>
 
-                <?php 
-                foreach ($headerMenus as $menu):
-                    // Check visibility
-                    if ($menu['visibility'] == 'guest_only' && $isLoggedIn) continue;
-                    if ($menu['visibility'] == 'auth_only' && !$isLoggedIn) continue;
-                    if ($menu['visibility'] == 'admin_only') continue; 
-                    
-                    // Simplify classes for mobile view
-                    $mobileClass = 'block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg text-center font-medium';
-                    $menuClass = (string)($menu['css_class'] ?? '');
-                    if (strpos($menuClass, 'bg-hvu-red') !== false) {
-                        $mobileClass = 'block px-4 py-3 bg-hvu-red text-white font-bold rounded-lg text-center shadow mt-2';
-                    } elseif (strpos($menuClass, 'hvu-btn-primary') !== false) {
-                        $mobileClass = 'block px-4 py-3 bg-blue-50 text-blue-700 font-bold rounded-lg mb-1 mt-2';
-                    }
+            <?php 
+            foreach ($headerMenus as $menu):
+                // Check visibility
+                if ($menu['visibility'] == 'guest_only' && $isLoggedIn) continue;
+                if ($menu['visibility'] == 'auth_only' && !$isLoggedIn) continue;
+                if ($menu['visibility'] == 'admin_only') continue; 
+                
+                // Simplify classes for mobile view
+                $mobileClass = 'block px-3.5 py-2.5 text-sm text-gray-700 hover:bg-gray-50 rounded-lg text-center font-medium';
+                $menuClass = (string)($menu['css_class'] ?? '');
+                if (strpos($menuClass, 'bg-hvu-red') !== false) {
+                    $mobileClass = 'block px-3.5 py-2.5 text-sm bg-hvu-red text-white font-bold rounded-lg text-center shadow-sm';
+                } elseif (strpos($menuClass, 'hvu-btn-primary') !== false) {
+                    $mobileClass = 'block px-3.5 py-2.5 text-sm bg-blue-50 text-blue-700 font-bold rounded-lg';
+                }
 
-                    $iconHtml = $menu['icon'] ? "<i class='fas {$menu['icon']} mr-1.5 opacity-80'></i> " : '';
-                ?>
-                    <a href="<?= url($menu['url']) ?>" class="<?= $mobileClass ?>">
-                        <?= $iconHtml ?><?= htmlspecialchars($menu['title']) ?>
-                    </a>
-                <?php endforeach; ?>
+                $iconHtml = $menu['icon'] ? "<i class='fas {$menu['icon']} mr-1.5 opacity-80'></i> " : '';
+            ?>
+                <a href="<?= url($menu['url']) ?>" class="<?= $mobileClass ?>">
+                    <?= $iconHtml ?><?= htmlspecialchars($menu['title']) ?>
+                </a>
+            <?php endforeach; ?>
 
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <div class="border-t border-gray-100 mt-2 pt-2">
-                        <a href="<?= $headerProfileUrl ?? url('/profile/select-program') ?>" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"><i class="fas fa-user-circle mr-2"></i> Thông tin cá nhân</a>
-                        <a href="<?= url('/profile/select-program') ?>" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"><i class="fas fa-layer-group mr-2"></i> Chuyển đổi bậc tuyển sinh</a>
-                        <a href="<?= url('/profile/change-password') ?>" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"><i class="fas fa-key mr-2"></i> Đổi mật khẩu</a>
-                        <a href="<?= url('/logout') ?>" class="block px-4 py-3 text-gray-500 hover:bg-gray-50 rounded-lg"><i class="fas fa-sign-out-alt mr-2"></i> Đăng xuất</a>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <div class="border-t border-gray-100 mt-1.5 pt-1.5 space-y-0.5">
+                    <a href="<?= $headerProfileUrl ?? url('/profile/select-program') ?>" class="block px-3.5 py-2.5 text-sm text-gray-700 hover:bg-gray-50 rounded-lg font-medium"><i class="fas fa-user-circle mr-2 text-gray-400"></i> Thông tin cá nhân</a>
+                    <a href="<?= url('/profile/select-program') ?>" class="block px-3.5 py-2.5 text-sm text-gray-700 hover:bg-gray-50 rounded-lg font-medium"><i class="fas fa-layer-group mr-2 text-gray-400"></i> Chuyển đổi bậc tuyển sinh</a>
+                    <a href="<?= url('/profile/change-password') ?>" class="block px-3.5 py-2.5 text-sm text-gray-700 hover:bg-gray-50 rounded-lg font-medium"><i class="fas fa-key mr-2 text-gray-400"></i> Đổi mật khẩu</a>
+                    <a href="<?= url('/logout') ?>" class="block px-3.5 py-2.5 text-sm text-red-600 hover:bg-red-50 rounded-lg font-medium"><i class="fas fa-sign-out-alt mr-2"></i> Đăng xuất</a>
+                </div>
+            <?php endif; ?>
         </div>
     </header>
+    <div id="mobile-menu-backdrop" style="background-color: rgba(15, 23, 42, 0.35);" class="hidden md:hidden fixed inset-0 z-40" aria-hidden="true"></div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

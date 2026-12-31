@@ -94,15 +94,41 @@
     </footer>
 
     <script>
-        // Mobile Menu Toggle
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
+        // Mobile Menu Overlay Toggle
+        (function() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const backdrop = document.getElementById('mobile-menu-backdrop');
+            const iconOpen = document.getElementById('mobile-menu-icon-open');
+            const iconClose = document.getElementById('mobile-menu-icon-close');
 
-        if (btn && menu) {
-            btn.addEventListener('click', () => {
-                menu.classList.toggle('hidden');
+            if (!btn || !menu) return;
+
+            function setMenuOpen(open) {
+                menu.classList.toggle('hidden', !open);
+                if (backdrop) backdrop.classList.toggle('hidden', !open);
+                if (iconOpen) iconOpen.classList.toggle('hidden', open);
+                if (iconClose) iconClose.classList.toggle('hidden', !open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const notifDropdown = document.getElementById('notification-dropdown');
+                if (notifDropdown) notifDropdown.classList.add('hidden');
+                setMenuOpen(menu.classList.contains('hidden'));
             });
-        }
+
+            if (backdrop) {
+                backdrop.addEventListener('click', () => setMenuOpen(false));
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+                    setMenuOpen(false);
+                }
+            });
+        })();
 
         // Register Service Worker
         if ('serviceWorker' in navigator) {
