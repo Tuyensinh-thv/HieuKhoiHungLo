@@ -144,6 +144,11 @@ class ApplicationController extends Controller
             'hoSoLienThong' => $hoSoLienThong,
             'hasDaiHocProfile' => $hasDaiHocProfile,
             'activeTier' => $activeTier,
+            'tierSummary' => [
+                'has_dai_hoc' => $hasDaiHocProfile,
+                'has_thac_si' => !empty($hoSoThacSi),
+                'has_lien_thong' => !empty($hoSoLienThong),
+            ],
         ]);
     }
 

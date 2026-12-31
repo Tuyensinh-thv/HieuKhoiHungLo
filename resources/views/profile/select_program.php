@@ -1,34 +1,40 @@
 <?php
 $title = "Chọn bậc đào tạo tuyển sinh - Trường Đại học Hùng Vương";
+$mainClass = 'flex-1 w-full bg-slate-50';
 include __DIR__ . '/../layouts/header.php';
 ?>
 
-<div class="min-h-screen bg-gray-50 py-6 sm:py-10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="w-full py-3 sm:py-8">
+    <div class="max-w-3xl mx-auto px-2.5 sm:px-6 lg:px-8 space-y-3 sm:space-y-4">
 
-        <!-- Header banner -->
-        <div class="text-center mb-6 sm:mb-10">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-hvu-red mb-2 sm:mb-3">
-                <i class="fas fa-university mr-1.5"></i> CỔNG TUYỂN SINH TRỰC TUYẾN QUỐC GIA
-            </span>
-            <h1 class="text-xl sm:text-3xl font-black text-gray-900 tracking-tight uppercase">
-                Lựa chọn bậc đào tạo đăng ký
-            </h1>
-            <p class="mt-1.5 sm:mt-2 text-xs sm:text-sm text-gray-600 max-w-xl mx-auto">
-                Mỗi bậc đào tạo có mẫu hồ sơ và yêu cầu minh chứng khác nhau. Vui lòng chọn đúng chương trình bạn muốn nộp hồ sơ.
-            </p>
+        <!-- Compact Section Header (HVU HUB style) -->
+        <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 sm:px-5 sm:py-3.5 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="w-1 h-4 bg-hvu-red rounded-full inline-block shrink-0"></span>
+                    <h1 class="text-sm sm:text-lg font-black text-slate-900 tracking-tight uppercase truncate">
+                        Chọn bậc đào tạo đăng ký
+                    </h1>
+                </div>
+                <p class="text-[11px] sm:text-xs text-slate-500 leading-snug pl-3 mt-0.5 truncate">
+                    Chọn tab bậc đào tạo phù hợp để vào hoặc tạo hồ sơ.
+                </p>
+            </div>
+            <a href="<?= url('/application/index') ?>"
+               class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors shrink-0">
+                <i class="fas fa-th-large text-[11px]"></i>
+                <span class="hidden sm:inline">Bảng điều khiển</span>
+                <span class="sm:hidden">Hồ sơ</span>
+            </a>
         </div>
 
-        <!-- Dynamic Cards for Visible Admission Tiers -->
+        <!-- Tabbed Dynamic Selector for Visible Admission Tiers -->
         <?php include __DIR__ . '/partials/tier_cards.php'; ?>
 
-        <!-- Support footer note -->
-        <div class="mt-6 sm:mt-8 bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <div class="flex items-center space-x-2">
-                <i class="fas fa-info-circle text-hvu-red text-sm flex-shrink-0"></i>
-                <span>Bạn có thể quay lại trang này bất kỳ lúc nào để chuyển đổi hoặc bổ sung hồ sơ các hệ đào tạo khác.</span>
-            </div>
-            <a href="<?= url('/application/index') ?>" class="text-hvu-red font-bold hover:underline shrink-0">Về bảng điều khiển</a>
+        <!-- Compact Support Note -->
+        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-600 flex items-center gap-2.5">
+            <i class="fas fa-info-circle text-hvu-red text-sm shrink-0"></i>
+            <span>Bạn có thể quay lại trang này bất kỳ lúc nào để chuyển đổi hoặc bổ sung hồ sơ ở bậc đào tạo khác.</span>
         </div>
 
     </div>
