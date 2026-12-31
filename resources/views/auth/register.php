@@ -1,5 +1,6 @@
 <?php
 $title = 'Đăng ký - Tuyển sinh HVU';
+$mainClass = 'flex-1 w-full flex flex-col';
 $heDaoTao = $heDaoTao ?? ($_GET['he_dao_tao'] ?? ($old['he_dao_tao'] ?? 'dai_hoc'));
 $hasExplicitTier = $hasExplicitTier ?? (!empty($_REQUEST['he_dao_tao']));
 $tiersCfg = $admissionTiers ?? [];
@@ -7,8 +8,8 @@ $tierBadgeLabel = $tiersCfg[$heDaoTao]['label'] ?? 'Đại học Chính quy';
 include __DIR__ . '/../layouts/header.php';
 ?>
 
-<div class="flex items-center justify-center py-6 px-4 sm:py-12">
-    <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
+<div class="hvu-auth-shell">
+    <div class="glass-card hvu-auth-card shadow-xl sm:shadow-2xl border border-gray-200/80 sm:border-white/20">
         <div class="text-center mb-4">
             <?php if ($hasExplicitTier): ?>
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-hvu-red border border-red-100">

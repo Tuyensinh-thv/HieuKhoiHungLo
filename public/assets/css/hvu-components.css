@@ -513,3 +513,62 @@ html, body {
     }
 }
 
+/* ==========================================================================
+   10. Auth Pages Responsive 100dvh Viewport Shell (Mobile Samsung & iPhone)
+   ========================================================================== */
+
+.hvu-auth-shell {
+    flex: 1 1 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.5rem;
+}
+
+.hvu-auth-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem 1rem;
+    border-radius: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .hvu-auth-shell {
+        padding: 2rem 1rem;
+    }
+    .hvu-auth-card {
+        max-width: 28rem;
+        padding: 2.25rem 2.5rem;
+        border-radius: 1.5rem;
+    }
+}
+
+/* Keep form compact enough so Header + Card + Footer all fit inside 100dvh on short phones */
+@media (max-width: 639px) {
+    .hvu-auth-logo {
+        height: clamp(2.5rem, 6.5dvh, 3.75rem) !important;
+        margin-bottom: clamp(0.45rem, 1.2dvh, 1rem) !important;
+    }
+    .hvu-auth-title {
+        font-size: clamp(1.25rem, 3.2dvh, 1.5rem) !important;
+        margin-bottom: clamp(0.65rem, 1.8dvh, 1.25rem) !important;
+    }
+    .hvu-auth-field {
+        margin-bottom: clamp(0.6rem, 1.4dvh, 1.1rem) !important;
+    }
+    .hvu-auth-field label {
+        margin-bottom: 0.35rem !important;
+        font-size: 0.8125rem !important;
+    }
+    .hvu-auth-actions {
+        margin-top: clamp(0.75rem, 1.8dvh, 1.25rem) !important;
+        margin-bottom: clamp(0.5rem, 1.2dvh, 0.85rem) !important;
+    }
+    .hvu-auth-links {
+        margin-top: 0.5rem !important;
+        font-size: 0.8125rem !important;
+    }
+}
+
+

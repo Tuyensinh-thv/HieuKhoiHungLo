@@ -70,10 +70,10 @@
     </noscript>
 </head>
 
-<body class="text-gray-800 min-h-screen flex flex-col relative" style="background: transparent;">
+<body class="text-gray-800 min-h-screen min-h-screen-dvh flex flex-col relative bg-slate-50">
 
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-3">
+    <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+        <div class="container mx-auto px-3 sm:px-4 py-2 sm:py-3">
             <div class="flex justify-between items-center">
                 <!-- Logo -->
                 <a href="<?= url('/') ?>" class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">

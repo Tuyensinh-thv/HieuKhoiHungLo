@@ -1,7 +1,11 @@
-<?php $title = 'Đặt lại mật khẩu - Tuyển sinh HVU'; include __DIR__ . '/../layouts/header.php'; ?>
+<?php
+$title = 'Đặt lại mật khẩu - Tuyển sinh HVU';
+$mainClass = 'flex-1 w-full flex flex-col';
+include __DIR__ . '/../layouts/header.php';
+?>
 
-<div class="flex items-center justify-center py-12">
-    <div class="glass-card p-10 rounded-3xl shadow-2xl w-full max-w-md border border-white/20">
+<div class="hvu-auth-shell">
+    <div class="glass-card hvu-auth-card shadow-xl sm:shadow-2xl border border-gray-200/80 sm:border-white/20">
         <h2 class="text-2xl font-bold text-center text-hvu-red mb-6">Đặt lại Mật khẩu</h2>
         
         <?php if (isset($error)): ?>

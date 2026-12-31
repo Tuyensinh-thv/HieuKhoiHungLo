@@ -68,25 +68,28 @@
         </div>
     </footer>
 
-    <!-- Mobile Footer (Compact) -->
-    <footer class="md:hidden bg-gray-900 text-white pt-6 pb-4 mt-auto">
-        <div class="px-4 text-center">
-            <p class="text-white font-bold text-sm">Trường Đại học Hùng Vương</p>
-            <div class="flex items-center justify-center gap-4 mt-3 text-gray-400 text-xs">
-                <a href="tel:0866993468" class="flex items-center gap-1.5 hover:text-white transition">
-                    <i class="fas fa-phone-alt text-hvu-red"></i> 0866 993 468
+    <!-- Mobile Footer (Compact 100dvh friendly) -->
+    <footer class="md:hidden bg-gray-900 text-white pt-3 pb-2.5 safe-pb mt-auto border-t border-gray-800">
+        <div class="px-3 text-center">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+                <p class="text-white font-bold text-xs">Trường Đại học Hùng Vương</p>
+                <span class="text-gray-600 text-xs">&bull;</span>
+                <p class="text-gray-400 text-[10px]">&copy; <?= max((int)date('Y'), 2027) ?> HVU</p>
+            </div>
+            <div class="flex items-center justify-center flex-wrap gap-x-3 gap-y-1 mt-1.5 text-gray-300 text-[11px]">
+                <a href="tel:0866993468" class="inline-flex items-center gap-1 hover:text-white transition">
+                    <i class="fas fa-phone-alt text-hvu-red text-[10px]"></i> 0866 993 468
                 </a>
                 <span class="text-gray-600">|</span>
-                <a href="mailto:tuyensinh@hvu.edu.vn" class="flex items-center gap-1.5 hover:text-white transition">
-                    <i class="fas fa-envelope text-hvu-red"></i> tuyensinh@hvu.edu.vn
+                <a href="mailto:tuyensinh@hvu.edu.vn" class="inline-flex items-center gap-1 hover:text-white transition">
+                    <i class="fas fa-envelope text-hvu-red text-[10px]"></i> tuyensinh@hvu.edu.vn
                 </a>
             </div>
-            <div class="flex justify-center gap-3 mt-3">
-                <a href="http://facebook.com/daihochungvuong" target="_blank" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-hvu-red transition text-sm"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://hvu.edu.vn/" target="_blank" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-hvu-red transition text-sm"><i class="fas fa-globe"></i></a>
-                <a href="https://www.youtube.com/@daihochungvuong1486" target="_blank" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-hvu-red transition text-sm"><i class="fab fa-youtube"></i></a>
+            <div class="flex justify-center gap-2.5 mt-2">
+                <a href="http://facebook.com/daihochungvuong" target="_blank" aria-label="Facebook HVU" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-hvu-red transition text-xs"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://hvu.edu.vn/" target="_blank" aria-label="Website HVU" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-hvu-red transition text-xs"><i class="fas fa-globe"></i></a>
+                <a href="https://www.youtube.com/@daihochungvuong1486" target="_blank" aria-label="YouTube HVU" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-hvu-red transition text-xs"><i class="fab fa-youtube"></i></a>
             </div>
-            <p class="text-gray-600 text-[10px] mt-3">&copy; <?= date('Y') ?> Đại học Hùng Vương</p>
         </div>
     </footer>
 
