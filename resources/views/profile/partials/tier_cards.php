@@ -1,9 +1,15 @@
 <?php
 /**
  * Shared Dynamic Admission Tier Cards Partial
- * Expects $admissionTiers from Controller::view().
+ * Expects $admissionTiers (from Controller::view()) and optional $tierSummary.
  */
 $tiersCfg = $admissionTiers ?? [];
+$summary = $tierSummary ?? [];
+
+$hasDhStarted = !empty($summary['has_dai_hoc']);
+$hasLtStarted = !empty($summary['has_lien_thong']);
+$hasTsStarted = !empty($summary['has_thac_si']);
+
 $cards = [
     [
         'key' => 'dai_hoc',
@@ -14,11 +20,11 @@ $cards = [
         'badge_cls' => 'text-hvu-red bg-red-50',
         'icon_cls' => 'bg-red-50 text-hvu-red border-red-100',
         'border_cls' => 'border border-gray-200 hover:border-hvu-red',
-        'pill_text' => '',
-        'pill_cls' => '',
+        'pill_text' => $hasDhStarted ? 'Đã có hồ sơ' : '',
+        'pill_cls' => 'bg-hvu-red text-white',
         'btn_cls' => 'bg-hvu-red hover:bg-red-700 shadow-red-200',
-        'btn_text' => 'Đăng ký hồ sơ ĐH Chính quy',
-        'url' => url('/profile/step1'),
+        'btn_text' => $hasDhStarted ? 'Vào hồ sơ ĐH Chính quy' : 'Đăng ký hồ sơ ĐH Chính quy',
+        'url' => $hasDhStarted ? url('/application/index?tier=dai_hoc') : url('/profile/step1'),
         'bullets' => [
             'Xét tuyển theo tổ hợp môn',
             'Tự động tính điểm tối ưu nhất',
@@ -36,11 +42,11 @@ $cards = [
         'badge_cls' => 'text-emerald-700 bg-emerald-50',
         'icon_cls' => 'bg-emerald-50 text-emerald-700 border-emerald-100',
         'border_cls' => 'border-2 border-emerald-500 hover:border-emerald-600',
-        'pill_text' => 'Đang mở đợt',
+        'pill_text' => $hasLtStarted ? 'Đã có hồ sơ' : 'Đang mở đợt',
         'pill_cls' => 'bg-emerald-600 text-white',
         'btn_cls' => 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-200',
-        'btn_text' => 'Đăng ký Liên thông',
-        'url' => url('/profile/lien-thong/step1'),
+        'btn_text' => $hasLtStarted ? 'Vào hồ sơ Liên thông' : 'Đăng ký Liên thông',
+        'url' => $hasLtStarted ? url('/application/index?tier=lien_thong') : url('/profile/lien-thong/step1'),
         'bullets' => [
             'Xét tuyển hồ sơ (không thi)',
             'Lịch học linh hoạt cuối tuần',
@@ -58,11 +64,11 @@ $cards = [
         'badge_cls' => 'text-blue-700 bg-blue-50',
         'icon_cls' => 'bg-blue-50 text-blue-700 border-blue-100',
         'border_cls' => 'border-2 border-blue-600 hover:border-blue-700',
-        'pill_text' => 'Xét hồ sơ & Ngoại ngữ',
+        'pill_text' => $hasTsStarted ? 'Đã có hồ sơ' : 'Xét hồ sơ & Ngoại ngữ',
         'pill_cls' => 'bg-blue-600 text-white',
         'btn_cls' => 'bg-blue-600 hover:bg-blue-700 shadow-blue-200',
-        'btn_text' => 'Đăng ký Thạc sĩ',
-        'url' => url('/profile/thac-si/step1'),
+        'btn_text' => $hasTsStarted ? 'Vào hồ sơ Thạc sĩ' : 'Đăng ký Thạc sĩ',
+        'url' => $hasTsStarted ? url('/application/index?tier=thac_si') : url('/profile/thac-si/step1'),
         'bullets' => [
             'Xét tuyển hồ sơ (không thi tuyển)',
             'ĐK Bổ sung kiến thức nếu ngành gần',

@@ -22,6 +22,7 @@ class ProfileThacSiController extends Controller
         if (!isset($_SESSION['user_id'])) {
             $this->redirect(url('/login'));
         }
+        $_SESSION['selected_tier'] = 'thac_si';
 
         $this->thiSinhRepo = new ThiSinhRepository();
         $this->hoSoThacSiModel = new HoSoThacSi();
@@ -343,7 +344,7 @@ class ProfileThacSiController extends Controller
             }
 
             $_SESSION['flash_success'] = 'Hồ sơ tuyển sinh trình độ Thạc sĩ của bạn đã được ghi nhận thành công!';
-            $this->redirect(url('/application/index'));
+            $this->redirect(url('/application/index?tier=thac_si'));
             return;
         }
 

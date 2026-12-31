@@ -364,7 +364,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Route candidate after standard login based on whether they have started any tier profile.
+     * Route candidate after standard login based on started tier profiles.
      */
     private function resolvePostLoginUrl(string $cccd, ?array $user = null): string
     {
@@ -372,13 +372,30 @@ class AuthController extends Controller
             return url('/profile/select-program');
         }
         $summary = $this->thiSinhRepo->getTierProfileSummary($cccd, $user);
-        if ($summary['has_results_or_choices']) {
-            return url('/application/results');
-        }
+
         if (!$summary['has_dai_hoc'] && !$summary['has_thac_si'] && !$summary['has_lien_thong']) {
             return url('/profile/select-program');
         }
-        return url('/application/index');
+
+        if ($summary['has_thac_si'] && !$summary['has_dai_hoc'] && !$summary['has_lien_thong']) {
+            $_SESSION['selected_tier'] = 'thac_si';
+            return url('/application/index?tier=thac_si');
+        }
+
+        if ($summary['has_lien_thong'] && !$summary['has_dai_hoc'] && !$summary['has_thac_si']) {
+            $_SESSION['selected_tier'] = 'lien_thong';
+            return url('/application/index?tier=lien_thong');
+        }
+
+        if ($summary['has_dai_hoc']) {
+            $_SESSION['selected_tier'] = 'dai_hoc';
+            if ($summary['has_results_or_choices']) {
+                return url('/application/results?tier=dai_hoc');
+            }
+            return url('/application/index?tier=dai_hoc');
+        }
+
+        return url('/profile/select-program');
     }
 
     public function logout(): void

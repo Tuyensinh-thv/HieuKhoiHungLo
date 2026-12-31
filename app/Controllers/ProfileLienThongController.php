@@ -19,6 +19,7 @@ class ProfileLienThongController extends Controller
         if (!isset($_SESSION['user_id'])) {
             $this->redirect(url('/login'));
         }
+        $_SESSION['selected_tier'] = 'lien_thong';
 
         $this->thiSinhRepo = new ThiSinhRepository();
         $this->hoSoLienThongModel = new HoSoLienThong();
@@ -198,7 +199,7 @@ class ProfileLienThongController extends Controller
             }
 
             $_SESSION['flash_success'] = 'Hồ sơ đăng ký Đại học Liên thông của bạn đã được cập nhật thành công!';
-            $this->redirect(url('/application/index'));
+            $this->redirect(url('/application/index?tier=lien_thong'));
             return;
         }
 

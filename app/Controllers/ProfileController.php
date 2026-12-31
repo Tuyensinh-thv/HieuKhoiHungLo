@@ -53,7 +53,10 @@ class ProfileController extends Controller
 
     public function selectProgram()
     {
-        $this->view('profile/select_program');
+        $summary = $this->thiSinhRepo->getTierProfileSummary((string)$_SESSION['cccd'], $this->user);
+        $this->view('profile/select_program', [
+            'tierSummary' => $summary,
+        ]);
     }
 
     public function step1()
@@ -239,6 +242,7 @@ class ProfileController extends Controller
     public function step2()
     {
         $this->guardTierRegistration('dai_hoc');
+        $_SESSION['selected_tier'] = 'dai_hoc';
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
         $isScoreLocked = $appStatus['isScoreLocked'] ?? false;
@@ -391,6 +395,7 @@ class ProfileController extends Controller
     public function step3()
     {
         $this->guardTierRegistration('dai_hoc');
+        $_SESSION['selected_tier'] = 'dai_hoc';
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
 
@@ -477,6 +482,7 @@ class ProfileController extends Controller
     public function step4()
     {
         $this->guardTierRegistration('dai_hoc');
+        $_SESSION['selected_tier'] = 'dai_hoc';
         $appStatus = $this->getApplicationStatus();
         $isLocked = $appStatus['isLocked'];
         $isScoreLocked = $appStatus['isScoreLocked'] ?? false;

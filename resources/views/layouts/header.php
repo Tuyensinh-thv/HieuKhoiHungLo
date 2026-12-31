@@ -219,10 +219,19 @@
                             </button>
 
                             <!-- Dropdown Menu -->
+                            <?php
+                            $headerSelectedTier = $_SESSION['selected_tier'] ?? '';
+                            $headerProfileUrl = match ($headerSelectedTier) {
+                                'thac_si' => url('/profile/thac-si/step1'),
+                                'lien_thong' => url('/profile/lien-thong/step1'),
+                                'dai_hoc' => url('/profile/step1'),
+                                default => url('/profile/select-program'),
+                            };
+                            ?>
                             <div id="user-menu-dropdown" class="hidden absolute right-0 mt-3 w-[350px] bg-white rounded-xl shadow-[0_4px_25px_rgba(0,0,0,0.15)] border border-gray-100 z-50 overflow-hidden p-3" style="font-family: 'Inter', sans-serif;">
                                 <!-- User Header Card -->
                                 <div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-gray-100 mb-2 p-1.5 relative">
-                                    <div class="flex items-center space-x-3 p-2.5 rounded-lg hover:bg-gray-50 transition cursor-pointer" onclick="window.location.href='<?= url('/profile/step1') ?>'">
+                                    <div class="flex items-center space-x-3 p-2.5 rounded-lg hover:bg-gray-50 transition cursor-pointer" onclick="window.location.href='<?= $headerProfileUrl ?>'">
                                         <div class="w-10 h-10 rounded-full flex-shrink-0 border border-gray-200 overflow-hidden shadow-sm">
                                             <img src="<?= $avatarUrl ?>" alt="Avatar" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=<?= urlencode($_SESSION['user_name'] ?? $_SESSION['admin_name'] ?? 'User') ?>&background=E5E7EB&color=374151&bold=true'">
                                         </div>
@@ -232,7 +241,7 @@
                                     </div>
                                     <div class="px-2 pb-2 mt-1">
                                         <hr class="border-gray-200 mb-3">
-                                        <a href="<?= url('/profile/step1') ?>" class="block w-full py-1.5 text-center bg-gray-100 hover:bg-gray-200 text-blue-600 font-semibold text-[14px] rounded-lg transition duration-200">
+                                        <a href="<?= $headerProfileUrl ?>" class="block w-full py-1.5 text-center bg-gray-100 hover:bg-gray-200 text-blue-600 font-semibold text-[14px] rounded-lg transition duration-200">
                                             Xem hồ sơ cá nhân
                                         </a>
                                     </div>
@@ -240,11 +249,19 @@
 
                                 <!-- Menu Items -->
                                 <div class="space-y-1 mt-3">
-                                    <a href="<?= url('/profile/step1') ?>" class="flex items-center px-2 py-2 rounded-lg hover:bg-gray-100 transition duration-200 text-gray-900 font-medium text-[15px] group">
+                                    <a href="<?= $headerProfileUrl ?>" class="flex items-center px-2 py-2 rounded-lg hover:bg-gray-100 transition duration-200 text-gray-900 font-medium text-[15px] group">
                                         <div class="w-9 h-9 rounded-full bg-gray-200 group-hover:bg-gray-300 flex items-center justify-center mr-3 transition duration-200">
                                             <i class="fas fa-cog text-[16px]"></i>
                                         </div>
                                         <span class="flex-1">Thông tin cá nhân</span>
+                                        <i class="fas fa-chevron-right text-gray-400 text-[13px]"></i>
+                                    </a>
+
+                                    <a href="<?= url('/profile/select-program') ?>" class="flex items-center px-2 py-2 rounded-lg hover:bg-gray-100 transition duration-200 text-gray-900 font-medium text-[15px] group">
+                                        <div class="w-9 h-9 rounded-full bg-gray-200 group-hover:bg-gray-300 flex items-center justify-center mr-3 transition duration-200">
+                                            <i class="fas fa-layer-group text-[16px]"></i>
+                                        </div>
+                                        <span class="flex-1">Chuyển đổi bậc tuyển sinh</span>
                                         <i class="fas fa-chevron-right text-gray-400 text-[13px]"></i>
                                     </a>
 
@@ -309,7 +326,8 @@
 
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <div class="border-t border-gray-100 mt-2 pt-2">
-                        <a href="<?= url('/profile/step1') ?>" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"><i class="fas fa-user-circle mr-2"></i> Thông tin cá nhân</a>
+                        <a href="<?= $headerProfileUrl ?? url('/profile/select-program') ?>" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"><i class="fas fa-user-circle mr-2"></i> Thông tin cá nhân</a>
+                        <a href="<?= url('/profile/select-program') ?>" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"><i class="fas fa-layer-group mr-2"></i> Chuyển đổi bậc tuyển sinh</a>
                         <a href="<?= url('/profile/change-password') ?>" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg"><i class="fas fa-key mr-2"></i> Đổi mật khẩu</a>
                         <a href="<?= url('/logout') ?>" class="block px-4 py-3 text-gray-500 hover:bg-gray-50 rounded-lg"><i class="fas fa-sign-out-alt mr-2"></i> Đăng xuất</a>
                     </div>

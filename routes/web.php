@@ -96,6 +96,8 @@ $router->post('/api/notifications/mark-read', 'NotificationController@markRead')
 $router->post('/api/notifications/mark-all-read', 'NotificationController@markAllRead');
 
 $router->get('/application/results', 'ApplicationController@results');
+$router->get('/application/thac-si/results', 'ApplicationController@thacSiResults');
+$router->get('/application/lien-thong/results', 'ApplicationController@lienThongResults');
 $router->post('/application/confirm-enrollment', 'ApplicationController@confirmEnrollment');
 $router->post('/application/confirm-enrollment-bo', 'ApplicationController@confirmEnrollmentBo');
 $router->post('/application/confirm-kinhphi', 'ApplicationController@confirmKinhPhi');

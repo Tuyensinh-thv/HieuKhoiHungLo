@@ -926,8 +926,7 @@ class ThiSinhRepository
         $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
         $hasDaiHocBasic = !empty($user['ma_truong_lop_12'])
-            || !empty($user['ma_tinh_lop_12'])
-            || !empty($user['ma_tinh_ho_khau']);
+            || !empty($user['ma_tinh_lop_12']);
 
         return [
             'has_dai_hoc' => !empty($row['has_hs_dh']) || !empty($row['has_hoc_ba']) || !empty($row['has_cc']) || !empty($row['has_thpt']) || $hasDaiHocBasic,

@@ -99,19 +99,36 @@ class ApplicationController extends Controller
         $hoSoLienThongModel = new \App\Models\HoSoLienThong();
         $hoSoLienThong = $hoSoLienThongModel->findByCccd($cccd);
 
-        $tierParam = $_GET['tier'] ?? '';
-        if (in_array($tierParam, ['dai_hoc', 'thac_si', 'lien_thong'], true)) {
-            $_SESSION['selected_tier'] = $tierParam;
-        }
-
         $hasDaiHocProfile = !empty($applications)
             || !empty($records)
             || !empty($certs)
             || !empty($thptScores['nam_thi'])
             || !empty($user['ma_truong_lop_12'])
-            || !empty($user['ma_tinh_lop_12'])
-            || !empty($user['ma_tinh_ho_khau'])
-            || (($_SESSION['selected_tier'] ?? '') === 'dai_hoc');
+            || !empty($user['ma_tinh_lop_12']);
+
+        $tierParam = $_GET['tier'] ?? '';
+        if (in_array($tierParam, ['dai_hoc', 'thac_si', 'lien_thong'], true)) {
+            $_SESSION['selected_tier'] = $tierParam;
+        }
+
+        $activeTier = $_SESSION['selected_tier'] ?? '';
+        if (!in_array($activeTier, ['dai_hoc', 'thac_si', 'lien_thong'], true)) {
+            if (!empty($hoSoThacSi) && !$hasDaiHocProfile) {
+                $activeTier = 'thac_si';
+            } elseif (!empty($hoSoLienThong) && !$hasDaiHocProfile) {
+                $activeTier = 'lien_thong';
+            } elseif ($hasDaiHocProfile) {
+                $activeTier = 'dai_hoc';
+            } else {
+                $activeTier = '';
+            }
+        }
+
+        if ($activeTier === 'thac_si') {
+            $activeSession = $this->sessionRepo->getActiveSessionByTier('thac_si') ?? $activeSession;
+        } elseif ($activeTier === 'lien_thong') {
+            $activeSession = $this->sessionRepo->getActiveSessionByTier('lien_thong') ?? $activeSession;
+        }
 
         $this->view('application/index', [
             'user' => $user,
@@ -126,6 +143,7 @@ class ApplicationController extends Controller
             'hoSoThacSi' => $hoSoThacSi,
             'hoSoLienThong' => $hoSoLienThong,
             'hasDaiHocProfile' => $hasDaiHocProfile,
+            'activeTier' => $activeTier,
         ]);
     }
 
@@ -170,6 +188,7 @@ class ApplicationController extends Controller
     public function step5(): void
     {
         $this->guardTierRegistration('dai_hoc');
+        $_SESSION['selected_tier'] = 'dai_hoc';
         $applicationId = $_GET['id'] ?? null;
         $activeSession = null;
 
@@ -449,7 +468,7 @@ class ApplicationController extends Controller
                             // Don't block redirect
                         }
 
-                        $this->redirect(url('/application/index'));
+                        $this->redirect(url('/application/index?tier=dai_hoc'));
                         return;
                     } else {
                         $error = "Lỗi lưu nguyện vọng (Có thể do mã ngành không tồn tại trong CSDL hoặc lỗi hệ thống).";
@@ -548,12 +567,23 @@ class ApplicationController extends Controller
     // Check Admission Results
     public function results()
     {
+        $requestedTier = $_GET['tier'] ?? '';
+        if ($requestedTier === 'thac_si' || ($requestedTier === '' && ($_SESSION['selected_tier'] ?? '') === 'thac_si')) {
+            $this->redirect(url('/application/thac-si/results'));
+            return;
+        }
+        if ($requestedTier === 'lien_thong' || ($requestedTier === '' && ($_SESSION['selected_tier'] ?? '') === 'lien_thong')) {
+            $this->redirect(url('/application/lien-thong/results'));
+            return;
+        }
+
+        $_SESSION['selected_tier'] = 'dai_hoc';
         $cccd = $_SESSION['cccd'];
 
         // Ensure user has choices
         $choices = $this->nguyenVongRepo->getByCCCD($cccd);
         if (empty($choices)) {
-            $this->redirect(url('/application/index'));
+            $this->redirect(url('/application/index?tier=dai_hoc'));
             return;
         }
 
@@ -931,6 +961,62 @@ class ApplicationController extends Controller
 
         $tab = $_POST['tab'] ?? '1';
         $this->redirect(url('/application/results?session_id=' . $sessionId . '&tab=' . $tab));
+    }
+
+    /**
+     * Dedicated Master's (Thạc sĩ) admission status & results page.
+     */
+    public function thacSiResults(): void
+    {
+        $_SESSION['selected_tier'] = 'thac_si';
+        $cccd = $_SESSION['cccd'];
+        $user = $this->thiSinhRepo->findByCCCD($cccd);
+        $hoSo = (new \App\Models\HoSoThacSi())->findByCccd($cccd);
+        $activeSession = $this->sessionRepo->getActiveSessionByTier('thac_si');
+
+        $isPublished = false;
+        if (!empty($hoSo['dot_tuyen_sinh_id'])) {
+            $sessionRow = $this->sessionRepo->find($hoSo['dot_tuyen_sinh_id']);
+            if ($sessionRow) {
+                $pub = $sessionRow['is_published_results'] ?? false;
+                $isPublished = ($pub === true || $pub === 1 || $pub === '1' || $pub === 't');
+            }
+        }
+
+        $this->view('application/thac_si_results', [
+            'user' => $user,
+            'hoSo' => $hoSo,
+            'activeSession' => $activeSession,
+            'isPublished' => $isPublished,
+        ]);
+    }
+
+    /**
+     * Dedicated Transfer (Liên thông VLVH) admission status & results page.
+     */
+    public function lienThongResults(): void
+    {
+        $_SESSION['selected_tier'] = 'lien_thong';
+        $cccd = $_SESSION['cccd'];
+        $user = $this->thiSinhRepo->findByCCCD($cccd);
+        $hoSo = (new \App\Models\HoSoLienThong())->findByCccd($cccd);
+        $activeSession = $this->sessionRepo->getActiveSessionByTier('lien_thong');
+
+        $isPublished = false;
+        if (!empty($hoSo['dot_tuyen_sinh_id'])) {
+            $sessionRow = $this->sessionRepo->find($hoSo['dot_tuyen_sinh_id']);
+            if ($sessionRow) {
+                $pub = $sessionRow['is_published_results'] ?? false;
+                $isPublished = ($pub === true || $pub === 1 || $pub === '1' || $pub === 't');
+            }
+        }
+
+        $this->view('application/lien_thong_results', [
+            'user' => $user,
+            'hoSo' => $hoSo,
+            'activeSession' => $activeSession,
+            'isPublished' => $isPublished,
+        ]);
     }
 }
 

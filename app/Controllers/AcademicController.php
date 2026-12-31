@@ -18,6 +18,7 @@ class AcademicController extends Controller
         if (!isset($_SESSION['user_id'])) {
             $this->redirect(url('/login'));
         }
+        $_SESSION['selected_tier'] = 'dai_hoc';
         $this->academicRecordModel = new AcademicRecord();
         $this->thiSinhModel = new ThiSinh();
     }

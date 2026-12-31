@@ -35,20 +35,49 @@ class AdmissionSession extends \App\Core\Model {
     
     // Fallback if no specific date range is active, gets the latest open session
     public function getLatestActiveSession() {
-         $sql = "
-            SELECT dt.*, 
+         return $this->getActiveSessionByTier('dai_hoc');
+    }
+
+    /**
+     * Get currently active session for a given admission tier ('dai_hoc', 'thac_si', 'lien_thong').
+     */
+    public function getActiveSessionByTier(string $tier = 'dai_hoc'): ?array
+    {
+        if (!in_array($tier, ['dai_hoc', 'thac_si', 'lien_thong'], true)) {
+            $tier = 'dai_hoc';
+        }
+        $sqlActiveRange = "
+            SELECT dt.*,
                    COALESCE(dt.nam_tuyen_sinh, nts.nam, dt.dm_nam_tuyen_sinh_nam) as nam_tuyen_sinh
             FROM dot_tuyen_sinh dt
             LEFT JOIN dm_nam_tuyen_sinh nts ON dt.dm_nam_tuyen_sinh_nam = nts.nam
             WHERE dt.kich_hoat = true
-            AND COALESCE(dt.he_dao_tao, 'dai_hoc') = 'dai_hoc'
+              AND COALESCE(dt.he_dao_tao, 'dai_hoc') = ?
+              AND CURRENT_DATE BETWEEN dt.ngay_bat_dau AND dt.ngay_ket_thuc
+            ORDER BY dt.ngay_bat_dau DESC, dt.id DESC
+            LIMIT 1
+        ";
+        $stmt = $this->db->prepare($sqlActiveRange);
+        $stmt->execute([$tier]);
+        $res = $stmt->fetch(\PDO::FETCH_ASSOC);
+        if ($res) {
+            return $res;
+        }
+
+        $sqlLatestOpen = "
+            SELECT dt.*,
+                   COALESCE(dt.nam_tuyen_sinh, nts.nam, dt.dm_nam_tuyen_sinh_nam) as nam_tuyen_sinh
+            FROM dot_tuyen_sinh dt
+            LEFT JOIN dm_nam_tuyen_sinh nts ON dt.dm_nam_tuyen_sinh_nam = nts.nam
+            WHERE dt.kich_hoat = true
+              AND COALESCE(dt.he_dao_tao, 'dai_hoc') = ?
             ORDER BY dt.id DESC
             LIMIT 1
         ";
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute();
-        $res = $stmt->fetch(\PDO::FETCH_ASSOC);
-        return $res ?: null;
+        $stmt2 = $this->db->prepare($sqlLatestOpen);
+        $stmt2->execute([$tier]);
+        $res2 = $stmt2->fetch(\PDO::FETCH_ASSOC);
+        return $res2 ?: null;
     }
 
     // Get the latest session in the system overall (active or inactive, expired or not)

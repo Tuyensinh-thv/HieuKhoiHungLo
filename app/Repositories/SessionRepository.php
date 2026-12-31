@@ -18,6 +18,10 @@ class SessionRepository {
         return $this->model->getLatestActiveSession();
     }
 
+    public function getActiveSessionByTier(string $tier = 'dai_hoc'): ?array {
+        return $this->model->getActiveSessionByTier($tier);
+    }
+
     public function getLatestSession() {
         return $this->model->getLatestSession();
     }
