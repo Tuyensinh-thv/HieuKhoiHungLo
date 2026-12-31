@@ -603,6 +603,27 @@ class ApplicationController extends Controller
         $stmtSessions->execute([$cccd, $cccd]);
         $candidateSessions = $stmtSessions->fetchAll(\PDO::FETCH_ASSOC);
 
+        // Enrich per-session stats (choice count, application status & editability) from existing repos
+        $applications = $this->applicationRepo->getByCCCD($cccd);
+        $appsBySession = [];
+        foreach ($applications as $app) {
+            $appsBySession[(int)$app->dot_tuyen_sinh_id] = $app;
+        }
+        $choiceCountsBySession = [];
+        foreach ($choices as $c) {
+            $sid = (int)($c['dot_tuyen_sinh_id'] ?? 0);
+            $choiceCountsBySession[$sid] = ($choiceCountsBySession[$sid] ?? 0) + 1;
+        }
+        foreach ($candidateSessions as &$sItem) {
+            $sid = (int)$sItem['id'];
+            $appObj = $appsBySession[$sid] ?? null;
+            $sItem['choice_count'] = $choiceCountsBySession[$sid] ?? 0;
+            $sItem['app_id'] = $appObj ? (int)$appObj->id : 0;
+            $sItem['app_status'] = $appObj ? ($appObj->trang_thai ?? 'Chờ duyệt') : '';
+            $sItem['submitted_at'] = $appObj ? ($appObj->created_at ?? null) : null;
+        }
+        unset($sItem);
+
         // Determine current session
         $sessionId = $_GET['session_id'] ?? null;
 
@@ -748,7 +769,8 @@ class ApplicationController extends Controller
             'admissionRecord' => $admissionRecord,
             'renderedAdmissionLetter' => $renderedAdmissionLetter,
             'user' => $user,
-            'latestPosts' => $latestPosts
+            'latestPosts' => $latestPosts,
+            'totalChoicesCount' => count($choices),
         ]);
     }
 
