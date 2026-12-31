@@ -15,57 +15,104 @@ $ltSteps = [
 ];
 
 $nextLtStep = 5;
+$doneCountLt = 0;
 foreach ($ltSteps as $st) {
-    if (!$st['done']) {
+    if (!empty($st['done'])) {
+        $doneCountLt++;
+    } elseif ($nextLtStep === 5) {
         $nextLtStep = $st['num'];
-        break;
     }
 }
 ?>
 
-<div class="bg-white rounded-[2.5rem] shadow-2xl shadow-emerald-900/5 p-6 sm:p-8 md:p-12 border border-emerald-100 relative overflow-hidden">
-    <div class="flex items-center mb-8 relative z-10">
-        <div class="w-12 h-12 bg-emerald-700 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-emerald-200 mr-4">
-            <i class="fas fa-layer-group"></i>
+<section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <!-- Header Bar -->
+    <div class="px-3.5 py-3 sm:px-5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-2 bg-emerald-50/50">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div style="background-color:#047857;color:#ffffff;" class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <div class="min-w-0">
+                <h2 class="text-sm sm:text-lg font-black text-slate-900 uppercase tracking-tight truncate">Lộ trình hồ sơ Liên thông (VLVH)</h2>
+                <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block">Quy trình xét tuyển hồ sơ Liên thông VLVH (4 bước).</p>
+            </div>
         </div>
-        <div>
-            <h2 class="text-xl sm:text-2xl font-black text-gray-900 uppercase tracking-tight">Lộ trình hồ sơ Đại học Liên thông (VLVH)</h2>
-            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Quy trình xét tuyển hồ sơ Liên thông VLVH (4 bước).</p>
-        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold shrink-0">
+            <?= $doneCountLt ?>/<?= count($ltSteps) ?> bước
+        </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
+    <!-- Mobile Compact List View (< md) -->
+    <div class="md:hidden divide-y divide-slate-100">
         <?php foreach ($ltSteps as $st):
             $isDoneStep = $st['done'];
             $isActiveStep = ($nextLtStep === $st['num']);
         ?>
-        <div class="group relative p-5 sm:p-6 rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between <?= $isDoneStep ? 'bg-emerald-50/30 border-emerald-100' : ($isActiveStep ? 'bg-white border-emerald-700 shadow-xl shadow-emerald-100' : 'bg-gray-50 border-gray-100 opacity-75') ?>">
+            <div class="px-3.5 py-3 flex items-center gap-3 <?= $isActiveStep ? 'bg-emerald-50/40' : '' ?>">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-sm <?= $isDoneStep ? 'bg-emerald-500 text-white' : ($isActiveStep ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-400') ?>">
+                    <i class="fas <?= $isDoneStep ? 'fa-check' : $st['icon'] ?>"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-extrabold text-slate-900 truncate"><?= $st['num'] ?>. <?= htmlspecialchars($st['title']) ?></span>
+                        <?php if ($isDoneStep): ?>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-emerald-100 text-emerald-700 shrink-0">Xong</span>
+                        <?php elseif ($isActiveStep): ?>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-emerald-100 text-emerald-700 shrink-0">Đang làm</span>
+                        <?php endif; ?>
+                    </div>
+                    <p class="text-[11px] text-slate-500 leading-snug line-clamp-2 mt-0.5"><?= htmlspecialchars($st['desc']) ?></p>
+                </div>
+                <div class="shrink-0">
+                    <?php if (!$allowLtEdit): ?>
+                        <span class="text-[10px] font-bold text-slate-400"><i class="fas fa-lock"></i></span>
+                    <?php elseif ($isDoneStep): ?>
+                        <a href="<?= $st['url'] ?>" class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-emerald-700 font-bold text-[11px]">Sửa</a>
+                    <?php elseif ($isActiveStep): ?>
+                        <a href="<?= $st['url'] ?>" style="background-color:#047857;color:#ffffff;" class="inline-flex items-center px-3 py-1.5 rounded-lg font-bold text-[11px] shadow-sm">Nhập</a>
+                    <?php else: ?>
+                        <a href="<?= $st['url'] ?>" class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 font-bold text-[11px]">Mở</a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
+    <!-- Desktop Grid View (>= md) -->
+    <div class="hidden md:block p-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <?php foreach ($ltSteps as $st):
+            $isDoneStep = $st['done'];
+            $isActiveStep = ($nextLtStep === $st['num']);
+        ?>
+        <div class="p-4 rounded-xl border flex flex-col justify-between transition-all <?= $isDoneStep ? 'bg-emerald-50/30 border-emerald-200' : ($isActiveStep ? 'bg-white border-emerald-700 shadow-md' : 'bg-slate-50 border-slate-200 opacity-75') ?>">
             <div>
-                <div class="flex justify-between items-start mb-4">
-                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl <?= $isDoneStep ? 'bg-emerald-500 text-white' : ($isActiveStep ? 'bg-emerald-700 text-white' : 'bg-gray-200 text-gray-400') ?>">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-base <?= $isDoneStep ? 'bg-emerald-500 text-white' : ($isActiveStep ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-400') ?>">
                         <i class="fas <?= $st['icon'] ?>"></i>
                     </div>
                     <?php if ($isDoneStep): ?>
-                        <span class="text-[10px] font-black text-emerald-700 uppercase tracking-widest bg-emerald-100 px-2 py-1 rounded-lg">Đã xong</span>
+                        <span class="text-[10px] font-extrabold text-emerald-700 uppercase bg-emerald-100 px-2 py-0.5 rounded-md">Đã xong</span>
                     <?php elseif ($isActiveStep): ?>
-                        <span class="text-[10px] font-black text-emerald-700 uppercase tracking-widest bg-emerald-100 px-2 py-1 rounded-lg">Đang thực hiện</span>
+                        <span class="text-[10px] font-extrabold text-emerald-700 uppercase bg-emerald-100 px-2 py-0.5 rounded-md">Hiện tại</span>
                     <?php endif; ?>
                 </div>
-                <h3 class="font-black text-gray-800 mb-2"><?= htmlspecialchars($st['title']) ?></h3>
-                <p class="text-xs text-gray-500 mb-5 leading-relaxed"><?= htmlspecialchars($st['desc']) ?></p>
+                <h3 class="font-extrabold text-sm text-slate-900 mb-1"><?= $st['num'] ?>. <?= htmlspecialchars($st['title']) ?></h3>
+                <p class="text-xs text-slate-500 mb-4 leading-relaxed"><?= htmlspecialchars($st['desc']) ?></p>
             </div>
             <div class="mt-auto">
                 <?php if (!$allowLtEdit): ?>
-                    <span class="text-gray-400 font-bold text-[10px] uppercase tracking-widest"><i class="fas fa-lock mr-1"></i> Đang khóa</span>
+                    <span class="text-slate-400 font-bold text-[11px] uppercase"><i class="fas fa-lock mr-1"></i> Đang khóa</span>
                 <?php elseif ($isDoneStep): ?>
-                    <a href="<?= $st['url'] ?>" class="text-emerald-700 font-black text-[10px] flex items-center hover:translate-x-1 transition-transform uppercase tracking-widest">CHỈNH SỬA</a>
+                    <a href="<?= $st['url'] ?>" class="text-emerald-700 hover:underline font-extrabold text-[11px] uppercase inline-flex items-center gap-1">Chỉnh sửa <i class="fas fa-arrow-right text-[9px]"></i></a>
                 <?php elseif ($isActiveStep): ?>
-                    <a href="<?= $st['url'] ?>" class="inline-block w-full text-center py-3 bg-emerald-700 text-white font-black text-[10px] rounded-xl shadow-lg shadow-emerald-200 hover:bg-emerald-800 transition-colors uppercase tracking-widest">Nhập liệu ngay</a>
+                    <a href="<?= $st['url'] ?>" style="background-color:#047857;color:#ffffff;" class="inline-block w-full text-center py-2 font-bold text-xs rounded-lg transition-colors">Nhập liệu ngay</a>
                 <?php else: ?>
-                    <a href="<?= $st['url'] ?>" class="text-gray-500 hover:text-emerald-700 font-bold text-[10px] uppercase tracking-widest">Chờ hoàn thành &rarr;</a>
+                    <a href="<?= $st['url'] ?>" class="text-slate-500 hover:text-emerald-700 font-bold text-[11px] uppercase">Mở bước &rarr;</a>
                 <?php endif; ?>
             </div>
         </div>
         <?php endforeach; ?>
+        </div>
     </div>
-</div>
+</section>
