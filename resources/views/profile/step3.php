@@ -1,69 +1,34 @@
-<?php $title = 'Chứng chỉ Quốc tế - HVU'; ?>
-<?php include __DIR__ . '/../layouts/header.php'; ?>
+<?php
+$title = 'Chứng chỉ Quốc tế - HVU';
+$mainClass = 'flex-1 w-full bg-slate-50';
+include __DIR__ . '/../layouts/header.php';
 
-<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
-    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
+$steps = [
+    1 => ['title' => 'Hồ sơ', 'url' => url('/profile/step1')],
+    2 => ['title' => 'Học bạ', 'url' => url('/profile/step2')],
+    3 => ['title' => 'Khai báo Chứng chỉ quốc tế', 'url' => url('/profile/step3')],
+];
+if (!empty($enableTHPTSetting)) {
+    $steps[4] = ['title' => 'Điểm thi', 'url' => url('/profile/step4')];
+    $steps[5] = ['title' => 'Nguyện vọng', 'url' => url('/profile/step5')];
+} else {
+    $steps[4] = ['title' => 'Nguyện vọng', 'url' => url('/profile/step5')];
+}
+$currentStep = 3;
+?>
+
+<div class="hvu-wizard-wrap">
+    <div class="hvu-wizard-card">
         <!-- Header Section -->
-        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+        <div class="hvu-wizard-banner bg-gradient-to-r from-hvu-red to-red-700 text-white text-center">
             <h2 class="text-2xl font-bold uppercase tracking-wide">Chứng chỉ Quốc tế</h2>
-            <p class="text-white/80 text-sm mt-1">Bước 3/<?= (int) ($totalStepsCount ?? 0) ?>: Khai báo các chứng chỉ quốc tế bạn đang sở hữu</p>
+            <p class="text-white/80 text-sm mt-1">Bước 3/<?= count($steps) ?>: Khai báo các chứng chỉ quốc tế bạn đang sở hữu</p>
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
-                    <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
-                        3
-                    </span>
-                    <span class="text-xs font-bold text-gray-900 truncate">
-                        Khai báo Chứng chỉ quốc tế
-                    </span>
-                </div>
-                <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
-                    3/<?= (int) ($totalStepsCount ?? 5) ?> (<?= round((3 / (int) ($totalStepsCount ?? 5)) * 100) ?>%)
-                </span>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-gradient-to-r from-red-600 to-hvu-red h-1.5 rounded-full" style="width: <?= round((3 / (int) ($totalStepsCount ?? 5)) * 100) ?>%"></div>
-            </div>
-        </div>
-        <div class="hidden sm:flex bg-gray-100 px-3 sm:px-6 py-3 sm:py-4 border-b justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
-            <a href="<?= url('/profile/step1') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-                <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg></span>
-                <span>Hồ sơ</span>
-            </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-            <a href="<?= url('/profile/step2') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-                <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg></span>
-                <span>Học bạ</span>
-            </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-            <div class="text-hvu-red flex flex-col items-center min-w-fit px-2">
-                <span class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mb-1 border-2 border-hvu-red">3</span>
-                <span>Chứng chỉ quốc tế</span>
-            </div>
+        <?php include __DIR__ . '/partials/wizard_step_bar.php'; ?>
 
-            <?php if ($enableTHPTSetting): ?>
-                <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-                <a href="<?= url('/profile/step4') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                    <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1">4</span>
-                    <span>Điểm thi</span>
-                </a>
-            <?php endif; ?>
-
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-            <a href="<?= url('/profile/step5') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1"><?= $enableTHPTSetting ? 5 : 4 ?></span>
-                <span>Nguyện vọng</span>
-            </a>
-        </div>
-
-        <div class="p-4 sm:p-8">
+        <div class="hvu-wizard-body">
             <?php if (isset($error)): ?>
                 <div class="bg-red-50 border-l-4 border-hvu-red text-red-700 p-4 rounded mb-6">
                     <p class="font-bold">Lỗi:</p>
@@ -211,11 +176,11 @@
                         </button>
                     </div>
 
-                    <div class="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-                        <a href="<?= url('/profile/step2') ?>" class="text-gray-600 hover:text-gray-900 font-bold flex items-center transition-colors md:order-1 order-2">
+                    <div class="hvu-wizard-actions">
+                        <a href="<?= url('/profile/step2') ?>" class="inline-flex items-center justify-center px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors">
                             <i class="fas fa-arrow-left mr-2"></i> Quay lại
                         </a>
-                        <button type="submit" class="w-full md:w-auto px-12 py-4 bg-gradient-to-r from-hvu-red to-red-700 hover:from-red-700 hover:to-red-800 text-white font-black text-lg rounded-2xl shadow-xl hover:shadow-red-500/30 transform hover:-translate-y-1 transition-all md:order-2 order-1">
+                        <button type="submit" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 bg-gradient-to-r from-hvu-red to-red-700 hover:from-red-700 hover:to-red-800 text-white font-black text-sm sm:text-base rounded-xl shadow-lg transition-all">
                             Lưu thông tin và tiếp tục <i class="fas fa-chevron-right ml-2"></i>
                         </button>
                     </div>

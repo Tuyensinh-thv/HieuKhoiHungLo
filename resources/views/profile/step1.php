@@ -1,64 +1,33 @@
-<?php $title = 'Hồ sơ thí sinh - Thông tin tổng hợp';
-include __DIR__ . '/../layouts/header.php'; ?>
+<?php
+$title = 'Hồ sơ thí sinh - Thông tin tổng hợp';
+$mainClass = 'flex-1 w-full bg-slate-50';
+include __DIR__ . '/../layouts/header.php';
 
-<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
-    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
-        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+$steps = [
+    1 => ['title' => 'Thông tin cá nhân', 'url' => url('/profile/step1')],
+    2 => ['title' => 'Học bạ', 'url' => url('/profile/step2')],
+    3 => ['title' => 'Chứng chỉ quốc tế', 'url' => url('/profile/step3')],
+];
+if (!empty($enableTHPTSetting)) {
+    $steps[4] = ['title' => 'Điểm thi', 'url' => url('/profile/step4')];
+    $steps[5] = ['title' => 'Nguyện vọng', 'url' => url('/profile/step5')];
+} else {
+    $steps[4] = ['title' => 'Nguyện vọng', 'url' => url('/profile/step5')];
+}
+$currentStep = 1;
+?>
+
+<div class="hvu-wizard-wrap">
+    <div class="hvu-wizard-card">
+        <div class="hvu-wizard-banner bg-gradient-to-r from-hvu-red to-red-700 text-white text-center">
             <h2 class="text-2xl font-bold uppercase tracking-wide">Hồ sơ thí sinh</h2>
-            <p class="text-white/80 text-sm mt-1">Bước 1/<?= (int) ($totalStepsCount ?? 0) ?>: Cập nhật thông tin cá nhân và minh chứng định danh</p>
+            <p class="text-white/80 text-sm mt-1">Bước 1/<?= count($steps) ?>: Cập nhật thông tin cá nhân và minh chứng định danh</p>
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
-                    <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
-                        1
-                    </span>
-                    <span class="text-xs font-bold text-gray-900 truncate">
-                        Cập nhật thông tin cá nhân
-                    </span>
-                </div>
-                <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
-                    1/<?= (int) ($totalStepsCount ?? 5) ?> (<?= round((1 / (int) ($totalStepsCount ?? 5)) * 100) ?>%)
-                </span>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-gradient-to-r from-red-600 to-hvu-red h-1.5 rounded-full" style="width: <?= round((1 / (int) ($totalStepsCount ?? 5)) * 100) ?>%"></div>
-            </div>
-        </div>
-        <div class="hidden sm:flex bg-gray-100 px-6 py-4 border-b justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
-            <div class="text-hvu-red flex flex-col items-center min-w-fit px-2">
-                <span class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mb-1 border-2 border-hvu-red">1</span>
-                <span>Hồ sơ</span>
-            </div>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-            <a href="<?= url('/profile/step2') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1">2</span>
-                <span>Học bạ</span>
-            </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-            <a href="<?= url('/profile/step3') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1">3</span>
-                <span>Chứng chỉ quốc tế</span>
-            </a>
+        <?php include __DIR__ . '/partials/wizard_step_bar.php'; ?>
 
-            <?php if ($enableTHPTSetting): ?>
-                <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-                <a href="<?= url('/profile/step4') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                    <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1">4</span>
-                    <span>Điểm thi</span>
-                </a>
-            <?php endif; ?>
-
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-            <a href="<?= url('/profile/step5') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1"><?= $enableTHPTSetting ? 5 : 4 ?></span>
-                <span>Nguyện vọng</span>
-            </a>
-        </div>
-
-        <div class="p-4 sm:p-8">
+        <div class="hvu-wizard-body">
             <?php if (isset($error)): ?>
                 <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 mb-6" role="alert">
                     <p class="font-bold">Lỗi!</p>
@@ -275,34 +244,34 @@ include __DIR__ . '/../layouts/header.php'; ?>
                             </div>
                         </div>
 
-                        <div class="mt-8 bg-blue-50/50 rounded-2xl p-6 border border-blue-100/50 flex flex-col md:flex-row items-center justify-between">
-                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-6 md:space-y-0">
+                        <div class="mt-6 bg-blue-50/60 rounded-2xl p-4 sm:p-6 border border-blue-100">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-6 w-full">
                                 <div class="flex items-center">
-                                    <div class="bg-blue-500/10 p-3 rounded-xl mr-4">
+                                    <div class="bg-blue-500/10 p-3 rounded-xl mr-3 sm:mr-4 shrink-0">
                                         <i class="fas fa-info-circle text-blue-600 text-xl"></i>
                                     </div>
                                     <div>
                                         <h4 class="font-bold text-blue-900">Khu vực ưu tiên</h4>
-                                        <p class="text-sm text-blue-700">Mặc định được tự động thiết lập dựa trên trường THPT của bạn.</p>
+                                        <p class="text-xs sm:text-sm text-blue-700">Mặc định được tự động thiết lập dựa trên trường THPT của bạn.</p>
                                     </div>
                                 </div>
 
-                                <div class="flex flex-col space-y-3 w-full md:w-auto">
+                                <div class="flex flex-col space-y-2.5 w-full md:w-auto">
                                     <!-- Toggle Manual Override -->
                                     <label class="flex items-center space-x-2 cursor-pointer group">
                                         <input type="checkbox" name="is_custom_kv" id="is_custom_kv" value="1" <?= ($user['is_custom_kv'] ?? false) ? 'checked' : '' ?> class="w-5 h-5 text-hvu-red border-gray-300 rounded focus:ring-hvu-red">
-                                        <span class="text-sm font-bold text-gray-700 group-hover:text-hvu-red transition-colors italic">Tôi muốn tự chọn khu vực khác</span>
+                                        <span class="text-xs sm:text-sm font-bold text-gray-700 group-hover:text-hvu-red transition-colors italic">Tôi muốn tự chọn khu vực khác</span>
                                     </label>
 
                                     <!-- Display/Select Area -->
-                                    <div class="bg-white px-6 py-4 rounded-2xl shadow-sm border border-blue-200">
+                                    <div class="bg-white px-4 py-3 rounded-xl shadow-sm border border-blue-200">
                                         <div class="text-[10px] text-gray-500 uppercase font-black mb-1">Khu vực xác định:</div>
                                         <div id="kv_display_box">
-                                            <div id="display_kv" class="text-3xl font-black text-hvu-red">--</div>
+                                            <div id="display_kv" class="text-2xl sm:text-3xl font-black text-hvu-red">--</div>
                                             <input type="hidden" name="kv_uu_tien" id="kv_uu_tien" value="<?= htmlspecialchars($user['khu_vuc_uu_tien'] ?? '') ?>">
                                         </div>
                                         <div id="kv_select_box" class="hidden">
-                                            <select id="kv_manual_select" class="text-2xl font-black text-hvu-red bg-transparent border-b-2 border-hvu-red focus:outline-none">
+                                            <select id="kv_manual_select" class="text-xl sm:text-2xl font-black text-hvu-red bg-transparent border-b-2 border-hvu-red focus:outline-none">
                                                 <?php foreach ($priorityAreas as $area): ?>
                                                     <option value="<?= htmlspecialchars($area['ma_kv']) ?>" <?= ($user['khu_vuc_uu_tien'] ?? '') == $area['ma_kv'] ? 'selected' : '' ?>><?= htmlspecialchars($area['ma_kv']) ?></option>
                                                 <?php endforeach; ?>
@@ -311,14 +280,15 @@ include __DIR__ . '/../layouts/header.php'; ?>
                                     </div>
                                 </div>
                             </div>
+                        </div>
                     </section>
 
                     <hr class="border-gray-100">
 
-                    <!-- 3. Thông tin liên hệ -->
+                    <!-- 4. Thông tin liên hệ -->
                     <section>
                         <div class="flex items-center mb-6">
-                            <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">5</div>
+                            <div class="bg-hvu-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 shadow-lg shrink-0">4</div>
                             <h3 class="text-xl font-bold text-gray-800 uppercase tracking-tight">Thông tin liên lạc hiện nay</h3>
                         </div>
 
@@ -507,12 +477,12 @@ include __DIR__ . '/../layouts/header.php'; ?>
                     </section>
 
                     <!-- Footer Actions -->
-                    <div class="pt-6 sm:pt-10 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
-                        <div class="text-gray-500 text-xs sm:text-sm italic hidden sm:block">
-                            <i class="fas fa-exclamation-triangle mr-2 text-yellow-500"></i> Vui lòng kiểm tra kỹ các thông tin trước khi nhấn "Lưu & Tiếp tục".
-                        </div>
-                        <button type="submit" class="w-full md:w-auto px-8 sm:px-12 py-3 sm:py-4 bg-gradient-to-br from-hvu-red to-red-700 hover:from-red-700 hover:to-red-800 text-white font-black text-base sm:text-lg rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center">
-                            Lưu thông tin và tiếp tục <i class="fas fa-chevron-right ml-3"></i>
+                    <div class="hvu-wizard-actions">
+                        <a href="<?= url('/application/index?tier=dai_hoc') ?>" class="inline-flex items-center justify-center px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors">
+                            <i class="fas fa-arrow-left mr-2"></i> Về bảng điều khiển
+                        </a>
+                        <button type="submit" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 bg-gradient-to-br from-hvu-red to-red-700 hover:from-red-700 hover:to-red-800 text-white font-black text-sm sm:text-base rounded-xl shadow-lg transition-all flex items-center justify-center">
+                            Lưu thông tin và tiếp tục <i class="fas fa-chevron-right ml-2.5"></i>
                         </button>
                     </div>
                 </fieldset>

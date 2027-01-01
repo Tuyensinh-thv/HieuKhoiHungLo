@@ -15,23 +15,23 @@ $progressPercent = $totalSteps > 0 ? round(($currentStep / $totalSteps) * 100) :
 ?>
 
 <!-- Mobile View: Government-style Minimal Progress Card -->
-<div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-    <div class="flex items-center justify-between gap-2 mb-2">
+<div class="sm:hidden bg-slate-50 px-3 py-2 border-b border-slate-200">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
         <div class="flex items-center gap-2 min-w-0 flex-1">
-            <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
+            <span class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full bg-hvu-red text-white text-[11px] font-black">
                 <?= $currentStep ?>
             </span>
-            <span class="text-xs font-bold text-gray-900 truncate">
+            <span class="text-xs font-bold text-slate-900 truncate">
                 <?= htmlspecialchars($currentStepInfo['title'] ?? "Bước $currentStep") ?>
             </span>
         </div>
-        <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
+        <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-slate-500">
             <?= $currentStep ?>/<?= $totalSteps ?> (<?= $progressPercent ?>%)
         </span>
     </div>
     <!-- Clean Minimal Progress Track -->
-    <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
-        <div class="bg-gradient-to-r from-red-600 to-hvu-red h-1.5 rounded-full transition-all duration-300" style="width: <?= $progressPercent ?>%"></div>
+    <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+        <div class="bg-hvu-red h-1.5 rounded-full transition-all duration-300" style="width: <?= $progressPercent ?>%"></div>
     </div>
 </div>
 

@@ -1,66 +1,34 @@
-<?php 
+<?php
 $title = 'Đăng ký xét tuyển';
-include __DIR__ . '/../layouts/header.php'; 
+$mainClass = 'flex-1 w-full bg-slate-50';
+include __DIR__ . '/../layouts/header.php';
+
+$steps = [
+    1 => ['title' => 'Hồ sơ', 'url' => url('/profile/step1')],
+    2 => ['title' => 'Học bạ', 'url' => url('/profile/step2')],
+    3 => ['title' => 'Chứng chỉ quốc tế', 'url' => url('/profile/step3')],
+];
+if (!empty($enableTHPTSetting)) {
+    $steps[4] = ['title' => 'Điểm thi', 'url' => url('/profile/step4')];
+    $steps[5] = ['title' => 'Đăng ký nguyện vọng xét tuyển', 'url' => url('/profile/step5')];
+    $currentStep = 5;
+} else {
+    $steps[4] = ['title' => 'Đăng ký nguyện vọng xét tuyển', 'url' => url('/profile/step5')];
+    $currentStep = 4;
+}
 ?>
 
-<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
-    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
-        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+<div class="hvu-wizard-wrap">
+    <div class="hvu-wizard-card">
+        <div class="hvu-wizard-banner bg-gradient-to-r from-hvu-red to-red-700 text-white text-center">
             <h2 class="text-2xl font-bold uppercase tracking-wide">Đăng ký nguyện vọng xét tuyển</h2>
-            <p class="text-white/80 text-sm mt-1">Bước <?= $enableTHPTSetting ? '5' : '4' ?>/<?= $totalStepsCount ?? ($enableTHPTSetting ? 5 : 4) ?>: Chọn ngành và phương thức xét tuyển</p>
+            <p class="text-white/80 text-sm mt-1">Bước <?= $currentStep ?>/<?= count($steps) ?>: Chọn ngành và phương thức xét tuyển</p>
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
-                    <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
-                        <?= $enableTHPTSetting ? '5' : '4' ?>
-                    </span>
-                    <span class="text-xs font-bold text-gray-900 truncate">
-                        Đăng ký nguyện vọng xét tuyển
-                    </span>
-                </div>
-                <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
-                    <?= $enableTHPTSetting ? '5/5' : '4/4' ?> (100%)
-                </span>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-gradient-to-r from-red-600 to-hvu-red h-1.5 rounded-full" style="width: 100%"></div>
-            </div>
-        </div>
-        <div class="hidden sm:flex bg-gray-100 px-3 sm:px-6 py-3 sm:py-4 border-b justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
-           <a href="<?= url('/profile/step1') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-               <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
-                <span>Hồ sơ</span>
-           </a>
-           <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-           <a href="<?= url('/profile/step2') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-                 <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
-                <span>Học bạ</span>
-           </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-           <a href="<?= url('/profile/step3') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-                 <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
-                <span>Chứng chỉ quốc tế</span>
-           </a>
+        <?php include __DIR__ . '/partials/wizard_step_bar.php'; ?>
 
-           <?php if ($enableTHPTSetting): ?>
-               <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-               <a href="<?= url('/profile/step4') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-                    <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span>
-                    <span>Điểm thi</span>
-               </a>
-           <?php endif; ?>
-
-           <div class="text-gray-300 mx-2 flex-1 border-t-2 border-hvu-red"></div>
-           <div class="text-hvu-red flex flex-col items-center min-w-fit px-2">
-               <span class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mb-1 border-2 border-hvu-red font-bold"><?= $enableTHPTSetting ? 5 : 4 ?></span>
-                <span>Nguyện vọng</span>
-           </div>
-        </div>
-
-        <div class="p-4 sm:p-6">
+        <div class="hvu-wizard-body">
             <?php if (!empty($error)): ?>
                 <div class="bg-red-50 border-l-4 border-hvu-red text-red-700 p-4 mb-6 rounded shadow-sm flex items-start">
                      <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -308,19 +276,19 @@ include __DIR__ . '/../layouts/header.php';
                     <?php endif; ?>
                 </div>
 
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-3">
-                    <button type="button" onclick="addChoice()" class="flex items-center text-hvu-red font-black uppercase tracking-widest text-xs hover:text-red-700 transition-colors">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center mb-4 sm:mb-6 gap-2.5">
+                    <button type="button" onclick="addChoice()" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-hvu-red font-black uppercase tracking-wider text-xs transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         Thêm nguyện vọng
                     </button>
-                    <span class="text-xs text-gray-400 italic">* Sắp xếp nguyện vọng theo thứ tự ưu tiên giảm dần.</span>
+                    <span class="text-xs text-slate-500 italic text-center sm:text-right">* Sắp xếp nguyện vọng theo thứ tự ưu tiên giảm dần.</span>
                 </div>
 
-                <div class="p-6 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-                    <a href="<?= $enableTHPTSetting ? url('/profile/step4') : url('/profile/step3') ?>" class="text-gray-600 hover:text-gray-900 font-bold flex items-center transition-colors">
+                <div class="hvu-wizard-actions">
+                    <a href="<?= $enableTHPTSetting ? url('/profile/step4') : url('/profile/step3') ?>" class="inline-flex items-center justify-center px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors">
                         <i class="fas fa-arrow-left mr-2"></i> Quay lại
                     </a>
-                    <button type="submit" class="w-full md:w-auto px-12 py-4 bg-hvu-red border-b-4 border-red-800 text-white font-black text-lg rounded-2xl shadow-xl hover:bg-red-700 hover:border-red-900 active:border-b-0 active:translate-y-1 transition-all">
+                    <button type="submit" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 bg-hvu-red hover:bg-red-700 text-white font-black text-sm sm:text-base rounded-xl shadow-lg transition-all">
                         Lưu thông tin và hoàn tất <i class="fas fa-check-circle ml-2"></i>
                     </button>
                 </div>

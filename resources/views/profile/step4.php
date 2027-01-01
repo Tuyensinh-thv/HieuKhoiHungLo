@@ -1,62 +1,29 @@
 <?php
 $title = 'Điểm thi THPT';
+$mainClass = 'flex-1 w-full bg-slate-50';
 include __DIR__ . '/../layouts/header.php';
+
+$steps = [
+    1 => ['title' => 'Hồ sơ', 'url' => url('/profile/step1')],
+    2 => ['title' => 'Học bạ', 'url' => url('/profile/step2')],
+    3 => ['title' => 'Chứng chỉ quốc tế', 'url' => url('/profile/step3')],
+    4 => ['title' => 'Điểm thi THPT năm 2027', 'url' => url('/profile/step4')],
+    5 => ['title' => 'Nguyện vọng', 'url' => url('/profile/step5')],
+];
+$currentStep = 4;
 ?>
 
-<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
-    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
-        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+<div class="hvu-wizard-wrap">
+    <div class="hvu-wizard-card">
+        <div class="hvu-wizard-banner bg-gradient-to-r from-hvu-red to-red-700 text-white text-center">
             <h2 class="text-2xl font-bold uppercase tracking-wide">Điểm thi THPT năm 2027</h2>
-            <p class="text-white/80 text-sm mt-1">Bước 4/<?= $totalStepsCount ?? 5 ?>: Cập nhật điểm thi THPT Quốc gia</p>
+            <p class="text-white/80 text-sm mt-1">Bước 4/<?= count($steps) ?>: Cập nhật điểm thi THPT Quốc gia</p>
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
-                    <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
-                        4
-                    </span>
-                    <span class="text-xs font-bold text-gray-900 truncate">
-                        Điểm thi THPT năm 2027
-                    </span>
-                </div>
-                <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
-                    4/<?= (int) ($totalStepsCount ?? 5) ?> (<?= round((4 / (int) ($totalStepsCount ?? 5)) * 100) ?>%)
-                </span>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-gradient-to-r from-red-600 to-hvu-red h-1.5 rounded-full" style="width: <?= round((4 / (int) ($totalStepsCount ?? 5)) * 100) ?>%"></div>
-            </div>
-        </div>
-        <div class="hidden sm:flex bg-gray-100 px-3 sm:px-6 py-3 sm:py-4 border-b justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
-            <a href="<?= url('/profile/step1') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2">
-                <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><i class="fas fa-check"></i></span>
-                <span>Hồ sơ</span>
-            </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-            <a href="<?= url('/profile/step2') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2">
-                <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><i class="fas fa-check"></i></span>
-                <span>Học bạ</span>
-            </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-            <a href="<?= url('/profile/step3') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2">
-                <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><i class="fas fa-check"></i></span>
-                <span>Chứng chỉ quốc tế</span>
-            </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-hvu-red"></div>
-            <div class="text-hvu-red flex flex-col items-center min-w-fit px-2">
-                <span class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mb-1 border-2 border-hvu-red font-bold">4</span>
-                <span>Điểm thi</span>
-            </div>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-            <a href="<?= url('/profile/step5') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1">5</span>
-                <span>Nguyện vọng</span>
-            </a>
-        </div>
+        <?php include __DIR__ . '/partials/wizard_step_bar.php'; ?>
 
-        <div class="p-4 sm:p-8">
+        <div class="hvu-wizard-body">
             <?php if (!empty($error)): ?>
                 <div class="bg-red-50 border-l-4 border-hvu-red text-red-700 p-4 mb-6 rounded shadow-sm">
                     <p class="font-bold">Lỗi:</p>
@@ -175,11 +142,11 @@ include __DIR__ . '/../layouts/header.php';
                                         <tbody class="divide-y divide-gray-200 bg-white">
                                             <?php foreach ($subjects as $key => $name): ?>
                                                 <tr class="hover:bg-gray-50 transition-colors">
-                                                    <td class="px-3 py-2.5 font-bold text-gray-800 text-left border-r sticky left-0 bg-white z-10 whitespace-nowrap"><?= $name ?></td>
+                                                    <td class="px-3 py-2 font-bold text-gray-800 text-left border-r sticky left-0 bg-white z-10 whitespace-nowrap"><?= $name ?></td>
                                                     <td class="p-1.5 border text-center">
                                                         <input type="number" inputmode="decimal" step="0.01" min="0" max="10" name="<?= $key ?>"
                                                             value="<?= isset($scores[$key]) ? $scores[$key] : '' ?>"
-                                                            class="hvu-input-sm w-32 mx-auto text-center font-bold text-lg score-input" placeholder="0.00">
+                                                            class="hvu-input-sm w-24 sm:w-32 mx-auto text-center font-bold text-base sm:text-lg score-input" placeholder="0.00">
                                                     </td>
                                                 </tr>
                                             <?php endforeach; ?>
@@ -232,11 +199,11 @@ include __DIR__ . '/../layouts/header.php';
                         </div>
 
                         <!-- Actions -->
-                        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 border-t border-gray-100 pt-10">
-                            <a href="<?= url('/profile/step3') ?>" class="text-gray-600 hover:text-gray-900 font-bold flex items-center transition-colors">
+                        <div class="hvu-wizard-actions">
+                            <a href="<?= url('/profile/step3') ?>" class="inline-flex items-center justify-center px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors">
                                 <i class="fas fa-arrow-left mr-2"></i> Quay lại
                             </a>
-                            <button type="submit" class="w-full md:w-auto px-12 py-4 bg-hvu-red border-b-4 border-red-800 text-white font-black text-lg rounded-2xl shadow-xl hover:bg-red-700 hover:border-red-900 active:border-b-0 active:translate-y-1 transition-all">
+                            <button type="submit" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 bg-hvu-red hover:bg-red-700 text-white font-black text-sm sm:text-base rounded-xl shadow-lg transition-all">
                                 Lưu thông tin và tiếp tục <i class="fas fa-arrow-right ml-2"></i>
                             </button>
                         </div>

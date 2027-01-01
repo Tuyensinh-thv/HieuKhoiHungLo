@@ -571,4 +571,120 @@ html, body {
     }
 }
 
+/* ==========================================================================
+   11. Multi-Step Profile Wizard Mobile-First Shell (step1..5 across all tiers)
+   ========================================================================== */
+
+.hvu-wizard-wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.5rem 0.5rem 3.5rem;
+}
+
+.hvu-wizard-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.hvu-wizard-banner {
+    padding: 0.75rem 0.875rem;
+}
+
+.hvu-wizard-body {
+    padding: 0.875rem;
+}
+
+.hvu-wizard-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0.625rem;
+    padding-top: 1rem;
+    margin-top: 1.25rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+@media (max-width: 639px) {
+    .hvu-wizard-banner {
+        text-align: left !important;
+    }
+    .hvu-wizard-banner > .inline-flex {
+        padding: 0.1875rem 0.5rem !important;
+        font-size: 0.625rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+    .hvu-wizard-banner h2 {
+        font-size: 1rem !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0 !important;
+    }
+    .hvu-wizard-banner p {
+        font-size: 0.75rem !important;
+        line-height: 1.35 !important;
+        margin-top: 0.2rem !important;
+    }
+    .hvu-wizard-body form.space-y-10 > * + *,
+    .hvu-wizard-body fieldset.space-y-10 > * + *,
+    .hvu-wizard-body fieldset.space-y-8 > * + * {
+        margin-top: 1.25rem !important;
+    }
+    .hvu-wizard-body section > div:first-child {
+        margin-bottom: 0.75rem !important;
+    }
+    .hvu-wizard-body section h3 {
+        font-size: 0.9375rem !important;
+        line-height: 1.3 !important;
+    }
+    .hvu-wizard-body .gap-10,
+    .hvu-wizard-body .gap-8,
+    .hvu-wizard-body .gap-6 {
+        gap: 0.875rem !important;
+    }
+    .hvu-wizard-body .rounded-3xl {
+        border-radius: 1rem !important;
+    }
+    .hvu-wizard-body .p-6,
+    .hvu-wizard-body .p-5 {
+        padding: 0.875rem !important;
+    }
+    .hvu-wizard-actions a,
+    .hvu-wizard-actions button[type="submit"] {
+        width: 100% !important;
+        min-height: 44px;
+        justify-content: center;
+        padding: 0.65rem 1rem !important;
+        font-size: 0.875rem !important;
+        border-radius: 0.75rem !important;
+    }
+}
+
+@media (min-width: 640px) {
+    .hvu-wizard-wrap {
+        padding: 1.5rem 1.5rem 5rem;
+    }
+    .hvu-wizard-card {
+        border-radius: 1.5rem;
+    }
+    .hvu-wizard-banner {
+        padding: 1.25rem 1.5rem;
+    }
+    .hvu-wizard-body {
+        padding: 2rem;
+    }
+    .hvu-wizard-actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+    }
+}
+
+
+
 

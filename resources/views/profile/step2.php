@@ -1,5 +1,6 @@
 <?php
 $title = 'Hồ sơ thí sinh - Bước 2';
+$mainClass = 'flex-1 w-full bg-slate-50';
 include __DIR__ . '/../layouts/header.php';
 
 // Detect foreign language note dynamically
@@ -93,70 +94,33 @@ $getVal = function ($grade, $field) use ($records) {
 
     return '';
 };
+$steps = [
+    1 => ['title' => 'Hồ sơ', 'url' => url('/profile/step1')],
+    2 => ['title' => 'Nhập điểm Học bạ THPT', 'url' => url('/profile/step2')],
+    3 => ['title' => 'Chứng chỉ quốc tế', 'url' => url('/profile/step3')],
+];
+if (!empty($enableTHPTSetting)) {
+    $steps[4] = ['title' => 'Điểm thi', 'url' => url('/profile/step4')];
+    $steps[5] = ['title' => 'Nguyện vọng', 'url' => url('/profile/step5')];
+} else {
+    $steps[4] = ['title' => 'Nguyện vọng', 'url' => url('/profile/step5')];
+}
+$currentStep = 2;
 ?>
 
-<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
-    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
+<div class="hvu-wizard-wrap">
+    <div class="hvu-wizard-card">
 
         <!-- Header -->
-        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+        <div class="hvu-wizard-banner bg-gradient-to-r from-hvu-red to-red-700 text-white text-center">
             <h2 class="text-2xl font-bold uppercase tracking-wide">Nhập điểm Học bạ THPT</h2>
-            <p class="text-white/80 text-sm mt-1">Bước 2/<?= (int) ($totalStepsCount ?? 0) ?>: Điểm trung bình cả năm theo Thông tư 06/2026</p>
+            <p class="text-white/80 text-sm mt-1">Bước 2/<?= count($steps) ?>: Điểm trung bình cả năm theo Thông tư 06/2026</p>
         </div>
 
         <!-- Wizard Navigation -->
-        <div class="sm:hidden bg-gray-50/80 px-4 py-3 border-b border-gray-100">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
-                    <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-hvu-red text-white text-xs font-black shadow-sm">
-                        2
-                    </span>
-                    <span class="text-xs font-bold text-gray-900 truncate">
-                        Nhập điểm Học bạ THPT
-                    </span>
-                </div>
-                <span class="shrink-0 whitespace-nowrap text-[11px] font-mono font-bold text-gray-500">
-                    2/<?= (int) ($totalStepsCount ?? 5) ?> (<?= round((2 / (int) ($totalStepsCount ?? 5)) * 100) ?>%)
-                </span>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-gradient-to-r from-red-600 to-hvu-red h-1.5 rounded-full" style="width: <?= round((2 / (int) ($totalStepsCount ?? 5)) * 100) ?>%"></div>
-            </div>
-        </div>
-        <div class="hidden sm:flex bg-gray-100 px-6 py-4 border-b justify-between items-center text-xs md:text-sm font-semibold overflow-x-auto">
-            <a href="<?= url('/profile/step1') ?>" class="text-green-600 flex flex-col items-center min-w-fit px-2 hover:text-green-700 transition-colors">
-                <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mb-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg></span>
-                <span>Hồ sơ</span>
-            </a>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-green-200"></div>
-            <div class="text-hvu-red flex flex-col items-center min-w-fit px-2">
-                <span class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mb-1 border-2 border-hvu-red">2</span>
-                <span>Học bạ</span>
-            </div>
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-            <a href="<?= url('/profile/step3') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1">3</span>
-                <span>Chứng chỉ quốc tế</span>
-            </a>
+        <?php include __DIR__ . '/partials/wizard_step_bar.php'; ?>
 
-            <?php if ($enableTHPTSetting): ?>
-                <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-                <a href="<?= url('/profile/step4') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                    <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1">4</span>
-                    <span>Điểm thi</span>
-                </a>
-            <?php endif; ?>
-
-            <div class="text-gray-300 mx-2 flex-1 border-t-2 border-gray-200"></div>
-            <a href="<?= url('/profile/step5') ?>" class="text-gray-400 flex flex-col items-center min-w-fit px-2 hover:text-hvu-red transition-colors">
-                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center mb-1"><?= $enableTHPTSetting ? 5 : 4 ?></span>
-                <span>Nguyện vọng</span>
-            </a>
-        </div>
-
-        <div class="p-6 md:p-8">
+        <div class="hvu-wizard-body">
             <?php if (!empty($error)): ?>
                 <div class="bg-red-50 border-l-4 border-hvu-red text-red-700 p-4 rounded mb-6 flex items-start">
                     <svg class="w-6 h-6 mr-3 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -511,11 +475,11 @@ $getVal = function ($grade, $field) use ($records) {
                         <?php endforeach; ?>
                     </div>
 
-                    <div class="bg-gray-50 px-8 py-6 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 mt-6">
-                        <a href="<?= url('/profile/step1') ?>" class="text-gray-600 hover:text-gray-900 font-bold flex items-center transition-colors">
+                    <div class="hvu-wizard-actions">
+                        <a href="<?= url('/profile/step1') ?>" class="inline-flex items-center justify-center px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors">
                             <i class="fas fa-arrow-left mr-2"></i> Quay lại
                         </a>
-                        <button type="submit" class="w-full md:w-auto px-12 py-4 bg-hvu-red border-b-4 border-red-800 text-white font-black text-lg rounded-2xl shadow-xl hover:bg-red-700 hover:border-red-900 active:border-b-0 active:translate-y-1 transition-all">
+                        <button type="submit" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 bg-hvu-red hover:bg-red-700 text-white font-black text-sm sm:text-base rounded-xl shadow-lg transition-all">
                             Lưu thông tin và tiếp tục <i class="fas fa-arrow-right ml-2"></i>
                         </button>
                     </div>

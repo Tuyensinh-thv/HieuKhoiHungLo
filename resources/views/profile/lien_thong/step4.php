@@ -1,5 +1,6 @@
 <?php
 $title = "Hồ sơ Đại học Liên thông - Bước 4: Đăng ký ngành xét tuyển & Hoàn tất";
+$mainClass = 'flex-1 w-full bg-slate-50';
 include __DIR__ . '/../../layouts/header.php';
 
 $steps = [
@@ -11,11 +12,11 @@ $steps = [
 $currentStep = 4;
 ?>
 
-<div class="max-w-6xl mx-auto pb-20 px-4 sm:px-6">
-    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/5 border border-gray-100 overflow-hidden">
+<div class="hvu-wizard-wrap">
+    <div class="hvu-wizard-card">
         
         <!-- Header Gradient chuẩn ĐH chính quy -->
-        <div class="bg-gradient-to-r from-hvu-red to-red-700 p-6 text-white text-center">
+        <div class="hvu-wizard-banner bg-gradient-to-r from-hvu-red to-red-700 text-white text-center">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold mb-2 border border-white/20">
                 <i class="fas fa-check-double"></i> BẬC ĐÀO TẠO ĐẠI HỌC LIÊN THÔNG (VLVH)
             </div>
@@ -26,7 +27,7 @@ $currentStep = 4;
         <!-- Wizard Navigation chuẩn giao diện ĐH chính quy -->
         <?php include __DIR__ . '/../partials/wizard_step_bar.php'; ?>
 
-        <div class="p-4 sm:p-8">
+        <div class="hvu-wizard-body">
 
             <?php if (!empty($_SESSION['flash_success'])): ?>
                 <div class="mb-6 p-4 rounded-2xl bg-green-50 border border-green-200 text-green-900 text-sm flex items-center justify-between">
@@ -157,7 +158,7 @@ $currentStep = 4;
                 </div>
 
                 <!-- Actions -->
-                <div class="pt-8 border-t border-gray-100 flex flex-col-reverse sm:flex-row justify-between items-center gap-3 sm:gap-4">
+                <div class="hvu-wizard-actions">
                     <a href="<?= url('/profile/lien-thong/step3') ?>" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm rounded-xl transition">
                         <i class="fas fa-arrow-left mr-2"></i> Quay lại Bước 3
                     </a>
