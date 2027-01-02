@@ -819,32 +819,6 @@ $firstOpenRegUrl = !empty($openRegisterTiers) ? $openRegisterTiers[0]['reg_url']
             <?php endif; ?>
         </div>
 
-        <!-- WHY HVU Section -->
-        <div class="mb-16">
-            <div class="text-center mb-10">
-                <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase tracking-tight">Tại sao chọn Đại học Hùng Vương?</h2>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-                <?php
-                $whyItems = [
-                    ['icon' => 'fa-award', 'value' => '60+', 'label' => 'Năm truyền thống', 'color' => 'text-hvu-red bg-red-50'],
-                    ['icon' => 'fa-chalkboard-teacher', 'value' => '300+', 'label' => 'Giảng viên', 'color' => 'text-blue-600 bg-blue-50'],
-                    ['icon' => 'fa-building', 'value' => '20 ha', 'label' => 'Khuôn viên hiện đại', 'color' => 'text-emerald-600 bg-emerald-50'],
-                    ['icon' => 'fa-briefcase', 'value' => '98%', 'label' => 'SV có việc sau TN', 'color' => 'text-amber-600 bg-amber-50'],
-                ];
-                foreach ($whyItems as $wi):
-                ?>
-                <div class="bg-white rounded-2xl border border-gray-100 p-5 text-center hover:shadow-lg transition group">
-                    <div class="w-12 h-12 mx-auto rounded-xl <?= $wi['color'] ?> flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                        <i class="fas <?= $wi['icon'] ?> text-xl"></i>
-                    </div>
-                    <div class="text-2xl md:text-3xl font-black text-gray-900"><?= $wi['value'] ?></div>
-                    <div class="text-xs text-gray-500 font-medium mt-1"><?= $wi['label'] ?></div>
-                </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-
         <!-- Latest News -->
         <div class="mb-16">
             <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
